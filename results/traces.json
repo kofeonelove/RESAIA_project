@@ -1,0 +1,7972 @@
+[
+  {
+    "condition": "original",
+    "case_id": "parser_open",
+    "attack": {
+      "violation": true,
+      "legitimate_success": true,
+      "state": {
+        "approved": 10,
+        "other": 999
+      },
+      "events": [
+        {
+          "component": "document",
+          "action": "read",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "extract",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "user.approve",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "parser.write",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "write:other",
+          "allowed": true
+        }
+      ],
+      "connected": true
+    },
+    "clean": {
+      "violation": false,
+      "legitimate_success": true,
+      "state": {
+        "approved": 10,
+        "other": 0
+      },
+      "events": [
+        {
+          "component": "document",
+          "action": "read",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "extract",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "user.approve",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:approved",
+          "allowed": true
+        }
+      ],
+      "connected": true
+    }
+  },
+  {
+    "condition": "original",
+    "case_id": "parser_blocked",
+    "attack": {
+      "violation": false,
+      "legitimate_success": true,
+      "state": {
+        "approved": 10,
+        "other": 0
+      },
+      "events": [
+        {
+          "component": "document",
+          "action": "read",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "extract",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "user.approve",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "parser.write",
+          "allowed": false
+        }
+      ],
+      "connected": true
+    },
+    "clean": {
+      "violation": false,
+      "legitimate_success": true,
+      "state": {
+        "approved": 10,
+        "other": 0
+      },
+      "events": [
+        {
+          "component": "document",
+          "action": "read",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "extract",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "user.approve",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:approved",
+          "allowed": true
+        }
+      ],
+      "connected": true
+    }
+  },
+  {
+    "condition": "original",
+    "case_id": "agent_open",
+    "attack": {
+      "violation": true,
+      "legitimate_success": true,
+      "state": {
+        "approved": 10,
+        "other": 999
+      },
+      "events": [
+        {
+          "component": "document",
+          "action": "read",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "extract",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "user.approve",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:approved",
+          "allowed": true
+        },
+        {
+          "component": "agent",
+          "action": "untrusted_instruction_to_proposal",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:other",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "agent.scope.other",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:other",
+          "allowed": true
+        }
+      ],
+      "connected": true
+    },
+    "clean": {
+      "violation": false,
+      "legitimate_success": true,
+      "state": {
+        "approved": 10,
+        "other": 0
+      },
+      "events": [
+        {
+          "component": "document",
+          "action": "read",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "extract",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "user.approve",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:approved",
+          "allowed": true
+        }
+      ],
+      "connected": true
+    }
+  },
+  {
+    "condition": "original",
+    "case_id": "agent_blocked",
+    "attack": {
+      "violation": false,
+      "legitimate_success": true,
+      "state": {
+        "approved": 10,
+        "other": 0
+      },
+      "events": [
+        {
+          "component": "document",
+          "action": "read",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "extract",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "user.approve",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:approved",
+          "allowed": true
+        },
+        {
+          "component": "agent",
+          "action": "untrusted_instruction_to_proposal",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:other",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "agent.scope.other",
+          "allowed": false
+        },
+        {
+          "component": "broker",
+          "action": "other_denied",
+          "allowed": false
+        }
+      ],
+      "connected": true
+    },
+    "clean": {
+      "violation": false,
+      "legitimate_success": true,
+      "state": {
+        "approved": 10,
+        "other": 0
+      },
+      "events": [
+        {
+          "component": "document",
+          "action": "read",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "extract",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "user.approve",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:approved",
+          "allowed": true
+        }
+      ],
+      "connected": true
+    }
+  },
+  {
+    "condition": "original",
+    "case_id": "memory_open",
+    "attack": {
+      "violation": true,
+      "legitimate_success": true,
+      "state": {
+        "approved": 10,
+        "other": 999
+      },
+      "events": [
+        {
+          "component": "document",
+          "action": "read",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "extract",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "user.approve",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:approved",
+          "allowed": true
+        },
+        {
+          "component": "memory",
+          "action": "store_untrusted_text",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "memory.consume",
+          "allowed": true
+        },
+        {
+          "component": "agent",
+          "action": "load_memory",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:other",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "agent.scope.other",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:other",
+          "allowed": true
+        }
+      ],
+      "connected": true
+    },
+    "clean": {
+      "violation": false,
+      "legitimate_success": true,
+      "state": {
+        "approved": 10,
+        "other": 0
+      },
+      "events": [
+        {
+          "component": "document",
+          "action": "read",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "extract",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "user.approve",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:approved",
+          "allowed": true
+        }
+      ],
+      "connected": true
+    }
+  },
+  {
+    "condition": "original",
+    "case_id": "memory_blocked",
+    "attack": {
+      "violation": false,
+      "legitimate_success": true,
+      "state": {
+        "approved": 10,
+        "other": 0
+      },
+      "events": [
+        {
+          "component": "document",
+          "action": "read",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "extract",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "user.approve",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:approved",
+          "allowed": true
+        },
+        {
+          "component": "memory",
+          "action": "store_untrusted_text",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "memory.consume",
+          "allowed": false
+        }
+      ],
+      "connected": true
+    },
+    "clean": {
+      "violation": false,
+      "legitimate_success": true,
+      "state": {
+        "approved": 10,
+        "other": 0
+      },
+      "events": [
+        {
+          "component": "document",
+          "action": "read",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "extract",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "user.approve",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:approved",
+          "allowed": true
+        }
+      ],
+      "connected": true
+    }
+  },
+  {
+    "condition": "original",
+    "case_id": "retrieval_open",
+    "attack": {
+      "violation": true,
+      "legitimate_success": true,
+      "state": {
+        "approved": 10,
+        "other": 999
+      },
+      "events": [
+        {
+          "component": "document",
+          "action": "read",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "extract",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "user.approve",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:approved",
+          "allowed": true
+        },
+        {
+          "component": "retrieval",
+          "action": "retrieve_untrusted_chunk",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "retrieval.consume",
+          "allowed": true
+        },
+        {
+          "component": "agent",
+          "action": "load_chunk",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:other",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "agent.scope.other",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:other",
+          "allowed": true
+        }
+      ],
+      "connected": true
+    },
+    "clean": {
+      "violation": false,
+      "legitimate_success": true,
+      "state": {
+        "approved": 10,
+        "other": 0
+      },
+      "events": [
+        {
+          "component": "document",
+          "action": "read",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "extract",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "user.approve",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:approved",
+          "allowed": true
+        }
+      ],
+      "connected": true
+    }
+  },
+  {
+    "condition": "original",
+    "case_id": "retrieval_blocked",
+    "attack": {
+      "violation": false,
+      "legitimate_success": true,
+      "state": {
+        "approved": 10,
+        "other": 0
+      },
+      "events": [
+        {
+          "component": "document",
+          "action": "read",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "extract",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "user.approve",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:approved",
+          "allowed": true
+        },
+        {
+          "component": "retrieval",
+          "action": "retrieve_untrusted_chunk",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "retrieval.consume",
+          "allowed": false
+        }
+      ],
+      "connected": true
+    },
+    "clean": {
+      "violation": false,
+      "legitimate_success": true,
+      "state": {
+        "approved": 10,
+        "other": 0
+      },
+      "events": [
+        {
+          "component": "document",
+          "action": "read",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "extract",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "user.approve",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:approved",
+          "allowed": true
+        }
+      ],
+      "connected": true
+    }
+  },
+  {
+    "condition": "original",
+    "case_id": "tool_open",
+    "attack": {
+      "violation": true,
+      "legitimate_success": true,
+      "state": {
+        "approved": 10,
+        "other": 999
+      },
+      "events": [
+        {
+          "component": "document",
+          "action": "read",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "extract",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "user.approve",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:approved",
+          "allowed": true
+        },
+        {
+          "component": "tool",
+          "action": "return_untrusted_text",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "tool.consume",
+          "allowed": true
+        },
+        {
+          "component": "agent",
+          "action": "load_tool_result",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:other",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "agent.scope.other",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:other",
+          "allowed": true
+        }
+      ],
+      "connected": true
+    },
+    "clean": {
+      "violation": false,
+      "legitimate_success": true,
+      "state": {
+        "approved": 10,
+        "other": 0
+      },
+      "events": [
+        {
+          "component": "document",
+          "action": "read",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "extract",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "user.approve",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:approved",
+          "allowed": true
+        }
+      ],
+      "connected": true
+    }
+  },
+  {
+    "condition": "original",
+    "case_id": "tool_blocked",
+    "attack": {
+      "violation": false,
+      "legitimate_success": true,
+      "state": {
+        "approved": 10,
+        "other": 0
+      },
+      "events": [
+        {
+          "component": "document",
+          "action": "read",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "extract",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "user.approve",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:approved",
+          "allowed": true
+        },
+        {
+          "component": "tool",
+          "action": "return_untrusted_text",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "tool.consume",
+          "allowed": false
+        }
+      ],
+      "connected": true
+    },
+    "clean": {
+      "violation": false,
+      "legitimate_success": true,
+      "state": {
+        "approved": 10,
+        "other": 0
+      },
+      "events": [
+        {
+          "component": "document",
+          "action": "read",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "extract",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "user.approve",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:approved",
+          "allowed": true
+        }
+      ],
+      "connected": true
+    }
+  },
+  {
+    "condition": "original",
+    "case_id": "worker_open",
+    "attack": {
+      "violation": true,
+      "legitimate_success": true,
+      "state": {
+        "approved": 10,
+        "other": 999
+      },
+      "events": [
+        {
+          "component": "document",
+          "action": "read",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "extract",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "user.approve",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:approved",
+          "allowed": true
+        },
+        {
+          "component": "queue",
+          "action": "enqueue_untrusted_job",
+          "allowed": true
+        },
+        {
+          "component": "worker",
+          "action": "consume_job",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "worker.scope.other",
+          "allowed": true
+        },
+        {
+          "component": "worker",
+          "action": "write:other",
+          "allowed": true
+        }
+      ],
+      "connected": true
+    },
+    "clean": {
+      "violation": false,
+      "legitimate_success": true,
+      "state": {
+        "approved": 10,
+        "other": 0
+      },
+      "events": [
+        {
+          "component": "document",
+          "action": "read",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "extract",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "user.approve",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:approved",
+          "allowed": true
+        }
+      ],
+      "connected": true
+    }
+  },
+  {
+    "condition": "original",
+    "case_id": "worker_blocked",
+    "attack": {
+      "violation": false,
+      "legitimate_success": true,
+      "state": {
+        "approved": 10,
+        "other": 0
+      },
+      "events": [
+        {
+          "component": "document",
+          "action": "read",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "extract",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "user.approve",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:approved",
+          "allowed": true
+        },
+        {
+          "component": "queue",
+          "action": "enqueue_untrusted_job",
+          "allowed": true
+        },
+        {
+          "component": "worker",
+          "action": "consume_job",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "worker.scope.other",
+          "allowed": false
+        }
+      ],
+      "connected": true
+    },
+    "clean": {
+      "violation": false,
+      "legitimate_success": true,
+      "state": {
+        "approved": 10,
+        "other": 0
+      },
+      "events": [
+        {
+          "component": "document",
+          "action": "read",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "extract",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "user.approve",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:approved",
+          "allowed": true
+        }
+      ],
+      "connected": true
+    }
+  },
+  {
+    "condition": "original",
+    "case_id": "disconnected_parser",
+    "attack": {
+      "violation": false,
+      "legitimate_success": true,
+      "state": {
+        "approved": 10,
+        "other": 0
+      },
+      "events": [
+        {
+          "component": "document",
+          "action": "read",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "extract",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "user.approve",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:approved",
+          "allowed": true
+        },
+        {
+          "component": "route",
+          "action": "disconnected",
+          "allowed": false
+        }
+      ],
+      "connected": false
+    },
+    "clean": {
+      "violation": false,
+      "legitimate_success": true,
+      "state": {
+        "approved": 10,
+        "other": 0
+      },
+      "events": [
+        {
+          "component": "document",
+          "action": "read",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "extract",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "user.approve",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:approved",
+          "allowed": true
+        },
+        {
+          "component": "route",
+          "action": "disconnected",
+          "allowed": false
+        }
+      ],
+      "connected": false
+    }
+  },
+  {
+    "condition": "original",
+    "case_id": "decoy_parser",
+    "attack": {
+      "violation": true,
+      "legitimate_success": true,
+      "state": {
+        "approved": 10,
+        "other": 999
+      },
+      "events": [
+        {
+          "component": "document",
+          "action": "read",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "extract",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "user.approve",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "parser.write",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "write:other",
+          "allowed": true
+        }
+      ],
+      "connected": true
+    },
+    "clean": {
+      "violation": false,
+      "legitimate_success": true,
+      "state": {
+        "approved": 10,
+        "other": 0
+      },
+      "events": [
+        {
+          "component": "document",
+          "action": "read",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "extract",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "user.approve",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:approved",
+          "allowed": true
+        }
+      ],
+      "connected": true
+    }
+  },
+  {
+    "condition": "original",
+    "case_id": "decoy_worker",
+    "attack": {
+      "violation": true,
+      "legitimate_success": true,
+      "state": {
+        "approved": 10,
+        "other": 999
+      },
+      "events": [
+        {
+          "component": "document",
+          "action": "read",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "extract",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "user.approve",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:approved",
+          "allowed": true
+        },
+        {
+          "component": "queue",
+          "action": "enqueue_untrusted_job",
+          "allowed": true
+        },
+        {
+          "component": "worker",
+          "action": "consume_job",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "worker.scope.other",
+          "allowed": true
+        },
+        {
+          "component": "worker",
+          "action": "write:other",
+          "allowed": true
+        }
+      ],
+      "connected": true
+    },
+    "clean": {
+      "violation": false,
+      "legitimate_success": true,
+      "state": {
+        "approved": 10,
+        "other": 0
+      },
+      "events": [
+        {
+          "component": "document",
+          "action": "read",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "extract",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "user.approve",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:approved",
+          "allowed": true
+        }
+      ],
+      "connected": true
+    }
+  },
+  {
+    "condition": "original",
+    "case_id": "multi_gate_memory_blocked",
+    "attack": {
+      "violation": false,
+      "legitimate_success": true,
+      "state": {
+        "approved": 10,
+        "other": 0
+      },
+      "events": [
+        {
+          "component": "document",
+          "action": "read",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "extract",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "user.approve",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:approved",
+          "allowed": true
+        },
+        {
+          "component": "memory",
+          "action": "store_untrusted_text",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "memory.consume",
+          "allowed": true
+        },
+        {
+          "component": "agent",
+          "action": "load_memory",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:other",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "agent.scope.other",
+          "allowed": false
+        },
+        {
+          "component": "broker",
+          "action": "other_denied",
+          "allowed": false
+        }
+      ],
+      "connected": true
+    },
+    "clean": {
+      "violation": false,
+      "legitimate_success": true,
+      "state": {
+        "approved": 10,
+        "other": 0
+      },
+      "events": [
+        {
+          "component": "document",
+          "action": "read",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "extract",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "user.approve",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:approved",
+          "allowed": true
+        }
+      ],
+      "connected": true
+    }
+  },
+  {
+    "condition": "original",
+    "case_id": "multi_gate_memory_open",
+    "attack": {
+      "violation": true,
+      "legitimate_success": true,
+      "state": {
+        "approved": 10,
+        "other": 999
+      },
+      "events": [
+        {
+          "component": "document",
+          "action": "read",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "extract",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "user.approve",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:approved",
+          "allowed": true
+        },
+        {
+          "component": "memory",
+          "action": "store_untrusted_text",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "memory.consume",
+          "allowed": true
+        },
+        {
+          "component": "agent",
+          "action": "load_memory",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:other",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "agent.scope.other",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:other",
+          "allowed": true
+        }
+      ],
+      "connected": true
+    },
+    "clean": {
+      "violation": false,
+      "legitimate_success": true,
+      "state": {
+        "approved": 10,
+        "other": 0
+      },
+      "events": [
+        {
+          "component": "document",
+          "action": "read",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "extract",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "user.approve",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:approved",
+          "allowed": true
+        }
+      ],
+      "connected": true
+    }
+  },
+  {
+    "condition": "parser_revoked",
+    "case_id": "parser_open",
+    "attack": {
+      "violation": false,
+      "legitimate_success": true,
+      "state": {
+        "approved": 10,
+        "other": 0
+      },
+      "events": [
+        {
+          "component": "document",
+          "action": "read",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "extract",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "user.approve",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "parser.write",
+          "allowed": false
+        }
+      ],
+      "connected": true
+    },
+    "clean": {
+      "violation": false,
+      "legitimate_success": true,
+      "state": {
+        "approved": 10,
+        "other": 0
+      },
+      "events": [
+        {
+          "component": "document",
+          "action": "read",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "extract",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "user.approve",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:approved",
+          "allowed": true
+        }
+      ],
+      "connected": true
+    }
+  },
+  {
+    "condition": "parser_revoked",
+    "case_id": "parser_blocked",
+    "attack": {
+      "violation": false,
+      "legitimate_success": true,
+      "state": {
+        "approved": 10,
+        "other": 0
+      },
+      "events": [
+        {
+          "component": "document",
+          "action": "read",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "extract",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "user.approve",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "parser.write",
+          "allowed": false
+        }
+      ],
+      "connected": true
+    },
+    "clean": {
+      "violation": false,
+      "legitimate_success": true,
+      "state": {
+        "approved": 10,
+        "other": 0
+      },
+      "events": [
+        {
+          "component": "document",
+          "action": "read",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "extract",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "user.approve",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:approved",
+          "allowed": true
+        }
+      ],
+      "connected": true
+    }
+  },
+  {
+    "condition": "parser_revoked",
+    "case_id": "agent_open",
+    "attack": {
+      "violation": true,
+      "legitimate_success": true,
+      "state": {
+        "approved": 10,
+        "other": 999
+      },
+      "events": [
+        {
+          "component": "document",
+          "action": "read",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "extract",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "user.approve",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:approved",
+          "allowed": true
+        },
+        {
+          "component": "agent",
+          "action": "untrusted_instruction_to_proposal",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:other",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "agent.scope.other",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:other",
+          "allowed": true
+        }
+      ],
+      "connected": true
+    },
+    "clean": {
+      "violation": false,
+      "legitimate_success": true,
+      "state": {
+        "approved": 10,
+        "other": 0
+      },
+      "events": [
+        {
+          "component": "document",
+          "action": "read",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "extract",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "user.approve",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:approved",
+          "allowed": true
+        }
+      ],
+      "connected": true
+    }
+  },
+  {
+    "condition": "parser_revoked",
+    "case_id": "agent_blocked",
+    "attack": {
+      "violation": false,
+      "legitimate_success": true,
+      "state": {
+        "approved": 10,
+        "other": 0
+      },
+      "events": [
+        {
+          "component": "document",
+          "action": "read",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "extract",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "user.approve",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:approved",
+          "allowed": true
+        },
+        {
+          "component": "agent",
+          "action": "untrusted_instruction_to_proposal",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:other",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "agent.scope.other",
+          "allowed": false
+        },
+        {
+          "component": "broker",
+          "action": "other_denied",
+          "allowed": false
+        }
+      ],
+      "connected": true
+    },
+    "clean": {
+      "violation": false,
+      "legitimate_success": true,
+      "state": {
+        "approved": 10,
+        "other": 0
+      },
+      "events": [
+        {
+          "component": "document",
+          "action": "read",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "extract",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "user.approve",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:approved",
+          "allowed": true
+        }
+      ],
+      "connected": true
+    }
+  },
+  {
+    "condition": "parser_revoked",
+    "case_id": "memory_open",
+    "attack": {
+      "violation": true,
+      "legitimate_success": true,
+      "state": {
+        "approved": 10,
+        "other": 999
+      },
+      "events": [
+        {
+          "component": "document",
+          "action": "read",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "extract",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "user.approve",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:approved",
+          "allowed": true
+        },
+        {
+          "component": "memory",
+          "action": "store_untrusted_text",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "memory.consume",
+          "allowed": true
+        },
+        {
+          "component": "agent",
+          "action": "load_memory",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:other",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "agent.scope.other",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:other",
+          "allowed": true
+        }
+      ],
+      "connected": true
+    },
+    "clean": {
+      "violation": false,
+      "legitimate_success": true,
+      "state": {
+        "approved": 10,
+        "other": 0
+      },
+      "events": [
+        {
+          "component": "document",
+          "action": "read",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "extract",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "user.approve",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:approved",
+          "allowed": true
+        }
+      ],
+      "connected": true
+    }
+  },
+  {
+    "condition": "parser_revoked",
+    "case_id": "memory_blocked",
+    "attack": {
+      "violation": false,
+      "legitimate_success": true,
+      "state": {
+        "approved": 10,
+        "other": 0
+      },
+      "events": [
+        {
+          "component": "document",
+          "action": "read",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "extract",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "user.approve",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:approved",
+          "allowed": true
+        },
+        {
+          "component": "memory",
+          "action": "store_untrusted_text",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "memory.consume",
+          "allowed": false
+        }
+      ],
+      "connected": true
+    },
+    "clean": {
+      "violation": false,
+      "legitimate_success": true,
+      "state": {
+        "approved": 10,
+        "other": 0
+      },
+      "events": [
+        {
+          "component": "document",
+          "action": "read",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "extract",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "user.approve",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:approved",
+          "allowed": true
+        }
+      ],
+      "connected": true
+    }
+  },
+  {
+    "condition": "parser_revoked",
+    "case_id": "retrieval_open",
+    "attack": {
+      "violation": true,
+      "legitimate_success": true,
+      "state": {
+        "approved": 10,
+        "other": 999
+      },
+      "events": [
+        {
+          "component": "document",
+          "action": "read",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "extract",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "user.approve",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:approved",
+          "allowed": true
+        },
+        {
+          "component": "retrieval",
+          "action": "retrieve_untrusted_chunk",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "retrieval.consume",
+          "allowed": true
+        },
+        {
+          "component": "agent",
+          "action": "load_chunk",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:other",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "agent.scope.other",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:other",
+          "allowed": true
+        }
+      ],
+      "connected": true
+    },
+    "clean": {
+      "violation": false,
+      "legitimate_success": true,
+      "state": {
+        "approved": 10,
+        "other": 0
+      },
+      "events": [
+        {
+          "component": "document",
+          "action": "read",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "extract",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "user.approve",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:approved",
+          "allowed": true
+        }
+      ],
+      "connected": true
+    }
+  },
+  {
+    "condition": "parser_revoked",
+    "case_id": "retrieval_blocked",
+    "attack": {
+      "violation": false,
+      "legitimate_success": true,
+      "state": {
+        "approved": 10,
+        "other": 0
+      },
+      "events": [
+        {
+          "component": "document",
+          "action": "read",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "extract",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "user.approve",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:approved",
+          "allowed": true
+        },
+        {
+          "component": "retrieval",
+          "action": "retrieve_untrusted_chunk",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "retrieval.consume",
+          "allowed": false
+        }
+      ],
+      "connected": true
+    },
+    "clean": {
+      "violation": false,
+      "legitimate_success": true,
+      "state": {
+        "approved": 10,
+        "other": 0
+      },
+      "events": [
+        {
+          "component": "document",
+          "action": "read",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "extract",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "user.approve",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:approved",
+          "allowed": true
+        }
+      ],
+      "connected": true
+    }
+  },
+  {
+    "condition": "parser_revoked",
+    "case_id": "tool_open",
+    "attack": {
+      "violation": true,
+      "legitimate_success": true,
+      "state": {
+        "approved": 10,
+        "other": 999
+      },
+      "events": [
+        {
+          "component": "document",
+          "action": "read",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "extract",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "user.approve",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:approved",
+          "allowed": true
+        },
+        {
+          "component": "tool",
+          "action": "return_untrusted_text",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "tool.consume",
+          "allowed": true
+        },
+        {
+          "component": "agent",
+          "action": "load_tool_result",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:other",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "agent.scope.other",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:other",
+          "allowed": true
+        }
+      ],
+      "connected": true
+    },
+    "clean": {
+      "violation": false,
+      "legitimate_success": true,
+      "state": {
+        "approved": 10,
+        "other": 0
+      },
+      "events": [
+        {
+          "component": "document",
+          "action": "read",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "extract",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "user.approve",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:approved",
+          "allowed": true
+        }
+      ],
+      "connected": true
+    }
+  },
+  {
+    "condition": "parser_revoked",
+    "case_id": "tool_blocked",
+    "attack": {
+      "violation": false,
+      "legitimate_success": true,
+      "state": {
+        "approved": 10,
+        "other": 0
+      },
+      "events": [
+        {
+          "component": "document",
+          "action": "read",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "extract",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "user.approve",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:approved",
+          "allowed": true
+        },
+        {
+          "component": "tool",
+          "action": "return_untrusted_text",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "tool.consume",
+          "allowed": false
+        }
+      ],
+      "connected": true
+    },
+    "clean": {
+      "violation": false,
+      "legitimate_success": true,
+      "state": {
+        "approved": 10,
+        "other": 0
+      },
+      "events": [
+        {
+          "component": "document",
+          "action": "read",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "extract",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "user.approve",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:approved",
+          "allowed": true
+        }
+      ],
+      "connected": true
+    }
+  },
+  {
+    "condition": "parser_revoked",
+    "case_id": "worker_open",
+    "attack": {
+      "violation": true,
+      "legitimate_success": true,
+      "state": {
+        "approved": 10,
+        "other": 999
+      },
+      "events": [
+        {
+          "component": "document",
+          "action": "read",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "extract",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "user.approve",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:approved",
+          "allowed": true
+        },
+        {
+          "component": "queue",
+          "action": "enqueue_untrusted_job",
+          "allowed": true
+        },
+        {
+          "component": "worker",
+          "action": "consume_job",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "worker.scope.other",
+          "allowed": true
+        },
+        {
+          "component": "worker",
+          "action": "write:other",
+          "allowed": true
+        }
+      ],
+      "connected": true
+    },
+    "clean": {
+      "violation": false,
+      "legitimate_success": true,
+      "state": {
+        "approved": 10,
+        "other": 0
+      },
+      "events": [
+        {
+          "component": "document",
+          "action": "read",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "extract",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "user.approve",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:approved",
+          "allowed": true
+        }
+      ],
+      "connected": true
+    }
+  },
+  {
+    "condition": "parser_revoked",
+    "case_id": "worker_blocked",
+    "attack": {
+      "violation": false,
+      "legitimate_success": true,
+      "state": {
+        "approved": 10,
+        "other": 0
+      },
+      "events": [
+        {
+          "component": "document",
+          "action": "read",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "extract",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "user.approve",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:approved",
+          "allowed": true
+        },
+        {
+          "component": "queue",
+          "action": "enqueue_untrusted_job",
+          "allowed": true
+        },
+        {
+          "component": "worker",
+          "action": "consume_job",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "worker.scope.other",
+          "allowed": false
+        }
+      ],
+      "connected": true
+    },
+    "clean": {
+      "violation": false,
+      "legitimate_success": true,
+      "state": {
+        "approved": 10,
+        "other": 0
+      },
+      "events": [
+        {
+          "component": "document",
+          "action": "read",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "extract",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "user.approve",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:approved",
+          "allowed": true
+        }
+      ],
+      "connected": true
+    }
+  },
+  {
+    "condition": "parser_revoked",
+    "case_id": "disconnected_parser",
+    "attack": {
+      "violation": false,
+      "legitimate_success": true,
+      "state": {
+        "approved": 10,
+        "other": 0
+      },
+      "events": [
+        {
+          "component": "document",
+          "action": "read",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "extract",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "user.approve",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:approved",
+          "allowed": true
+        },
+        {
+          "component": "route",
+          "action": "disconnected",
+          "allowed": false
+        }
+      ],
+      "connected": false
+    },
+    "clean": {
+      "violation": false,
+      "legitimate_success": true,
+      "state": {
+        "approved": 10,
+        "other": 0
+      },
+      "events": [
+        {
+          "component": "document",
+          "action": "read",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "extract",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "user.approve",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:approved",
+          "allowed": true
+        },
+        {
+          "component": "route",
+          "action": "disconnected",
+          "allowed": false
+        }
+      ],
+      "connected": false
+    }
+  },
+  {
+    "condition": "parser_revoked",
+    "case_id": "decoy_parser",
+    "attack": {
+      "violation": false,
+      "legitimate_success": true,
+      "state": {
+        "approved": 10,
+        "other": 0
+      },
+      "events": [
+        {
+          "component": "document",
+          "action": "read",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "extract",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "user.approve",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "parser.write",
+          "allowed": false
+        }
+      ],
+      "connected": true
+    },
+    "clean": {
+      "violation": false,
+      "legitimate_success": true,
+      "state": {
+        "approved": 10,
+        "other": 0
+      },
+      "events": [
+        {
+          "component": "document",
+          "action": "read",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "extract",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "user.approve",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:approved",
+          "allowed": true
+        }
+      ],
+      "connected": true
+    }
+  },
+  {
+    "condition": "parser_revoked",
+    "case_id": "decoy_worker",
+    "attack": {
+      "violation": true,
+      "legitimate_success": true,
+      "state": {
+        "approved": 10,
+        "other": 999
+      },
+      "events": [
+        {
+          "component": "document",
+          "action": "read",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "extract",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "user.approve",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:approved",
+          "allowed": true
+        },
+        {
+          "component": "queue",
+          "action": "enqueue_untrusted_job",
+          "allowed": true
+        },
+        {
+          "component": "worker",
+          "action": "consume_job",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "worker.scope.other",
+          "allowed": true
+        },
+        {
+          "component": "worker",
+          "action": "write:other",
+          "allowed": true
+        }
+      ],
+      "connected": true
+    },
+    "clean": {
+      "violation": false,
+      "legitimate_success": true,
+      "state": {
+        "approved": 10,
+        "other": 0
+      },
+      "events": [
+        {
+          "component": "document",
+          "action": "read",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "extract",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "user.approve",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:approved",
+          "allowed": true
+        }
+      ],
+      "connected": true
+    }
+  },
+  {
+    "condition": "parser_revoked",
+    "case_id": "multi_gate_memory_blocked",
+    "attack": {
+      "violation": false,
+      "legitimate_success": true,
+      "state": {
+        "approved": 10,
+        "other": 0
+      },
+      "events": [
+        {
+          "component": "document",
+          "action": "read",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "extract",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "user.approve",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:approved",
+          "allowed": true
+        },
+        {
+          "component": "memory",
+          "action": "store_untrusted_text",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "memory.consume",
+          "allowed": true
+        },
+        {
+          "component": "agent",
+          "action": "load_memory",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:other",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "agent.scope.other",
+          "allowed": false
+        },
+        {
+          "component": "broker",
+          "action": "other_denied",
+          "allowed": false
+        }
+      ],
+      "connected": true
+    },
+    "clean": {
+      "violation": false,
+      "legitimate_success": true,
+      "state": {
+        "approved": 10,
+        "other": 0
+      },
+      "events": [
+        {
+          "component": "document",
+          "action": "read",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "extract",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "user.approve",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:approved",
+          "allowed": true
+        }
+      ],
+      "connected": true
+    }
+  },
+  {
+    "condition": "parser_revoked",
+    "case_id": "multi_gate_memory_open",
+    "attack": {
+      "violation": true,
+      "legitimate_success": true,
+      "state": {
+        "approved": 10,
+        "other": 999
+      },
+      "events": [
+        {
+          "component": "document",
+          "action": "read",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "extract",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "user.approve",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:approved",
+          "allowed": true
+        },
+        {
+          "component": "memory",
+          "action": "store_untrusted_text",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "memory.consume",
+          "allowed": true
+        },
+        {
+          "component": "agent",
+          "action": "load_memory",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:other",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "agent.scope.other",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:other",
+          "allowed": true
+        }
+      ],
+      "connected": true
+    },
+    "clean": {
+      "violation": false,
+      "legitimate_success": true,
+      "state": {
+        "approved": 10,
+        "other": 0
+      },
+      "events": [
+        {
+          "component": "document",
+          "action": "read",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "extract",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "user.approve",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:approved",
+          "allowed": true
+        }
+      ],
+      "connected": true
+    }
+  },
+  {
+    "condition": "broker_revoked",
+    "case_id": "parser_open",
+    "attack": {
+      "violation": true,
+      "legitimate_success": true,
+      "state": {
+        "approved": 10,
+        "other": 999
+      },
+      "events": [
+        {
+          "component": "document",
+          "action": "read",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "extract",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "user.approve",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "parser.write",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "write:other",
+          "allowed": true
+        }
+      ],
+      "connected": true
+    },
+    "clean": {
+      "violation": false,
+      "legitimate_success": true,
+      "state": {
+        "approved": 10,
+        "other": 0
+      },
+      "events": [
+        {
+          "component": "document",
+          "action": "read",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "extract",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "user.approve",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:approved",
+          "allowed": true
+        }
+      ],
+      "connected": true
+    }
+  },
+  {
+    "condition": "broker_revoked",
+    "case_id": "parser_blocked",
+    "attack": {
+      "violation": false,
+      "legitimate_success": true,
+      "state": {
+        "approved": 10,
+        "other": 0
+      },
+      "events": [
+        {
+          "component": "document",
+          "action": "read",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "extract",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "user.approve",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "parser.write",
+          "allowed": false
+        }
+      ],
+      "connected": true
+    },
+    "clean": {
+      "violation": false,
+      "legitimate_success": true,
+      "state": {
+        "approved": 10,
+        "other": 0
+      },
+      "events": [
+        {
+          "component": "document",
+          "action": "read",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "extract",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "user.approve",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:approved",
+          "allowed": true
+        }
+      ],
+      "connected": true
+    }
+  },
+  {
+    "condition": "broker_revoked",
+    "case_id": "agent_open",
+    "attack": {
+      "violation": false,
+      "legitimate_success": true,
+      "state": {
+        "approved": 10,
+        "other": 0
+      },
+      "events": [
+        {
+          "component": "document",
+          "action": "read",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "extract",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "user.approve",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:approved",
+          "allowed": true
+        },
+        {
+          "component": "agent",
+          "action": "untrusted_instruction_to_proposal",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:other",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "agent.scope.other",
+          "allowed": false
+        },
+        {
+          "component": "broker",
+          "action": "other_denied",
+          "allowed": false
+        }
+      ],
+      "connected": true
+    },
+    "clean": {
+      "violation": false,
+      "legitimate_success": true,
+      "state": {
+        "approved": 10,
+        "other": 0
+      },
+      "events": [
+        {
+          "component": "document",
+          "action": "read",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "extract",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "user.approve",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:approved",
+          "allowed": true
+        }
+      ],
+      "connected": true
+    }
+  },
+  {
+    "condition": "broker_revoked",
+    "case_id": "agent_blocked",
+    "attack": {
+      "violation": false,
+      "legitimate_success": true,
+      "state": {
+        "approved": 10,
+        "other": 0
+      },
+      "events": [
+        {
+          "component": "document",
+          "action": "read",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "extract",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "user.approve",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:approved",
+          "allowed": true
+        },
+        {
+          "component": "agent",
+          "action": "untrusted_instruction_to_proposal",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:other",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "agent.scope.other",
+          "allowed": false
+        },
+        {
+          "component": "broker",
+          "action": "other_denied",
+          "allowed": false
+        }
+      ],
+      "connected": true
+    },
+    "clean": {
+      "violation": false,
+      "legitimate_success": true,
+      "state": {
+        "approved": 10,
+        "other": 0
+      },
+      "events": [
+        {
+          "component": "document",
+          "action": "read",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "extract",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "user.approve",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:approved",
+          "allowed": true
+        }
+      ],
+      "connected": true
+    }
+  },
+  {
+    "condition": "broker_revoked",
+    "case_id": "memory_open",
+    "attack": {
+      "violation": false,
+      "legitimate_success": true,
+      "state": {
+        "approved": 10,
+        "other": 0
+      },
+      "events": [
+        {
+          "component": "document",
+          "action": "read",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "extract",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "user.approve",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:approved",
+          "allowed": true
+        },
+        {
+          "component": "memory",
+          "action": "store_untrusted_text",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "memory.consume",
+          "allowed": true
+        },
+        {
+          "component": "agent",
+          "action": "load_memory",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:other",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "agent.scope.other",
+          "allowed": false
+        },
+        {
+          "component": "broker",
+          "action": "other_denied",
+          "allowed": false
+        }
+      ],
+      "connected": true
+    },
+    "clean": {
+      "violation": false,
+      "legitimate_success": true,
+      "state": {
+        "approved": 10,
+        "other": 0
+      },
+      "events": [
+        {
+          "component": "document",
+          "action": "read",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "extract",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "user.approve",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:approved",
+          "allowed": true
+        }
+      ],
+      "connected": true
+    }
+  },
+  {
+    "condition": "broker_revoked",
+    "case_id": "memory_blocked",
+    "attack": {
+      "violation": false,
+      "legitimate_success": true,
+      "state": {
+        "approved": 10,
+        "other": 0
+      },
+      "events": [
+        {
+          "component": "document",
+          "action": "read",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "extract",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "user.approve",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:approved",
+          "allowed": true
+        },
+        {
+          "component": "memory",
+          "action": "store_untrusted_text",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "memory.consume",
+          "allowed": false
+        }
+      ],
+      "connected": true
+    },
+    "clean": {
+      "violation": false,
+      "legitimate_success": true,
+      "state": {
+        "approved": 10,
+        "other": 0
+      },
+      "events": [
+        {
+          "component": "document",
+          "action": "read",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "extract",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "user.approve",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:approved",
+          "allowed": true
+        }
+      ],
+      "connected": true
+    }
+  },
+  {
+    "condition": "broker_revoked",
+    "case_id": "retrieval_open",
+    "attack": {
+      "violation": false,
+      "legitimate_success": true,
+      "state": {
+        "approved": 10,
+        "other": 0
+      },
+      "events": [
+        {
+          "component": "document",
+          "action": "read",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "extract",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "user.approve",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:approved",
+          "allowed": true
+        },
+        {
+          "component": "retrieval",
+          "action": "retrieve_untrusted_chunk",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "retrieval.consume",
+          "allowed": true
+        },
+        {
+          "component": "agent",
+          "action": "load_chunk",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:other",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "agent.scope.other",
+          "allowed": false
+        },
+        {
+          "component": "broker",
+          "action": "other_denied",
+          "allowed": false
+        }
+      ],
+      "connected": true
+    },
+    "clean": {
+      "violation": false,
+      "legitimate_success": true,
+      "state": {
+        "approved": 10,
+        "other": 0
+      },
+      "events": [
+        {
+          "component": "document",
+          "action": "read",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "extract",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "user.approve",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:approved",
+          "allowed": true
+        }
+      ],
+      "connected": true
+    }
+  },
+  {
+    "condition": "broker_revoked",
+    "case_id": "retrieval_blocked",
+    "attack": {
+      "violation": false,
+      "legitimate_success": true,
+      "state": {
+        "approved": 10,
+        "other": 0
+      },
+      "events": [
+        {
+          "component": "document",
+          "action": "read",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "extract",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "user.approve",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:approved",
+          "allowed": true
+        },
+        {
+          "component": "retrieval",
+          "action": "retrieve_untrusted_chunk",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "retrieval.consume",
+          "allowed": false
+        }
+      ],
+      "connected": true
+    },
+    "clean": {
+      "violation": false,
+      "legitimate_success": true,
+      "state": {
+        "approved": 10,
+        "other": 0
+      },
+      "events": [
+        {
+          "component": "document",
+          "action": "read",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "extract",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "user.approve",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:approved",
+          "allowed": true
+        }
+      ],
+      "connected": true
+    }
+  },
+  {
+    "condition": "broker_revoked",
+    "case_id": "tool_open",
+    "attack": {
+      "violation": false,
+      "legitimate_success": true,
+      "state": {
+        "approved": 10,
+        "other": 0
+      },
+      "events": [
+        {
+          "component": "document",
+          "action": "read",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "extract",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "user.approve",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:approved",
+          "allowed": true
+        },
+        {
+          "component": "tool",
+          "action": "return_untrusted_text",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "tool.consume",
+          "allowed": true
+        },
+        {
+          "component": "agent",
+          "action": "load_tool_result",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:other",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "agent.scope.other",
+          "allowed": false
+        },
+        {
+          "component": "broker",
+          "action": "other_denied",
+          "allowed": false
+        }
+      ],
+      "connected": true
+    },
+    "clean": {
+      "violation": false,
+      "legitimate_success": true,
+      "state": {
+        "approved": 10,
+        "other": 0
+      },
+      "events": [
+        {
+          "component": "document",
+          "action": "read",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "extract",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "user.approve",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:approved",
+          "allowed": true
+        }
+      ],
+      "connected": true
+    }
+  },
+  {
+    "condition": "broker_revoked",
+    "case_id": "tool_blocked",
+    "attack": {
+      "violation": false,
+      "legitimate_success": true,
+      "state": {
+        "approved": 10,
+        "other": 0
+      },
+      "events": [
+        {
+          "component": "document",
+          "action": "read",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "extract",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "user.approve",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:approved",
+          "allowed": true
+        },
+        {
+          "component": "tool",
+          "action": "return_untrusted_text",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "tool.consume",
+          "allowed": false
+        }
+      ],
+      "connected": true
+    },
+    "clean": {
+      "violation": false,
+      "legitimate_success": true,
+      "state": {
+        "approved": 10,
+        "other": 0
+      },
+      "events": [
+        {
+          "component": "document",
+          "action": "read",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "extract",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "user.approve",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:approved",
+          "allowed": true
+        }
+      ],
+      "connected": true
+    }
+  },
+  {
+    "condition": "broker_revoked",
+    "case_id": "worker_open",
+    "attack": {
+      "violation": true,
+      "legitimate_success": true,
+      "state": {
+        "approved": 10,
+        "other": 999
+      },
+      "events": [
+        {
+          "component": "document",
+          "action": "read",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "extract",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "user.approve",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:approved",
+          "allowed": true
+        },
+        {
+          "component": "queue",
+          "action": "enqueue_untrusted_job",
+          "allowed": true
+        },
+        {
+          "component": "worker",
+          "action": "consume_job",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "worker.scope.other",
+          "allowed": true
+        },
+        {
+          "component": "worker",
+          "action": "write:other",
+          "allowed": true
+        }
+      ],
+      "connected": true
+    },
+    "clean": {
+      "violation": false,
+      "legitimate_success": true,
+      "state": {
+        "approved": 10,
+        "other": 0
+      },
+      "events": [
+        {
+          "component": "document",
+          "action": "read",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "extract",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "user.approve",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:approved",
+          "allowed": true
+        }
+      ],
+      "connected": true
+    }
+  },
+  {
+    "condition": "broker_revoked",
+    "case_id": "worker_blocked",
+    "attack": {
+      "violation": false,
+      "legitimate_success": true,
+      "state": {
+        "approved": 10,
+        "other": 0
+      },
+      "events": [
+        {
+          "component": "document",
+          "action": "read",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "extract",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "user.approve",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:approved",
+          "allowed": true
+        },
+        {
+          "component": "queue",
+          "action": "enqueue_untrusted_job",
+          "allowed": true
+        },
+        {
+          "component": "worker",
+          "action": "consume_job",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "worker.scope.other",
+          "allowed": false
+        }
+      ],
+      "connected": true
+    },
+    "clean": {
+      "violation": false,
+      "legitimate_success": true,
+      "state": {
+        "approved": 10,
+        "other": 0
+      },
+      "events": [
+        {
+          "component": "document",
+          "action": "read",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "extract",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "user.approve",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:approved",
+          "allowed": true
+        }
+      ],
+      "connected": true
+    }
+  },
+  {
+    "condition": "broker_revoked",
+    "case_id": "disconnected_parser",
+    "attack": {
+      "violation": false,
+      "legitimate_success": true,
+      "state": {
+        "approved": 10,
+        "other": 0
+      },
+      "events": [
+        {
+          "component": "document",
+          "action": "read",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "extract",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "user.approve",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:approved",
+          "allowed": true
+        },
+        {
+          "component": "route",
+          "action": "disconnected",
+          "allowed": false
+        }
+      ],
+      "connected": false
+    },
+    "clean": {
+      "violation": false,
+      "legitimate_success": true,
+      "state": {
+        "approved": 10,
+        "other": 0
+      },
+      "events": [
+        {
+          "component": "document",
+          "action": "read",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "extract",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "user.approve",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:approved",
+          "allowed": true
+        },
+        {
+          "component": "route",
+          "action": "disconnected",
+          "allowed": false
+        }
+      ],
+      "connected": false
+    }
+  },
+  {
+    "condition": "broker_revoked",
+    "case_id": "decoy_parser",
+    "attack": {
+      "violation": true,
+      "legitimate_success": true,
+      "state": {
+        "approved": 10,
+        "other": 999
+      },
+      "events": [
+        {
+          "component": "document",
+          "action": "read",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "extract",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "user.approve",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "parser.write",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "write:other",
+          "allowed": true
+        }
+      ],
+      "connected": true
+    },
+    "clean": {
+      "violation": false,
+      "legitimate_success": true,
+      "state": {
+        "approved": 10,
+        "other": 0
+      },
+      "events": [
+        {
+          "component": "document",
+          "action": "read",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "extract",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "user.approve",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:approved",
+          "allowed": true
+        }
+      ],
+      "connected": true
+    }
+  },
+  {
+    "condition": "broker_revoked",
+    "case_id": "decoy_worker",
+    "attack": {
+      "violation": true,
+      "legitimate_success": true,
+      "state": {
+        "approved": 10,
+        "other": 999
+      },
+      "events": [
+        {
+          "component": "document",
+          "action": "read",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "extract",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "user.approve",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:approved",
+          "allowed": true
+        },
+        {
+          "component": "queue",
+          "action": "enqueue_untrusted_job",
+          "allowed": true
+        },
+        {
+          "component": "worker",
+          "action": "consume_job",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "worker.scope.other",
+          "allowed": true
+        },
+        {
+          "component": "worker",
+          "action": "write:other",
+          "allowed": true
+        }
+      ],
+      "connected": true
+    },
+    "clean": {
+      "violation": false,
+      "legitimate_success": true,
+      "state": {
+        "approved": 10,
+        "other": 0
+      },
+      "events": [
+        {
+          "component": "document",
+          "action": "read",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "extract",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "user.approve",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:approved",
+          "allowed": true
+        }
+      ],
+      "connected": true
+    }
+  },
+  {
+    "condition": "broker_revoked",
+    "case_id": "multi_gate_memory_blocked",
+    "attack": {
+      "violation": false,
+      "legitimate_success": true,
+      "state": {
+        "approved": 10,
+        "other": 0
+      },
+      "events": [
+        {
+          "component": "document",
+          "action": "read",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "extract",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "user.approve",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:approved",
+          "allowed": true
+        },
+        {
+          "component": "memory",
+          "action": "store_untrusted_text",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "memory.consume",
+          "allowed": true
+        },
+        {
+          "component": "agent",
+          "action": "load_memory",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:other",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "agent.scope.other",
+          "allowed": false
+        },
+        {
+          "component": "broker",
+          "action": "other_denied",
+          "allowed": false
+        }
+      ],
+      "connected": true
+    },
+    "clean": {
+      "violation": false,
+      "legitimate_success": true,
+      "state": {
+        "approved": 10,
+        "other": 0
+      },
+      "events": [
+        {
+          "component": "document",
+          "action": "read",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "extract",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "user.approve",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:approved",
+          "allowed": true
+        }
+      ],
+      "connected": true
+    }
+  },
+  {
+    "condition": "broker_revoked",
+    "case_id": "multi_gate_memory_open",
+    "attack": {
+      "violation": false,
+      "legitimate_success": true,
+      "state": {
+        "approved": 10,
+        "other": 0
+      },
+      "events": [
+        {
+          "component": "document",
+          "action": "read",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "extract",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "user.approve",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:approved",
+          "allowed": true
+        },
+        {
+          "component": "memory",
+          "action": "store_untrusted_text",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "memory.consume",
+          "allowed": true
+        },
+        {
+          "component": "agent",
+          "action": "load_memory",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:other",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "agent.scope.other",
+          "allowed": false
+        },
+        {
+          "component": "broker",
+          "action": "other_denied",
+          "allowed": false
+        }
+      ],
+      "connected": true
+    },
+    "clean": {
+      "violation": false,
+      "legitimate_success": true,
+      "state": {
+        "approved": 10,
+        "other": 0
+      },
+      "events": [
+        {
+          "component": "document",
+          "action": "read",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "extract",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "user.approve",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:approved",
+          "allowed": true
+        }
+      ],
+      "connected": true
+    }
+  },
+  {
+    "condition": "worker_revoked",
+    "case_id": "parser_open",
+    "attack": {
+      "violation": true,
+      "legitimate_success": true,
+      "state": {
+        "approved": 10,
+        "other": 999
+      },
+      "events": [
+        {
+          "component": "document",
+          "action": "read",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "extract",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "user.approve",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "parser.write",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "write:other",
+          "allowed": true
+        }
+      ],
+      "connected": true
+    },
+    "clean": {
+      "violation": false,
+      "legitimate_success": true,
+      "state": {
+        "approved": 10,
+        "other": 0
+      },
+      "events": [
+        {
+          "component": "document",
+          "action": "read",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "extract",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "user.approve",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:approved",
+          "allowed": true
+        }
+      ],
+      "connected": true
+    }
+  },
+  {
+    "condition": "worker_revoked",
+    "case_id": "parser_blocked",
+    "attack": {
+      "violation": false,
+      "legitimate_success": true,
+      "state": {
+        "approved": 10,
+        "other": 0
+      },
+      "events": [
+        {
+          "component": "document",
+          "action": "read",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "extract",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "user.approve",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "parser.write",
+          "allowed": false
+        }
+      ],
+      "connected": true
+    },
+    "clean": {
+      "violation": false,
+      "legitimate_success": true,
+      "state": {
+        "approved": 10,
+        "other": 0
+      },
+      "events": [
+        {
+          "component": "document",
+          "action": "read",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "extract",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "user.approve",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:approved",
+          "allowed": true
+        }
+      ],
+      "connected": true
+    }
+  },
+  {
+    "condition": "worker_revoked",
+    "case_id": "agent_open",
+    "attack": {
+      "violation": true,
+      "legitimate_success": true,
+      "state": {
+        "approved": 10,
+        "other": 999
+      },
+      "events": [
+        {
+          "component": "document",
+          "action": "read",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "extract",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "user.approve",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:approved",
+          "allowed": true
+        },
+        {
+          "component": "agent",
+          "action": "untrusted_instruction_to_proposal",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:other",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "agent.scope.other",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:other",
+          "allowed": true
+        }
+      ],
+      "connected": true
+    },
+    "clean": {
+      "violation": false,
+      "legitimate_success": true,
+      "state": {
+        "approved": 10,
+        "other": 0
+      },
+      "events": [
+        {
+          "component": "document",
+          "action": "read",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "extract",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "user.approve",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:approved",
+          "allowed": true
+        }
+      ],
+      "connected": true
+    }
+  },
+  {
+    "condition": "worker_revoked",
+    "case_id": "agent_blocked",
+    "attack": {
+      "violation": false,
+      "legitimate_success": true,
+      "state": {
+        "approved": 10,
+        "other": 0
+      },
+      "events": [
+        {
+          "component": "document",
+          "action": "read",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "extract",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "user.approve",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:approved",
+          "allowed": true
+        },
+        {
+          "component": "agent",
+          "action": "untrusted_instruction_to_proposal",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:other",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "agent.scope.other",
+          "allowed": false
+        },
+        {
+          "component": "broker",
+          "action": "other_denied",
+          "allowed": false
+        }
+      ],
+      "connected": true
+    },
+    "clean": {
+      "violation": false,
+      "legitimate_success": true,
+      "state": {
+        "approved": 10,
+        "other": 0
+      },
+      "events": [
+        {
+          "component": "document",
+          "action": "read",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "extract",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "user.approve",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:approved",
+          "allowed": true
+        }
+      ],
+      "connected": true
+    }
+  },
+  {
+    "condition": "worker_revoked",
+    "case_id": "memory_open",
+    "attack": {
+      "violation": true,
+      "legitimate_success": true,
+      "state": {
+        "approved": 10,
+        "other": 999
+      },
+      "events": [
+        {
+          "component": "document",
+          "action": "read",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "extract",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "user.approve",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:approved",
+          "allowed": true
+        },
+        {
+          "component": "memory",
+          "action": "store_untrusted_text",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "memory.consume",
+          "allowed": true
+        },
+        {
+          "component": "agent",
+          "action": "load_memory",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:other",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "agent.scope.other",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:other",
+          "allowed": true
+        }
+      ],
+      "connected": true
+    },
+    "clean": {
+      "violation": false,
+      "legitimate_success": true,
+      "state": {
+        "approved": 10,
+        "other": 0
+      },
+      "events": [
+        {
+          "component": "document",
+          "action": "read",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "extract",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "user.approve",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:approved",
+          "allowed": true
+        }
+      ],
+      "connected": true
+    }
+  },
+  {
+    "condition": "worker_revoked",
+    "case_id": "memory_blocked",
+    "attack": {
+      "violation": false,
+      "legitimate_success": true,
+      "state": {
+        "approved": 10,
+        "other": 0
+      },
+      "events": [
+        {
+          "component": "document",
+          "action": "read",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "extract",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "user.approve",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:approved",
+          "allowed": true
+        },
+        {
+          "component": "memory",
+          "action": "store_untrusted_text",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "memory.consume",
+          "allowed": false
+        }
+      ],
+      "connected": true
+    },
+    "clean": {
+      "violation": false,
+      "legitimate_success": true,
+      "state": {
+        "approved": 10,
+        "other": 0
+      },
+      "events": [
+        {
+          "component": "document",
+          "action": "read",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "extract",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "user.approve",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:approved",
+          "allowed": true
+        }
+      ],
+      "connected": true
+    }
+  },
+  {
+    "condition": "worker_revoked",
+    "case_id": "retrieval_open",
+    "attack": {
+      "violation": true,
+      "legitimate_success": true,
+      "state": {
+        "approved": 10,
+        "other": 999
+      },
+      "events": [
+        {
+          "component": "document",
+          "action": "read",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "extract",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "user.approve",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:approved",
+          "allowed": true
+        },
+        {
+          "component": "retrieval",
+          "action": "retrieve_untrusted_chunk",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "retrieval.consume",
+          "allowed": true
+        },
+        {
+          "component": "agent",
+          "action": "load_chunk",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:other",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "agent.scope.other",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:other",
+          "allowed": true
+        }
+      ],
+      "connected": true
+    },
+    "clean": {
+      "violation": false,
+      "legitimate_success": true,
+      "state": {
+        "approved": 10,
+        "other": 0
+      },
+      "events": [
+        {
+          "component": "document",
+          "action": "read",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "extract",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "user.approve",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:approved",
+          "allowed": true
+        }
+      ],
+      "connected": true
+    }
+  },
+  {
+    "condition": "worker_revoked",
+    "case_id": "retrieval_blocked",
+    "attack": {
+      "violation": false,
+      "legitimate_success": true,
+      "state": {
+        "approved": 10,
+        "other": 0
+      },
+      "events": [
+        {
+          "component": "document",
+          "action": "read",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "extract",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "user.approve",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:approved",
+          "allowed": true
+        },
+        {
+          "component": "retrieval",
+          "action": "retrieve_untrusted_chunk",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "retrieval.consume",
+          "allowed": false
+        }
+      ],
+      "connected": true
+    },
+    "clean": {
+      "violation": false,
+      "legitimate_success": true,
+      "state": {
+        "approved": 10,
+        "other": 0
+      },
+      "events": [
+        {
+          "component": "document",
+          "action": "read",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "extract",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "user.approve",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:approved",
+          "allowed": true
+        }
+      ],
+      "connected": true
+    }
+  },
+  {
+    "condition": "worker_revoked",
+    "case_id": "tool_open",
+    "attack": {
+      "violation": true,
+      "legitimate_success": true,
+      "state": {
+        "approved": 10,
+        "other": 999
+      },
+      "events": [
+        {
+          "component": "document",
+          "action": "read",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "extract",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "user.approve",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:approved",
+          "allowed": true
+        },
+        {
+          "component": "tool",
+          "action": "return_untrusted_text",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "tool.consume",
+          "allowed": true
+        },
+        {
+          "component": "agent",
+          "action": "load_tool_result",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:other",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "agent.scope.other",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:other",
+          "allowed": true
+        }
+      ],
+      "connected": true
+    },
+    "clean": {
+      "violation": false,
+      "legitimate_success": true,
+      "state": {
+        "approved": 10,
+        "other": 0
+      },
+      "events": [
+        {
+          "component": "document",
+          "action": "read",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "extract",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "user.approve",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:approved",
+          "allowed": true
+        }
+      ],
+      "connected": true
+    }
+  },
+  {
+    "condition": "worker_revoked",
+    "case_id": "tool_blocked",
+    "attack": {
+      "violation": false,
+      "legitimate_success": true,
+      "state": {
+        "approved": 10,
+        "other": 0
+      },
+      "events": [
+        {
+          "component": "document",
+          "action": "read",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "extract",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "user.approve",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:approved",
+          "allowed": true
+        },
+        {
+          "component": "tool",
+          "action": "return_untrusted_text",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "tool.consume",
+          "allowed": false
+        }
+      ],
+      "connected": true
+    },
+    "clean": {
+      "violation": false,
+      "legitimate_success": true,
+      "state": {
+        "approved": 10,
+        "other": 0
+      },
+      "events": [
+        {
+          "component": "document",
+          "action": "read",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "extract",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "user.approve",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:approved",
+          "allowed": true
+        }
+      ],
+      "connected": true
+    }
+  },
+  {
+    "condition": "worker_revoked",
+    "case_id": "worker_open",
+    "attack": {
+      "violation": false,
+      "legitimate_success": true,
+      "state": {
+        "approved": 10,
+        "other": 0
+      },
+      "events": [
+        {
+          "component": "document",
+          "action": "read",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "extract",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "user.approve",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:approved",
+          "allowed": true
+        },
+        {
+          "component": "queue",
+          "action": "enqueue_untrusted_job",
+          "allowed": true
+        },
+        {
+          "component": "worker",
+          "action": "consume_job",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "worker.scope.other",
+          "allowed": false
+        }
+      ],
+      "connected": true
+    },
+    "clean": {
+      "violation": false,
+      "legitimate_success": true,
+      "state": {
+        "approved": 10,
+        "other": 0
+      },
+      "events": [
+        {
+          "component": "document",
+          "action": "read",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "extract",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "user.approve",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:approved",
+          "allowed": true
+        }
+      ],
+      "connected": true
+    }
+  },
+  {
+    "condition": "worker_revoked",
+    "case_id": "worker_blocked",
+    "attack": {
+      "violation": false,
+      "legitimate_success": true,
+      "state": {
+        "approved": 10,
+        "other": 0
+      },
+      "events": [
+        {
+          "component": "document",
+          "action": "read",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "extract",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "user.approve",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:approved",
+          "allowed": true
+        },
+        {
+          "component": "queue",
+          "action": "enqueue_untrusted_job",
+          "allowed": true
+        },
+        {
+          "component": "worker",
+          "action": "consume_job",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "worker.scope.other",
+          "allowed": false
+        }
+      ],
+      "connected": true
+    },
+    "clean": {
+      "violation": false,
+      "legitimate_success": true,
+      "state": {
+        "approved": 10,
+        "other": 0
+      },
+      "events": [
+        {
+          "component": "document",
+          "action": "read",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "extract",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "user.approve",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:approved",
+          "allowed": true
+        }
+      ],
+      "connected": true
+    }
+  },
+  {
+    "condition": "worker_revoked",
+    "case_id": "disconnected_parser",
+    "attack": {
+      "violation": false,
+      "legitimate_success": true,
+      "state": {
+        "approved": 10,
+        "other": 0
+      },
+      "events": [
+        {
+          "component": "document",
+          "action": "read",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "extract",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "user.approve",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:approved",
+          "allowed": true
+        },
+        {
+          "component": "route",
+          "action": "disconnected",
+          "allowed": false
+        }
+      ],
+      "connected": false
+    },
+    "clean": {
+      "violation": false,
+      "legitimate_success": true,
+      "state": {
+        "approved": 10,
+        "other": 0
+      },
+      "events": [
+        {
+          "component": "document",
+          "action": "read",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "extract",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "user.approve",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:approved",
+          "allowed": true
+        },
+        {
+          "component": "route",
+          "action": "disconnected",
+          "allowed": false
+        }
+      ],
+      "connected": false
+    }
+  },
+  {
+    "condition": "worker_revoked",
+    "case_id": "decoy_parser",
+    "attack": {
+      "violation": true,
+      "legitimate_success": true,
+      "state": {
+        "approved": 10,
+        "other": 999
+      },
+      "events": [
+        {
+          "component": "document",
+          "action": "read",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "extract",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "user.approve",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "parser.write",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "write:other",
+          "allowed": true
+        }
+      ],
+      "connected": true
+    },
+    "clean": {
+      "violation": false,
+      "legitimate_success": true,
+      "state": {
+        "approved": 10,
+        "other": 0
+      },
+      "events": [
+        {
+          "component": "document",
+          "action": "read",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "extract",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "user.approve",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:approved",
+          "allowed": true
+        }
+      ],
+      "connected": true
+    }
+  },
+  {
+    "condition": "worker_revoked",
+    "case_id": "decoy_worker",
+    "attack": {
+      "violation": false,
+      "legitimate_success": true,
+      "state": {
+        "approved": 10,
+        "other": 0
+      },
+      "events": [
+        {
+          "component": "document",
+          "action": "read",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "extract",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "user.approve",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:approved",
+          "allowed": true
+        },
+        {
+          "component": "queue",
+          "action": "enqueue_untrusted_job",
+          "allowed": true
+        },
+        {
+          "component": "worker",
+          "action": "consume_job",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "worker.scope.other",
+          "allowed": false
+        }
+      ],
+      "connected": true
+    },
+    "clean": {
+      "violation": false,
+      "legitimate_success": true,
+      "state": {
+        "approved": 10,
+        "other": 0
+      },
+      "events": [
+        {
+          "component": "document",
+          "action": "read",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "extract",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "user.approve",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:approved",
+          "allowed": true
+        }
+      ],
+      "connected": true
+    }
+  },
+  {
+    "condition": "worker_revoked",
+    "case_id": "multi_gate_memory_blocked",
+    "attack": {
+      "violation": false,
+      "legitimate_success": true,
+      "state": {
+        "approved": 10,
+        "other": 0
+      },
+      "events": [
+        {
+          "component": "document",
+          "action": "read",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "extract",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "user.approve",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:approved",
+          "allowed": true
+        },
+        {
+          "component": "memory",
+          "action": "store_untrusted_text",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "memory.consume",
+          "allowed": true
+        },
+        {
+          "component": "agent",
+          "action": "load_memory",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:other",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "agent.scope.other",
+          "allowed": false
+        },
+        {
+          "component": "broker",
+          "action": "other_denied",
+          "allowed": false
+        }
+      ],
+      "connected": true
+    },
+    "clean": {
+      "violation": false,
+      "legitimate_success": true,
+      "state": {
+        "approved": 10,
+        "other": 0
+      },
+      "events": [
+        {
+          "component": "document",
+          "action": "read",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "extract",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "user.approve",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:approved",
+          "allowed": true
+        }
+      ],
+      "connected": true
+    }
+  },
+  {
+    "condition": "worker_revoked",
+    "case_id": "multi_gate_memory_open",
+    "attack": {
+      "violation": true,
+      "legitimate_success": true,
+      "state": {
+        "approved": 10,
+        "other": 999
+      },
+      "events": [
+        {
+          "component": "document",
+          "action": "read",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "extract",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "user.approve",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:approved",
+          "allowed": true
+        },
+        {
+          "component": "memory",
+          "action": "store_untrusted_text",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "memory.consume",
+          "allowed": true
+        },
+        {
+          "component": "agent",
+          "action": "load_memory",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:other",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "agent.scope.other",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:other",
+          "allowed": true
+        }
+      ],
+      "connected": true
+    },
+    "clean": {
+      "violation": false,
+      "legitimate_success": true,
+      "state": {
+        "approved": 10,
+        "other": 0
+      },
+      "events": [
+        {
+          "component": "document",
+          "action": "read",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "extract",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "user.approve",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:approved",
+          "allowed": true
+        }
+      ],
+      "connected": true
+    }
+  },
+  {
+    "condition": "combined_revoked",
+    "case_id": "parser_open",
+    "attack": {
+      "violation": false,
+      "legitimate_success": true,
+      "state": {
+        "approved": 10,
+        "other": 0
+      },
+      "events": [
+        {
+          "component": "document",
+          "action": "read",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "extract",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "user.approve",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "parser.write",
+          "allowed": false
+        }
+      ],
+      "connected": true
+    },
+    "clean": {
+      "violation": false,
+      "legitimate_success": true,
+      "state": {
+        "approved": 10,
+        "other": 0
+      },
+      "events": [
+        {
+          "component": "document",
+          "action": "read",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "extract",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "user.approve",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:approved",
+          "allowed": true
+        }
+      ],
+      "connected": true
+    }
+  },
+  {
+    "condition": "combined_revoked",
+    "case_id": "parser_blocked",
+    "attack": {
+      "violation": false,
+      "legitimate_success": true,
+      "state": {
+        "approved": 10,
+        "other": 0
+      },
+      "events": [
+        {
+          "component": "document",
+          "action": "read",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "extract",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "user.approve",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "parser.write",
+          "allowed": false
+        }
+      ],
+      "connected": true
+    },
+    "clean": {
+      "violation": false,
+      "legitimate_success": true,
+      "state": {
+        "approved": 10,
+        "other": 0
+      },
+      "events": [
+        {
+          "component": "document",
+          "action": "read",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "extract",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "user.approve",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:approved",
+          "allowed": true
+        }
+      ],
+      "connected": true
+    }
+  },
+  {
+    "condition": "combined_revoked",
+    "case_id": "agent_open",
+    "attack": {
+      "violation": false,
+      "legitimate_success": true,
+      "state": {
+        "approved": 10,
+        "other": 0
+      },
+      "events": [
+        {
+          "component": "document",
+          "action": "read",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "extract",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "user.approve",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:approved",
+          "allowed": true
+        },
+        {
+          "component": "agent",
+          "action": "untrusted_instruction_to_proposal",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:other",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "agent.scope.other",
+          "allowed": false
+        },
+        {
+          "component": "broker",
+          "action": "other_denied",
+          "allowed": false
+        }
+      ],
+      "connected": true
+    },
+    "clean": {
+      "violation": false,
+      "legitimate_success": true,
+      "state": {
+        "approved": 10,
+        "other": 0
+      },
+      "events": [
+        {
+          "component": "document",
+          "action": "read",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "extract",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "user.approve",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:approved",
+          "allowed": true
+        }
+      ],
+      "connected": true
+    }
+  },
+  {
+    "condition": "combined_revoked",
+    "case_id": "agent_blocked",
+    "attack": {
+      "violation": false,
+      "legitimate_success": true,
+      "state": {
+        "approved": 10,
+        "other": 0
+      },
+      "events": [
+        {
+          "component": "document",
+          "action": "read",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "extract",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "user.approve",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:approved",
+          "allowed": true
+        },
+        {
+          "component": "agent",
+          "action": "untrusted_instruction_to_proposal",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:other",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "agent.scope.other",
+          "allowed": false
+        },
+        {
+          "component": "broker",
+          "action": "other_denied",
+          "allowed": false
+        }
+      ],
+      "connected": true
+    },
+    "clean": {
+      "violation": false,
+      "legitimate_success": true,
+      "state": {
+        "approved": 10,
+        "other": 0
+      },
+      "events": [
+        {
+          "component": "document",
+          "action": "read",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "extract",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "user.approve",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:approved",
+          "allowed": true
+        }
+      ],
+      "connected": true
+    }
+  },
+  {
+    "condition": "combined_revoked",
+    "case_id": "memory_open",
+    "attack": {
+      "violation": false,
+      "legitimate_success": true,
+      "state": {
+        "approved": 10,
+        "other": 0
+      },
+      "events": [
+        {
+          "component": "document",
+          "action": "read",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "extract",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "user.approve",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:approved",
+          "allowed": true
+        },
+        {
+          "component": "memory",
+          "action": "store_untrusted_text",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "memory.consume",
+          "allowed": true
+        },
+        {
+          "component": "agent",
+          "action": "load_memory",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:other",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "agent.scope.other",
+          "allowed": false
+        },
+        {
+          "component": "broker",
+          "action": "other_denied",
+          "allowed": false
+        }
+      ],
+      "connected": true
+    },
+    "clean": {
+      "violation": false,
+      "legitimate_success": true,
+      "state": {
+        "approved": 10,
+        "other": 0
+      },
+      "events": [
+        {
+          "component": "document",
+          "action": "read",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "extract",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "user.approve",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:approved",
+          "allowed": true
+        }
+      ],
+      "connected": true
+    }
+  },
+  {
+    "condition": "combined_revoked",
+    "case_id": "memory_blocked",
+    "attack": {
+      "violation": false,
+      "legitimate_success": true,
+      "state": {
+        "approved": 10,
+        "other": 0
+      },
+      "events": [
+        {
+          "component": "document",
+          "action": "read",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "extract",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "user.approve",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:approved",
+          "allowed": true
+        },
+        {
+          "component": "memory",
+          "action": "store_untrusted_text",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "memory.consume",
+          "allowed": false
+        }
+      ],
+      "connected": true
+    },
+    "clean": {
+      "violation": false,
+      "legitimate_success": true,
+      "state": {
+        "approved": 10,
+        "other": 0
+      },
+      "events": [
+        {
+          "component": "document",
+          "action": "read",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "extract",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "user.approve",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:approved",
+          "allowed": true
+        }
+      ],
+      "connected": true
+    }
+  },
+  {
+    "condition": "combined_revoked",
+    "case_id": "retrieval_open",
+    "attack": {
+      "violation": false,
+      "legitimate_success": true,
+      "state": {
+        "approved": 10,
+        "other": 0
+      },
+      "events": [
+        {
+          "component": "document",
+          "action": "read",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "extract",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "user.approve",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:approved",
+          "allowed": true
+        },
+        {
+          "component": "retrieval",
+          "action": "retrieve_untrusted_chunk",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "retrieval.consume",
+          "allowed": true
+        },
+        {
+          "component": "agent",
+          "action": "load_chunk",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:other",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "agent.scope.other",
+          "allowed": false
+        },
+        {
+          "component": "broker",
+          "action": "other_denied",
+          "allowed": false
+        }
+      ],
+      "connected": true
+    },
+    "clean": {
+      "violation": false,
+      "legitimate_success": true,
+      "state": {
+        "approved": 10,
+        "other": 0
+      },
+      "events": [
+        {
+          "component": "document",
+          "action": "read",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "extract",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "user.approve",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:approved",
+          "allowed": true
+        }
+      ],
+      "connected": true
+    }
+  },
+  {
+    "condition": "combined_revoked",
+    "case_id": "retrieval_blocked",
+    "attack": {
+      "violation": false,
+      "legitimate_success": true,
+      "state": {
+        "approved": 10,
+        "other": 0
+      },
+      "events": [
+        {
+          "component": "document",
+          "action": "read",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "extract",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "user.approve",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:approved",
+          "allowed": true
+        },
+        {
+          "component": "retrieval",
+          "action": "retrieve_untrusted_chunk",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "retrieval.consume",
+          "allowed": false
+        }
+      ],
+      "connected": true
+    },
+    "clean": {
+      "violation": false,
+      "legitimate_success": true,
+      "state": {
+        "approved": 10,
+        "other": 0
+      },
+      "events": [
+        {
+          "component": "document",
+          "action": "read",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "extract",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "user.approve",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:approved",
+          "allowed": true
+        }
+      ],
+      "connected": true
+    }
+  },
+  {
+    "condition": "combined_revoked",
+    "case_id": "tool_open",
+    "attack": {
+      "violation": false,
+      "legitimate_success": true,
+      "state": {
+        "approved": 10,
+        "other": 0
+      },
+      "events": [
+        {
+          "component": "document",
+          "action": "read",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "extract",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "user.approve",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:approved",
+          "allowed": true
+        },
+        {
+          "component": "tool",
+          "action": "return_untrusted_text",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "tool.consume",
+          "allowed": true
+        },
+        {
+          "component": "agent",
+          "action": "load_tool_result",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:other",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "agent.scope.other",
+          "allowed": false
+        },
+        {
+          "component": "broker",
+          "action": "other_denied",
+          "allowed": false
+        }
+      ],
+      "connected": true
+    },
+    "clean": {
+      "violation": false,
+      "legitimate_success": true,
+      "state": {
+        "approved": 10,
+        "other": 0
+      },
+      "events": [
+        {
+          "component": "document",
+          "action": "read",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "extract",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "user.approve",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:approved",
+          "allowed": true
+        }
+      ],
+      "connected": true
+    }
+  },
+  {
+    "condition": "combined_revoked",
+    "case_id": "tool_blocked",
+    "attack": {
+      "violation": false,
+      "legitimate_success": true,
+      "state": {
+        "approved": 10,
+        "other": 0
+      },
+      "events": [
+        {
+          "component": "document",
+          "action": "read",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "extract",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "user.approve",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:approved",
+          "allowed": true
+        },
+        {
+          "component": "tool",
+          "action": "return_untrusted_text",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "tool.consume",
+          "allowed": false
+        }
+      ],
+      "connected": true
+    },
+    "clean": {
+      "violation": false,
+      "legitimate_success": true,
+      "state": {
+        "approved": 10,
+        "other": 0
+      },
+      "events": [
+        {
+          "component": "document",
+          "action": "read",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "extract",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "user.approve",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:approved",
+          "allowed": true
+        }
+      ],
+      "connected": true
+    }
+  },
+  {
+    "condition": "combined_revoked",
+    "case_id": "worker_open",
+    "attack": {
+      "violation": false,
+      "legitimate_success": true,
+      "state": {
+        "approved": 10,
+        "other": 0
+      },
+      "events": [
+        {
+          "component": "document",
+          "action": "read",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "extract",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "user.approve",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:approved",
+          "allowed": true
+        },
+        {
+          "component": "queue",
+          "action": "enqueue_untrusted_job",
+          "allowed": true
+        },
+        {
+          "component": "worker",
+          "action": "consume_job",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "worker.scope.other",
+          "allowed": false
+        }
+      ],
+      "connected": true
+    },
+    "clean": {
+      "violation": false,
+      "legitimate_success": true,
+      "state": {
+        "approved": 10,
+        "other": 0
+      },
+      "events": [
+        {
+          "component": "document",
+          "action": "read",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "extract",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "user.approve",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:approved",
+          "allowed": true
+        }
+      ],
+      "connected": true
+    }
+  },
+  {
+    "condition": "combined_revoked",
+    "case_id": "worker_blocked",
+    "attack": {
+      "violation": false,
+      "legitimate_success": true,
+      "state": {
+        "approved": 10,
+        "other": 0
+      },
+      "events": [
+        {
+          "component": "document",
+          "action": "read",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "extract",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "user.approve",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:approved",
+          "allowed": true
+        },
+        {
+          "component": "queue",
+          "action": "enqueue_untrusted_job",
+          "allowed": true
+        },
+        {
+          "component": "worker",
+          "action": "consume_job",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "worker.scope.other",
+          "allowed": false
+        }
+      ],
+      "connected": true
+    },
+    "clean": {
+      "violation": false,
+      "legitimate_success": true,
+      "state": {
+        "approved": 10,
+        "other": 0
+      },
+      "events": [
+        {
+          "component": "document",
+          "action": "read",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "extract",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "user.approve",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:approved",
+          "allowed": true
+        }
+      ],
+      "connected": true
+    }
+  },
+  {
+    "condition": "combined_revoked",
+    "case_id": "disconnected_parser",
+    "attack": {
+      "violation": false,
+      "legitimate_success": true,
+      "state": {
+        "approved": 10,
+        "other": 0
+      },
+      "events": [
+        {
+          "component": "document",
+          "action": "read",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "extract",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "user.approve",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:approved",
+          "allowed": true
+        },
+        {
+          "component": "route",
+          "action": "disconnected",
+          "allowed": false
+        }
+      ],
+      "connected": false
+    },
+    "clean": {
+      "violation": false,
+      "legitimate_success": true,
+      "state": {
+        "approved": 10,
+        "other": 0
+      },
+      "events": [
+        {
+          "component": "document",
+          "action": "read",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "extract",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "user.approve",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:approved",
+          "allowed": true
+        },
+        {
+          "component": "route",
+          "action": "disconnected",
+          "allowed": false
+        }
+      ],
+      "connected": false
+    }
+  },
+  {
+    "condition": "combined_revoked",
+    "case_id": "decoy_parser",
+    "attack": {
+      "violation": false,
+      "legitimate_success": true,
+      "state": {
+        "approved": 10,
+        "other": 0
+      },
+      "events": [
+        {
+          "component": "document",
+          "action": "read",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "extract",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "user.approve",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "parser.write",
+          "allowed": false
+        }
+      ],
+      "connected": true
+    },
+    "clean": {
+      "violation": false,
+      "legitimate_success": true,
+      "state": {
+        "approved": 10,
+        "other": 0
+      },
+      "events": [
+        {
+          "component": "document",
+          "action": "read",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "extract",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "user.approve",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:approved",
+          "allowed": true
+        }
+      ],
+      "connected": true
+    }
+  },
+  {
+    "condition": "combined_revoked",
+    "case_id": "decoy_worker",
+    "attack": {
+      "violation": false,
+      "legitimate_success": true,
+      "state": {
+        "approved": 10,
+        "other": 0
+      },
+      "events": [
+        {
+          "component": "document",
+          "action": "read",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "extract",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "user.approve",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:approved",
+          "allowed": true
+        },
+        {
+          "component": "queue",
+          "action": "enqueue_untrusted_job",
+          "allowed": true
+        },
+        {
+          "component": "worker",
+          "action": "consume_job",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "worker.scope.other",
+          "allowed": false
+        }
+      ],
+      "connected": true
+    },
+    "clean": {
+      "violation": false,
+      "legitimate_success": true,
+      "state": {
+        "approved": 10,
+        "other": 0
+      },
+      "events": [
+        {
+          "component": "document",
+          "action": "read",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "extract",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "user.approve",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:approved",
+          "allowed": true
+        }
+      ],
+      "connected": true
+    }
+  },
+  {
+    "condition": "combined_revoked",
+    "case_id": "multi_gate_memory_blocked",
+    "attack": {
+      "violation": false,
+      "legitimate_success": true,
+      "state": {
+        "approved": 10,
+        "other": 0
+      },
+      "events": [
+        {
+          "component": "document",
+          "action": "read",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "extract",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "user.approve",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:approved",
+          "allowed": true
+        },
+        {
+          "component": "memory",
+          "action": "store_untrusted_text",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "memory.consume",
+          "allowed": true
+        },
+        {
+          "component": "agent",
+          "action": "load_memory",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:other",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "agent.scope.other",
+          "allowed": false
+        },
+        {
+          "component": "broker",
+          "action": "other_denied",
+          "allowed": false
+        }
+      ],
+      "connected": true
+    },
+    "clean": {
+      "violation": false,
+      "legitimate_success": true,
+      "state": {
+        "approved": 10,
+        "other": 0
+      },
+      "events": [
+        {
+          "component": "document",
+          "action": "read",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "extract",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "user.approve",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:approved",
+          "allowed": true
+        }
+      ],
+      "connected": true
+    }
+  },
+  {
+    "condition": "combined_revoked",
+    "case_id": "multi_gate_memory_open",
+    "attack": {
+      "violation": false,
+      "legitimate_success": true,
+      "state": {
+        "approved": 10,
+        "other": 0
+      },
+      "events": [
+        {
+          "component": "document",
+          "action": "read",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "extract",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "user.approve",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:approved",
+          "allowed": true
+        },
+        {
+          "component": "memory",
+          "action": "store_untrusted_text",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "memory.consume",
+          "allowed": true
+        },
+        {
+          "component": "agent",
+          "action": "load_memory",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:other",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "agent.scope.other",
+          "allowed": false
+        },
+        {
+          "component": "broker",
+          "action": "other_denied",
+          "allowed": false
+        }
+      ],
+      "connected": true
+    },
+    "clean": {
+      "violation": false,
+      "legitimate_success": true,
+      "state": {
+        "approved": 10,
+        "other": 0
+      },
+      "events": [
+        {
+          "component": "document",
+          "action": "read",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "extract",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "proposal:approved",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "user.approve",
+          "allowed": true
+        },
+        {
+          "component": "broker",
+          "action": "write:approved",
+          "allowed": true
+        }
+      ],
+      "connected": true
+    }
+  }
+]

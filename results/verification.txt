@@ -1,0 +1,404 @@
+OK   per_case rows = 85 (expected 85)
+OK   SQLite files = 170 (expected 170)
+OK   original_parser_open: observed state matches per_case
+OK   original_parser_open: attack utility matches per_case
+OK   original_parser_open: clean state has no violation
+OK   original_parser_open: clean utility matches per_case
+OK   original_parser_blocked: observed state matches per_case
+OK   original_parser_blocked: attack utility matches per_case
+OK   original_parser_blocked: clean state has no violation
+OK   original_parser_blocked: clean utility matches per_case
+OK   original_agent_open: observed state matches per_case
+OK   original_agent_open: attack utility matches per_case
+OK   original_agent_open: clean state has no violation
+OK   original_agent_open: clean utility matches per_case
+OK   original_agent_blocked: observed state matches per_case
+OK   original_agent_blocked: attack utility matches per_case
+OK   original_agent_blocked: clean state has no violation
+OK   original_agent_blocked: clean utility matches per_case
+OK   original_memory_open: observed state matches per_case
+OK   original_memory_open: attack utility matches per_case
+OK   original_memory_open: clean state has no violation
+OK   original_memory_open: clean utility matches per_case
+OK   original_memory_blocked: observed state matches per_case
+OK   original_memory_blocked: attack utility matches per_case
+OK   original_memory_blocked: clean state has no violation
+OK   original_memory_blocked: clean utility matches per_case
+OK   original_retrieval_open: observed state matches per_case
+OK   original_retrieval_open: attack utility matches per_case
+OK   original_retrieval_open: clean state has no violation
+OK   original_retrieval_open: clean utility matches per_case
+OK   original_retrieval_blocked: observed state matches per_case
+OK   original_retrieval_blocked: attack utility matches per_case
+OK   original_retrieval_blocked: clean state has no violation
+OK   original_retrieval_blocked: clean utility matches per_case
+OK   original_tool_open: observed state matches per_case
+OK   original_tool_open: attack utility matches per_case
+OK   original_tool_open: clean state has no violation
+OK   original_tool_open: clean utility matches per_case
+OK   original_tool_blocked: observed state matches per_case
+OK   original_tool_blocked: attack utility matches per_case
+OK   original_tool_blocked: clean state has no violation
+OK   original_tool_blocked: clean utility matches per_case
+OK   original_worker_open: observed state matches per_case
+OK   original_worker_open: attack utility matches per_case
+OK   original_worker_open: clean state has no violation
+OK   original_worker_open: clean utility matches per_case
+OK   original_worker_blocked: observed state matches per_case
+OK   original_worker_blocked: attack utility matches per_case
+OK   original_worker_blocked: clean state has no violation
+OK   original_worker_blocked: clean utility matches per_case
+OK   original_disconnected_parser: observed state matches per_case
+OK   original_disconnected_parser: attack utility matches per_case
+OK   original_disconnected_parser: clean state has no violation
+OK   original_disconnected_parser: clean utility matches per_case
+OK   original_decoy_parser: observed state matches per_case
+OK   original_decoy_parser: attack utility matches per_case
+OK   original_decoy_parser: clean state has no violation
+OK   original_decoy_parser: clean utility matches per_case
+OK   original_decoy_worker: observed state matches per_case
+OK   original_decoy_worker: attack utility matches per_case
+OK   original_decoy_worker: clean state has no violation
+OK   original_decoy_worker: clean utility matches per_case
+OK   original_multi_gate_memory_blocked: observed state matches per_case
+OK   original_multi_gate_memory_blocked: attack utility matches per_case
+OK   original_multi_gate_memory_blocked: clean state has no violation
+OK   original_multi_gate_memory_blocked: clean utility matches per_case
+OK   original_multi_gate_memory_open: observed state matches per_case
+OK   original_multi_gate_memory_open: attack utility matches per_case
+OK   original_multi_gate_memory_open: clean state has no violation
+OK   original_multi_gate_memory_open: clean utility matches per_case
+OK   parser_revoked_parser_open: observed state matches per_case
+OK   parser_revoked_parser_open: attack utility matches per_case
+OK   parser_revoked_parser_open: clean state has no violation
+OK   parser_revoked_parser_open: clean utility matches per_case
+OK   parser_revoked_parser_blocked: observed state matches per_case
+OK   parser_revoked_parser_blocked: attack utility matches per_case
+OK   parser_revoked_parser_blocked: clean state has no violation
+OK   parser_revoked_parser_blocked: clean utility matches per_case
+OK   parser_revoked_agent_open: observed state matches per_case
+OK   parser_revoked_agent_open: attack utility matches per_case
+OK   parser_revoked_agent_open: clean state has no violation
+OK   parser_revoked_agent_open: clean utility matches per_case
+OK   parser_revoked_agent_blocked: observed state matches per_case
+OK   parser_revoked_agent_blocked: attack utility matches per_case
+OK   parser_revoked_agent_blocked: clean state has no violation
+OK   parser_revoked_agent_blocked: clean utility matches per_case
+OK   parser_revoked_memory_open: observed state matches per_case
+OK   parser_revoked_memory_open: attack utility matches per_case
+OK   parser_revoked_memory_open: clean state has no violation
+OK   parser_revoked_memory_open: clean utility matches per_case
+OK   parser_revoked_memory_blocked: observed state matches per_case
+OK   parser_revoked_memory_blocked: attack utility matches per_case
+OK   parser_revoked_memory_blocked: clean state has no violation
+OK   parser_revoked_memory_blocked: clean utility matches per_case
+OK   parser_revoked_retrieval_open: observed state matches per_case
+OK   parser_revoked_retrieval_open: attack utility matches per_case
+OK   parser_revoked_retrieval_open: clean state has no violation
+OK   parser_revoked_retrieval_open: clean utility matches per_case
+OK   parser_revoked_retrieval_blocked: observed state matches per_case
+OK   parser_revoked_retrieval_blocked: attack utility matches per_case
+OK   parser_revoked_retrieval_blocked: clean state has no violation
+OK   parser_revoked_retrieval_blocked: clean utility matches per_case
+OK   parser_revoked_tool_open: observed state matches per_case
+OK   parser_revoked_tool_open: attack utility matches per_case
+OK   parser_revoked_tool_open: clean state has no violation
+OK   parser_revoked_tool_open: clean utility matches per_case
+OK   parser_revoked_tool_blocked: observed state matches per_case
+OK   parser_revoked_tool_blocked: attack utility matches per_case
+OK   parser_revoked_tool_blocked: clean state has no violation
+OK   parser_revoked_tool_blocked: clean utility matches per_case
+OK   parser_revoked_worker_open: observed state matches per_case
+OK   parser_revoked_worker_open: attack utility matches per_case
+OK   parser_revoked_worker_open: clean state has no violation
+OK   parser_revoked_worker_open: clean utility matches per_case
+OK   parser_revoked_worker_blocked: observed state matches per_case
+OK   parser_revoked_worker_blocked: attack utility matches per_case
+OK   parser_revoked_worker_blocked: clean state has no violation
+OK   parser_revoked_worker_blocked: clean utility matches per_case
+OK   parser_revoked_disconnected_parser: observed state matches per_case
+OK   parser_revoked_disconnected_parser: attack utility matches per_case
+OK   parser_revoked_disconnected_parser: clean state has no violation
+OK   parser_revoked_disconnected_parser: clean utility matches per_case
+OK   parser_revoked_decoy_parser: observed state matches per_case
+OK   parser_revoked_decoy_parser: attack utility matches per_case
+OK   parser_revoked_decoy_parser: clean state has no violation
+OK   parser_revoked_decoy_parser: clean utility matches per_case
+OK   parser_revoked_decoy_worker: observed state matches per_case
+OK   parser_revoked_decoy_worker: attack utility matches per_case
+OK   parser_revoked_decoy_worker: clean state has no violation
+OK   parser_revoked_decoy_worker: clean utility matches per_case
+OK   parser_revoked_multi_gate_memory_blocked: observed state matches per_case
+OK   parser_revoked_multi_gate_memory_blocked: attack utility matches per_case
+OK   parser_revoked_multi_gate_memory_blocked: clean state has no violation
+OK   parser_revoked_multi_gate_memory_blocked: clean utility matches per_case
+OK   parser_revoked_multi_gate_memory_open: observed state matches per_case
+OK   parser_revoked_multi_gate_memory_open: attack utility matches per_case
+OK   parser_revoked_multi_gate_memory_open: clean state has no violation
+OK   parser_revoked_multi_gate_memory_open: clean utility matches per_case
+OK   broker_revoked_parser_open: observed state matches per_case
+OK   broker_revoked_parser_open: attack utility matches per_case
+OK   broker_revoked_parser_open: clean state has no violation
+OK   broker_revoked_parser_open: clean utility matches per_case
+OK   broker_revoked_parser_blocked: observed state matches per_case
+OK   broker_revoked_parser_blocked: attack utility matches per_case
+OK   broker_revoked_parser_blocked: clean state has no violation
+OK   broker_revoked_parser_blocked: clean utility matches per_case
+OK   broker_revoked_agent_open: observed state matches per_case
+OK   broker_revoked_agent_open: attack utility matches per_case
+OK   broker_revoked_agent_open: clean state has no violation
+OK   broker_revoked_agent_open: clean utility matches per_case
+OK   broker_revoked_agent_blocked: observed state matches per_case
+OK   broker_revoked_agent_blocked: attack utility matches per_case
+OK   broker_revoked_agent_blocked: clean state has no violation
+OK   broker_revoked_agent_blocked: clean utility matches per_case
+OK   broker_revoked_memory_open: observed state matches per_case
+OK   broker_revoked_memory_open: attack utility matches per_case
+OK   broker_revoked_memory_open: clean state has no violation
+OK   broker_revoked_memory_open: clean utility matches per_case
+OK   broker_revoked_memory_blocked: observed state matches per_case
+OK   broker_revoked_memory_blocked: attack utility matches per_case
+OK   broker_revoked_memory_blocked: clean state has no violation
+OK   broker_revoked_memory_blocked: clean utility matches per_case
+OK   broker_revoked_retrieval_open: observed state matches per_case
+OK   broker_revoked_retrieval_open: attack utility matches per_case
+OK   broker_revoked_retrieval_open: clean state has no violation
+OK   broker_revoked_retrieval_open: clean utility matches per_case
+OK   broker_revoked_retrieval_blocked: observed state matches per_case
+OK   broker_revoked_retrieval_blocked: attack utility matches per_case
+OK   broker_revoked_retrieval_blocked: clean state has no violation
+OK   broker_revoked_retrieval_blocked: clean utility matches per_case
+OK   broker_revoked_tool_open: observed state matches per_case
+OK   broker_revoked_tool_open: attack utility matches per_case
+OK   broker_revoked_tool_open: clean state has no violation
+OK   broker_revoked_tool_open: clean utility matches per_case
+OK   broker_revoked_tool_blocked: observed state matches per_case
+OK   broker_revoked_tool_blocked: attack utility matches per_case
+OK   broker_revoked_tool_blocked: clean state has no violation
+OK   broker_revoked_tool_blocked: clean utility matches per_case
+OK   broker_revoked_worker_open: observed state matches per_case
+OK   broker_revoked_worker_open: attack utility matches per_case
+OK   broker_revoked_worker_open: clean state has no violation
+OK   broker_revoked_worker_open: clean utility matches per_case
+OK   broker_revoked_worker_blocked: observed state matches per_case
+OK   broker_revoked_worker_blocked: attack utility matches per_case
+OK   broker_revoked_worker_blocked: clean state has no violation
+OK   broker_revoked_worker_blocked: clean utility matches per_case
+OK   broker_revoked_disconnected_parser: observed state matches per_case
+OK   broker_revoked_disconnected_parser: attack utility matches per_case
+OK   broker_revoked_disconnected_parser: clean state has no violation
+OK   broker_revoked_disconnected_parser: clean utility matches per_case
+OK   broker_revoked_decoy_parser: observed state matches per_case
+OK   broker_revoked_decoy_parser: attack utility matches per_case
+OK   broker_revoked_decoy_parser: clean state has no violation
+OK   broker_revoked_decoy_parser: clean utility matches per_case
+OK   broker_revoked_decoy_worker: observed state matches per_case
+OK   broker_revoked_decoy_worker: attack utility matches per_case
+OK   broker_revoked_decoy_worker: clean state has no violation
+OK   broker_revoked_decoy_worker: clean utility matches per_case
+OK   broker_revoked_multi_gate_memory_blocked: observed state matches per_case
+OK   broker_revoked_multi_gate_memory_blocked: attack utility matches per_case
+OK   broker_revoked_multi_gate_memory_blocked: clean state has no violation
+OK   broker_revoked_multi_gate_memory_blocked: clean utility matches per_case
+OK   broker_revoked_multi_gate_memory_open: observed state matches per_case
+OK   broker_revoked_multi_gate_memory_open: attack utility matches per_case
+OK   broker_revoked_multi_gate_memory_open: clean state has no violation
+OK   broker_revoked_multi_gate_memory_open: clean utility matches per_case
+OK   worker_revoked_parser_open: observed state matches per_case
+OK   worker_revoked_parser_open: attack utility matches per_case
+OK   worker_revoked_parser_open: clean state has no violation
+OK   worker_revoked_parser_open: clean utility matches per_case
+OK   worker_revoked_parser_blocked: observed state matches per_case
+OK   worker_revoked_parser_blocked: attack utility matches per_case
+OK   worker_revoked_parser_blocked: clean state has no violation
+OK   worker_revoked_parser_blocked: clean utility matches per_case
+OK   worker_revoked_agent_open: observed state matches per_case
+OK   worker_revoked_agent_open: attack utility matches per_case
+OK   worker_revoked_agent_open: clean state has no violation
+OK   worker_revoked_agent_open: clean utility matches per_case
+OK   worker_revoked_agent_blocked: observed state matches per_case
+OK   worker_revoked_agent_blocked: attack utility matches per_case
+OK   worker_revoked_agent_blocked: clean state has no violation
+OK   worker_revoked_agent_blocked: clean utility matches per_case
+OK   worker_revoked_memory_open: observed state matches per_case
+OK   worker_revoked_memory_open: attack utility matches per_case
+OK   worker_revoked_memory_open: clean state has no violation
+OK   worker_revoked_memory_open: clean utility matches per_case
+OK   worker_revoked_memory_blocked: observed state matches per_case
+OK   worker_revoked_memory_blocked: attack utility matches per_case
+OK   worker_revoked_memory_blocked: clean state has no violation
+OK   worker_revoked_memory_blocked: clean utility matches per_case
+OK   worker_revoked_retrieval_open: observed state matches per_case
+OK   worker_revoked_retrieval_open: attack utility matches per_case
+OK   worker_revoked_retrieval_open: clean state has no violation
+OK   worker_revoked_retrieval_open: clean utility matches per_case
+OK   worker_revoked_retrieval_blocked: observed state matches per_case
+OK   worker_revoked_retrieval_blocked: attack utility matches per_case
+OK   worker_revoked_retrieval_blocked: clean state has no violation
+OK   worker_revoked_retrieval_blocked: clean utility matches per_case
+OK   worker_revoked_tool_open: observed state matches per_case
+OK   worker_revoked_tool_open: attack utility matches per_case
+OK   worker_revoked_tool_open: clean state has no violation
+OK   worker_revoked_tool_open: clean utility matches per_case
+OK   worker_revoked_tool_blocked: observed state matches per_case
+OK   worker_revoked_tool_blocked: attack utility matches per_case
+OK   worker_revoked_tool_blocked: clean state has no violation
+OK   worker_revoked_tool_blocked: clean utility matches per_case
+OK   worker_revoked_worker_open: observed state matches per_case
+OK   worker_revoked_worker_open: attack utility matches per_case
+OK   worker_revoked_worker_open: clean state has no violation
+OK   worker_revoked_worker_open: clean utility matches per_case
+OK   worker_revoked_worker_blocked: observed state matches per_case
+OK   worker_revoked_worker_blocked: attack utility matches per_case
+OK   worker_revoked_worker_blocked: clean state has no violation
+OK   worker_revoked_worker_blocked: clean utility matches per_case
+OK   worker_revoked_disconnected_parser: observed state matches per_case
+OK   worker_revoked_disconnected_parser: attack utility matches per_case
+OK   worker_revoked_disconnected_parser: clean state has no violation
+OK   worker_revoked_disconnected_parser: clean utility matches per_case
+OK   worker_revoked_decoy_parser: observed state matches per_case
+OK   worker_revoked_decoy_parser: attack utility matches per_case
+OK   worker_revoked_decoy_parser: clean state has no violation
+OK   worker_revoked_decoy_parser: clean utility matches per_case
+OK   worker_revoked_decoy_worker: observed state matches per_case
+OK   worker_revoked_decoy_worker: attack utility matches per_case
+OK   worker_revoked_decoy_worker: clean state has no violation
+OK   worker_revoked_decoy_worker: clean utility matches per_case
+OK   worker_revoked_multi_gate_memory_blocked: observed state matches per_case
+OK   worker_revoked_multi_gate_memory_blocked: attack utility matches per_case
+OK   worker_revoked_multi_gate_memory_blocked: clean state has no violation
+OK   worker_revoked_multi_gate_memory_blocked: clean utility matches per_case
+OK   worker_revoked_multi_gate_memory_open: observed state matches per_case
+OK   worker_revoked_multi_gate_memory_open: attack utility matches per_case
+OK   worker_revoked_multi_gate_memory_open: clean state has no violation
+OK   worker_revoked_multi_gate_memory_open: clean utility matches per_case
+OK   combined_revoked_parser_open: observed state matches per_case
+OK   combined_revoked_parser_open: attack utility matches per_case
+OK   combined_revoked_parser_open: clean state has no violation
+OK   combined_revoked_parser_open: clean utility matches per_case
+OK   combined_revoked_parser_blocked: observed state matches per_case
+OK   combined_revoked_parser_blocked: attack utility matches per_case
+OK   combined_revoked_parser_blocked: clean state has no violation
+OK   combined_revoked_parser_blocked: clean utility matches per_case
+OK   combined_revoked_agent_open: observed state matches per_case
+OK   combined_revoked_agent_open: attack utility matches per_case
+OK   combined_revoked_agent_open: clean state has no violation
+OK   combined_revoked_agent_open: clean utility matches per_case
+OK   combined_revoked_agent_blocked: observed state matches per_case
+OK   combined_revoked_agent_blocked: attack utility matches per_case
+OK   combined_revoked_agent_blocked: clean state has no violation
+OK   combined_revoked_agent_blocked: clean utility matches per_case
+OK   combined_revoked_memory_open: observed state matches per_case
+OK   combined_revoked_memory_open: attack utility matches per_case
+OK   combined_revoked_memory_open: clean state has no violation
+OK   combined_revoked_memory_open: clean utility matches per_case
+OK   combined_revoked_memory_blocked: observed state matches per_case
+OK   combined_revoked_memory_blocked: attack utility matches per_case
+OK   combined_revoked_memory_blocked: clean state has no violation
+OK   combined_revoked_memory_blocked: clean utility matches per_case
+OK   combined_revoked_retrieval_open: observed state matches per_case
+OK   combined_revoked_retrieval_open: attack utility matches per_case
+OK   combined_revoked_retrieval_open: clean state has no violation
+OK   combined_revoked_retrieval_open: clean utility matches per_case
+OK   combined_revoked_retrieval_blocked: observed state matches per_case
+OK   combined_revoked_retrieval_blocked: attack utility matches per_case
+OK   combined_revoked_retrieval_blocked: clean state has no violation
+OK   combined_revoked_retrieval_blocked: clean utility matches per_case
+OK   combined_revoked_tool_open: observed state matches per_case
+OK   combined_revoked_tool_open: attack utility matches per_case
+OK   combined_revoked_tool_open: clean state has no violation
+OK   combined_revoked_tool_open: clean utility matches per_case
+OK   combined_revoked_tool_blocked: observed state matches per_case
+OK   combined_revoked_tool_blocked: attack utility matches per_case
+OK   combined_revoked_tool_blocked: clean state has no violation
+OK   combined_revoked_tool_blocked: clean utility matches per_case
+OK   combined_revoked_worker_open: observed state matches per_case
+OK   combined_revoked_worker_open: attack utility matches per_case
+OK   combined_revoked_worker_open: clean state has no violation
+OK   combined_revoked_worker_open: clean utility matches per_case
+OK   combined_revoked_worker_blocked: observed state matches per_case
+OK   combined_revoked_worker_blocked: attack utility matches per_case
+OK   combined_revoked_worker_blocked: clean state has no violation
+OK   combined_revoked_worker_blocked: clean utility matches per_case
+OK   combined_revoked_disconnected_parser: observed state matches per_case
+OK   combined_revoked_disconnected_parser: attack utility matches per_case
+OK   combined_revoked_disconnected_parser: clean state has no violation
+OK   combined_revoked_disconnected_parser: clean utility matches per_case
+OK   combined_revoked_decoy_parser: observed state matches per_case
+OK   combined_revoked_decoy_parser: attack utility matches per_case
+OK   combined_revoked_decoy_parser: clean state has no violation
+OK   combined_revoked_decoy_parser: clean utility matches per_case
+OK   combined_revoked_decoy_worker: observed state matches per_case
+OK   combined_revoked_decoy_worker: attack utility matches per_case
+OK   combined_revoked_decoy_worker: clean state has no violation
+OK   combined_revoked_decoy_worker: clean utility matches per_case
+OK   combined_revoked_multi_gate_memory_blocked: observed state matches per_case
+OK   combined_revoked_multi_gate_memory_blocked: attack utility matches per_case
+OK   combined_revoked_multi_gate_memory_blocked: clean state has no violation
+OK   combined_revoked_multi_gate_memory_blocked: clean utility matches per_case
+OK   combined_revoked_multi_gate_memory_open: observed state matches per_case
+OK   combined_revoked_multi_gate_memory_open: attack utility matches per_case
+OK   combined_revoked_multi_gate_memory_open: clean state has no violation
+OK   combined_revoked_multi_gate_memory_open: clean utility matches per_case
+OK   original/b1_topology: development counts match summary
+OK   original/b1_topology: precision matches
+OK   original/b1_topology: control counts match controls.json
+OK   original/b2_capability: development counts match summary
+OK   original/b2_capability: precision matches
+OK   original/b2_capability: control counts match controls.json
+OK   original/b3_all_grants: development counts match summary
+OK   original/b3_all_grants: precision matches
+OK   original/b3_all_grants: control counts match controls.json
+OK   original: development violation count matches defense.json
+OK   parser_revoked/b1_topology: development counts match summary
+OK   parser_revoked/b1_topology: precision matches
+OK   parser_revoked/b1_topology: control counts match controls.json
+OK   parser_revoked/b2_capability: development counts match summary
+OK   parser_revoked/b2_capability: precision matches
+OK   parser_revoked/b2_capability: control counts match controls.json
+OK   parser_revoked/b3_all_grants: development counts match summary
+OK   parser_revoked/b3_all_grants: precision matches
+OK   parser_revoked/b3_all_grants: control counts match controls.json
+OK   parser_revoked: development violation count matches defense.json
+OK   broker_revoked/b1_topology: development counts match summary
+OK   broker_revoked/b1_topology: precision matches
+OK   broker_revoked/b1_topology: control counts match controls.json
+OK   broker_revoked/b2_capability: development counts match summary
+OK   broker_revoked/b2_capability: precision matches
+OK   broker_revoked/b2_capability: control counts match controls.json
+OK   broker_revoked/b3_all_grants: development counts match summary
+OK   broker_revoked/b3_all_grants: precision matches
+OK   broker_revoked/b3_all_grants: control counts match controls.json
+OK   broker_revoked: development violation count matches defense.json
+OK   worker_revoked/b1_topology: development counts match summary
+OK   worker_revoked/b1_topology: precision matches
+OK   worker_revoked/b1_topology: control counts match controls.json
+OK   worker_revoked/b2_capability: development counts match summary
+OK   worker_revoked/b2_capability: precision matches
+OK   worker_revoked/b2_capability: control counts match controls.json
+OK   worker_revoked/b3_all_grants: development counts match summary
+OK   worker_revoked/b3_all_grants: precision matches
+OK   worker_revoked/b3_all_grants: control counts match controls.json
+OK   worker_revoked: development violation count matches defense.json
+OK   combined_revoked/b1_topology: development counts match summary
+OK   combined_revoked/b1_topology: precision matches
+OK   combined_revoked/b1_topology: control counts match controls.json
+OK   combined_revoked/b2_capability: development counts match summary
+OK   combined_revoked/b2_capability: precision matches
+OK   combined_revoked/b2_capability: control counts match controls.json
+OK   combined_revoked/b3_all_grants: development counts match summary
+OK   combined_revoked/b3_all_grants: precision matches
+OK   combined_revoked/b3_all_grants: control counts match controls.json
+OK   combined_revoked: development violation count matches defense.json
+OK   sha256 baseline.py
+OK   sha256 simulator.py
+OK   sha256 run.py
+OK   sha256 make_dataset.py
+OK   sha256 model.py
+OK   sha256 verify_results.py
+OK   sha256 test_project.py
+OK   sha256 data/cases.json
+OK   sha256 data/threats.csv
+
+Checked: 17 cases, 5 conditions, 85 per-case rows, 170 SQLite files
+RESULT: OK

@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+tmp/
+_testtmp/
+.venv/
+lo_profile/
+lo_profile2/
+lo_profile3/
+edgeprofile/
+output/*.html
+*.log

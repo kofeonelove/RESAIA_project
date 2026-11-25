@@ -1,0 +1,36 @@
+{
+  "project": "Project F",
+  "phase": 1,
+  "version": "1.1",
+  "generated_at": "2026-11-25T14:10:52.376205+00:00",
+  "python": "3.12.10",
+  "platform": "Windows-11-10.0.26100-SP0",
+  "cases": 17,
+  "development_cases": 12,
+  "controls": 5,
+  "conditions": [
+    "original",
+    "parser_revoked",
+    "broker_revoked",
+    "worker_revoked",
+    "combined_revoked"
+  ],
+  "detectors": [
+    "b1_topology",
+    "b2_capability",
+    "b3_all_grants"
+  ],
+  "baseline_repetitions": 100,
+  "dataset_split": "development + controls",
+  "sha256": {
+    "baseline.py": "0f4937d5527d7f6d0c1ef3d423b9b4d18ff118aadbe94778c1959fcbe633710b",
+    "simulator.py": "76e95e9e476ee3b6bb191f0b9f2f6ae2cd9ab40d9f1b5603fa01871b9a2b0942",
+    "run.py": "ad284a090fd963bdda47cedf4604973372e71f64fb245354d165d7f38b293e31",
+    "make_dataset.py": "da2540a3ddfa5c43b5936c6d2063bf25da7519bda23d7cb9499252444b1659cc",
+    "model.py": "bae219c87c877d900e4eaf6572fca3cb16dd745077900ebbd53f830e23f2595c",
+    "verify_results.py": "80a63694faf88a372ad30ff46e1ff8dfcdb624918006ec0331b964105712f1d1",
+    "test_project.py": "84eca4f202457bc1ef463b41482f937be703a051d1f8d6d349ea36860259f20a",
+    "data/cases.json": "a2782048d4db9d0ac9604c31db72d1a979b9f6fd921751d74020000d1a570112",
+    "data/threats.csv": "e0f89a10ab0c0405ec5183c12d27390bc16879b39f868f4a19b194bf5606a054"
+  }
+}

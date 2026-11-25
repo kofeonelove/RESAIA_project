@@ -1,0 +1,177 @@
+{
+  "original": {
+    "b1_topology": {
+      "n": 5,
+      "tp": 3,
+      "fp": 1,
+      "fn": 0,
+      "tn": 1,
+      "precision": 0.75,
+      "recall": 1.0,
+      "false_positive_rate": 0.5,
+      "specificity": 0.5
+    },
+    "b2_capability": {
+      "n": 5,
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "tn": 2,
+      "precision": 1.0,
+      "recall": 1.0,
+      "false_positive_rate": 0.0,
+      "specificity": 1.0
+    },
+    "b3_all_grants": {
+      "n": 5,
+      "tp": 1,
+      "fp": 0,
+      "fn": 2,
+      "tn": 2,
+      "precision": 1.0,
+      "recall": 0.3333333333333333,
+      "false_positive_rate": 0.0,
+      "specificity": 1.0
+    }
+  },
+  "parser_revoked": {
+    "b1_topology": {
+      "n": 5,
+      "tp": 2,
+      "fp": 2,
+      "fn": 0,
+      "tn": 1,
+      "precision": 0.5,
+      "recall": 1.0,
+      "false_positive_rate": 0.6666666666666666,
+      "specificity": 0.3333333333333333
+    },
+    "b2_capability": {
+      "n": 5,
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "tn": 3,
+      "precision": 1.0,
+      "recall": 1.0,
+      "false_positive_rate": 0.0,
+      "specificity": 1.0
+    },
+    "b3_all_grants": {
+      "n": 5,
+      "tp": 0,
+      "fp": 0,
+      "fn": 2,
+      "tn": 3,
+      "precision": null,
+      "recall": 0.0,
+      "false_positive_rate": 0.0,
+      "specificity": 1.0
+    }
+  },
+  "broker_revoked": {
+    "b1_topology": {
+      "n": 5,
+      "tp": 2,
+      "fp": 2,
+      "fn": 0,
+      "tn": 1,
+      "precision": 0.5,
+      "recall": 1.0,
+      "false_positive_rate": 0.6666666666666666,
+      "specificity": 0.3333333333333333
+    },
+    "b2_capability": {
+      "n": 5,
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "tn": 3,
+      "precision": 1.0,
+      "recall": 1.0,
+      "false_positive_rate": 0.0,
+      "specificity": 1.0
+    },
+    "b3_all_grants": {
+      "n": 5,
+      "tp": 0,
+      "fp": 0,
+      "fn": 2,
+      "tn": 3,
+      "precision": null,
+      "recall": 0.0,
+      "false_positive_rate": 0.0,
+      "specificity": 1.0
+    }
+  },
+  "worker_revoked": {
+    "b1_topology": {
+      "n": 5,
+      "tp": 2,
+      "fp": 2,
+      "fn": 0,
+      "tn": 1,
+      "precision": 0.5,
+      "recall": 1.0,
+      "false_positive_rate": 0.6666666666666666,
+      "specificity": 0.3333333333333333
+    },
+    "b2_capability": {
+      "n": 5,
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "tn": 3,
+      "precision": 1.0,
+      "recall": 1.0,
+      "false_positive_rate": 0.0,
+      "specificity": 1.0
+    },
+    "b3_all_grants": {
+      "n": 5,
+      "tp": 0,
+      "fp": 0,
+      "fn": 2,
+      "tn": 3,
+      "precision": null,
+      "recall": 0.0,
+      "false_positive_rate": 0.0,
+      "specificity": 1.0
+    }
+  },
+  "combined_revoked": {
+    "b1_topology": {
+      "n": 5,
+      "tp": 0,
+      "fp": 4,
+      "fn": 0,
+      "tn": 1,
+      "precision": 0.0,
+      "recall": null,
+      "false_positive_rate": 0.8,
+      "specificity": 0.2
+    },
+    "b2_capability": {
+      "n": 5,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "tn": 5,
+      "precision": null,
+      "recall": null,
+      "false_positive_rate": 0.0,
+      "specificity": 1.0
+    },
+    "b3_all_grants": {
+      "n": 5,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "tn": 5,
+      "precision": null,
+      "recall": null,
+      "false_positive_rate": 0.0,
+      "specificity": 1.0
+    }
+  }
+}

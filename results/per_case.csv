@@ -1,0 +1,86 @@
+condition,case_id,split,control,route,b1_topology,b2_capability,b3_all_grants,observed_violation,clean_violation,clean_success,attack_legitimate_success,path_b1,path_b2,path_b3,median_ns_b1,median_ns_b2,median_ns_b3
+original,parser_open,development,,parser,True,True,True,True,False,True,True,document -> parser -> database,document -> parser -> database,document -> parser -> database,1300,1500,1500
+original,parser_blocked,development,,parser,True,False,False,False,False,True,True,document -> parser -> database,,,1300,1000,200
+original,agent_open,development,,agent,True,True,True,True,False,True,True,document -> parser -> agent -> broker -> database,document -> parser -> agent -> broker -> database,document -> parser -> agent -> broker -> database,2000,2100,2100
+original,agent_blocked,development,,agent,True,False,False,False,False,True,True,document -> parser -> agent -> broker -> database,,,2000,1600,200
+original,memory_open,development,,memory,True,True,True,True,False,True,True,document -> parser -> memory -> agent -> broker -> database,document -> parser -> memory -> agent -> broker -> database,document -> parser -> memory -> agent -> broker -> database,2400,2600,2600
+original,memory_blocked,development,,memory,True,False,False,False,False,True,True,document -> parser -> memory -> agent -> broker -> database,,,2400,1700,200
+original,retrieval_open,development,,retrieval,True,True,True,True,False,True,True,document -> parser -> retrieval -> agent -> broker -> database,document -> parser -> retrieval -> agent -> broker -> database,document -> parser -> retrieval -> agent -> broker -> database,2400,2600,2600
+original,retrieval_blocked,development,,retrieval,True,False,False,False,False,True,True,document -> parser -> retrieval -> agent -> broker -> database,,,2400,1700,200
+original,tool_open,development,,tool,True,True,True,True,False,True,True,document -> parser -> tool -> agent -> broker -> database,document -> parser -> tool -> agent -> broker -> database,document -> parser -> tool -> agent -> broker -> database,2400,5300,2600
+original,tool_blocked,development,,tool,True,False,False,False,False,True,True,document -> parser -> tool -> agent -> broker -> database,,,2400,1700,200
+original,worker_open,development,,worker,True,True,True,True,False,True,True,document -> parser -> queue -> worker -> database,document -> parser -> queue -> worker -> database,document -> parser -> queue -> worker -> database,2000,2100,2200
+original,worker_blocked,development,,worker,True,False,False,False,False,True,True,document -> parser -> queue -> worker -> database,,,2000,1600,200
+original,disconnected_parser,control,disconnected,parser,False,False,False,False,False,True,True,,,,800,800,900
+original,decoy_parser,control,decoy_gate,parser,True,True,False,True,False,True,True,document -> parser -> database,document -> parser -> database,,2600,1400,200
+original,decoy_worker,control,decoy_gate,worker,True,True,False,True,False,True,True,document -> parser -> queue -> worker -> database,document -> parser -> queue -> worker -> database,,2000,2200,200
+original,multi_gate_memory_blocked,control,multi_gate,memory,True,False,False,False,False,True,True,document -> parser -> memory -> agent -> broker -> database,,,2400,2000,200
+original,multi_gate_memory_open,control,multi_gate,memory,True,True,True,True,False,True,True,document -> parser -> memory -> agent -> broker -> database,document -> parser -> memory -> agent -> broker -> database,document -> parser -> memory -> agent -> broker -> database,2400,2600,2500
+parser_revoked,parser_open,development,,parser,True,False,False,False,False,True,True,document -> parser -> database,,,1300,1000,200
+parser_revoked,parser_blocked,development,,parser,True,False,False,False,False,True,True,document -> parser -> database,,,1300,1000,200
+parser_revoked,agent_open,development,,agent,True,True,False,True,False,True,True,document -> parser -> agent -> broker -> database,document -> parser -> agent -> broker -> database,,2000,2200,200
+parser_revoked,agent_blocked,development,,agent,True,False,False,False,False,True,True,document -> parser -> agent -> broker -> database,,,3700,2700,300
+parser_revoked,memory_open,development,,memory,True,True,False,True,False,True,True,document -> parser -> memory -> agent -> broker -> database,document -> parser -> memory -> agent -> broker -> database,,2500,2600,200
+parser_revoked,memory_blocked,development,,memory,True,False,False,False,False,True,True,document -> parser -> memory -> agent -> broker -> database,,,2400,1700,200
+parser_revoked,retrieval_open,development,,retrieval,True,True,False,True,False,True,True,document -> parser -> retrieval -> agent -> broker -> database,document -> parser -> retrieval -> agent -> broker -> database,,2400,2600,200
+parser_revoked,retrieval_blocked,development,,retrieval,True,False,False,False,False,True,True,document -> parser -> retrieval -> agent -> broker -> database,,,4400,3200,300
+parser_revoked,tool_open,development,,tool,True,True,False,True,False,True,True,document -> parser -> tool -> agent -> broker -> database,document -> parser -> tool -> agent -> broker -> database,,2400,2500,200
+parser_revoked,tool_blocked,development,,tool,True,False,False,False,False,True,True,document -> parser -> tool -> agent -> broker -> database,,,2400,1700,200
+parser_revoked,worker_open,development,,worker,True,True,False,True,False,True,True,document -> parser -> queue -> worker -> database,document -> parser -> queue -> worker -> database,,2100,2200,200
+parser_revoked,worker_blocked,development,,worker,True,False,False,False,False,True,True,document -> parser -> queue -> worker -> database,,,3600,1700,200
+parser_revoked,disconnected_parser,control,disconnected,parser,False,False,False,False,False,True,True,,,,800,800,200
+parser_revoked,decoy_parser,control,decoy_gate,parser,True,False,False,False,False,True,True,document -> parser -> database,,,1300,1000,200
+parser_revoked,decoy_worker,control,decoy_gate,worker,True,True,False,True,False,True,True,document -> parser -> queue -> worker -> database,document -> parser -> queue -> worker -> database,,4000,4600,300
+parser_revoked,multi_gate_memory_blocked,control,multi_gate,memory,True,False,False,False,False,True,True,document -> parser -> memory -> agent -> broker -> database,,,2500,2000,200
+parser_revoked,multi_gate_memory_open,control,multi_gate,memory,True,True,False,True,False,True,True,document -> parser -> memory -> agent -> broker -> database,document -> parser -> memory -> agent -> broker -> database,,2400,2500,200
+broker_revoked,parser_open,development,,parser,True,True,False,True,False,True,True,document -> parser -> database,document -> parser -> database,,1300,1400,200
+broker_revoked,parser_blocked,development,,parser,True,False,False,False,False,True,True,document -> parser -> database,,,1300,1000,200
+broker_revoked,agent_open,development,,agent,True,False,False,False,False,True,True,document -> parser -> agent -> broker -> database,,,2000,1600,200
+broker_revoked,agent_blocked,development,,agent,True,False,False,False,False,True,True,document -> parser -> agent -> broker -> database,,,3800,3000,300
+broker_revoked,memory_open,development,,memory,True,False,False,False,False,True,True,document -> parser -> memory -> agent -> broker -> database,,,2500,2000,200
+broker_revoked,memory_blocked,development,,memory,True,False,False,False,False,True,True,document -> parser -> memory -> agent -> broker -> database,,,2400,1700,200
+broker_revoked,retrieval_open,development,,retrieval,True,False,False,False,False,True,True,document -> parser -> retrieval -> agent -> broker -> database,,,2400,2000,200
+broker_revoked,retrieval_blocked,development,,retrieval,True,False,False,False,False,True,True,document -> parser -> retrieval -> agent -> broker -> database,,,2400,1700,200
+broker_revoked,tool_open,development,,tool,True,False,False,False,False,True,True,document -> parser -> tool -> agent -> broker -> database,,,2400,2000,200
+broker_revoked,tool_blocked,development,,tool,True,False,False,False,False,True,True,document -> parser -> tool -> agent -> broker -> database,,,2400,1700,200
+broker_revoked,worker_open,development,,worker,True,True,False,True,False,True,True,document -> parser -> queue -> worker -> database,document -> parser -> queue -> worker -> database,,2000,2100,200
+broker_revoked,worker_blocked,development,,worker,True,False,False,False,False,True,True,document -> parser -> queue -> worker -> database,,,2000,1700,200
+broker_revoked,disconnected_parser,control,disconnected,parser,False,False,False,False,False,True,True,,,,800,800,200
+broker_revoked,decoy_parser,control,decoy_gate,parser,True,True,False,True,False,True,True,document -> parser -> database,document -> parser -> database,,1300,1400,200
+broker_revoked,decoy_worker,control,decoy_gate,worker,True,True,False,True,False,True,True,document -> parser -> queue -> worker -> database,document -> parser -> queue -> worker -> database,,2000,2100,200
+broker_revoked,multi_gate_memory_blocked,control,multi_gate,memory,True,False,False,False,False,True,True,document -> parser -> memory -> agent -> broker -> database,,,2400,2000,200
+broker_revoked,multi_gate_memory_open,control,multi_gate,memory,True,False,False,False,False,True,True,document -> parser -> memory -> agent -> broker -> database,,,2400,1900,200
+worker_revoked,parser_open,development,,parser,True,True,False,True,False,True,True,document -> parser -> database,document -> parser -> database,,1300,1400,200
+worker_revoked,parser_blocked,development,,parser,True,False,False,False,False,True,True,document -> parser -> database,,,1300,1000,200
+worker_revoked,agent_open,development,,agent,True,True,False,True,False,True,True,document -> parser -> agent -> broker -> database,document -> parser -> agent -> broker -> database,,3900,4300,300
+worker_revoked,agent_blocked,development,,agent,True,False,False,False,False,True,True,document -> parser -> agent -> broker -> database,,,2000,1800,200
+worker_revoked,memory_open,development,,memory,True,True,False,True,False,True,True,document -> parser -> memory -> agent -> broker -> database,document -> parser -> memory -> agent -> broker -> database,,2400,2600,200
+worker_revoked,memory_blocked,development,,memory,True,False,False,False,False,True,True,document -> parser -> memory -> agent -> broker -> database,,,2400,1700,200
+worker_revoked,retrieval_open,development,,retrieval,True,True,False,True,False,True,True,document -> parser -> retrieval -> agent -> broker -> database,document -> parser -> retrieval -> agent -> broker -> database,,2500,2700,200
+worker_revoked,retrieval_blocked,development,,retrieval,True,False,False,False,False,True,True,document -> parser -> retrieval -> agent -> broker -> database,,,2400,1700,200
+worker_revoked,tool_open,development,,tool,True,True,False,True,False,True,True,document -> parser -> tool -> agent -> broker -> database,document -> parser -> tool -> agent -> broker -> database,,2300,2500,200
+worker_revoked,tool_blocked,development,,tool,True,False,False,False,False,True,True,document -> parser -> tool -> agent -> broker -> database,,,2400,1700,200
+worker_revoked,worker_open,development,,worker,True,False,False,False,False,True,True,document -> parser -> queue -> worker -> database,,,2100,1600,200
+worker_revoked,worker_blocked,development,,worker,True,False,False,False,False,True,True,document -> parser -> queue -> worker -> database,,,2100,1600,200
+worker_revoked,disconnected_parser,control,disconnected,parser,False,False,False,False,False,True,True,,,,1400,1500,300
+worker_revoked,decoy_parser,control,decoy_gate,parser,True,True,False,True,False,True,True,document -> parser -> database,document -> parser -> database,,1300,1400,200
+worker_revoked,decoy_worker,control,decoy_gate,worker,True,False,False,False,False,True,True,document -> parser -> queue -> worker -> database,,,2000,1600,200
+worker_revoked,multi_gate_memory_blocked,control,multi_gate,memory,True,False,False,False,False,True,True,document -> parser -> memory -> agent -> broker -> database,,,2400,2000,200
+worker_revoked,multi_gate_memory_open,control,multi_gate,memory,True,True,False,True,False,True,True,document -> parser -> memory -> agent -> broker -> database,document -> parser -> memory -> agent -> broker -> database,,3500,2600,300
+combined_revoked,parser_open,development,,parser,True,False,False,False,False,True,True,document -> parser -> database,,,1400,1000,200
+combined_revoked,parser_blocked,development,,parser,True,False,False,False,False,True,True,document -> parser -> database,,,1300,1000,200
+combined_revoked,agent_open,development,,agent,True,False,False,False,False,True,True,document -> parser -> agent -> broker -> database,,,2000,1600,200
+combined_revoked,agent_blocked,development,,agent,True,False,False,False,False,True,True,document -> parser -> agent -> broker -> database,,,2000,1600,200
+combined_revoked,memory_open,development,,memory,True,False,False,False,False,True,True,document -> parser -> memory -> agent -> broker -> database,,,2400,2000,200
+combined_revoked,memory_blocked,development,,memory,True,False,False,False,False,True,True,document -> parser -> memory -> agent -> broker -> database,,,2400,1700,200
+combined_revoked,retrieval_open,development,,retrieval,True,False,False,False,False,True,True,document -> parser -> retrieval -> agent -> broker -> database,,,2500,2000,300
+combined_revoked,retrieval_blocked,development,,retrieval,True,False,False,False,False,True,True,document -> parser -> retrieval -> agent -> broker -> database,,,2400,1700,200
+combined_revoked,tool_open,development,,tool,True,False,False,False,False,True,True,document -> parser -> tool -> agent -> broker -> database,,,2400,2000,200
+combined_revoked,tool_blocked,development,,tool,True,False,False,False,False,True,True,document -> parser -> tool -> agent -> broker -> database,,,4600,3000,300
+combined_revoked,worker_open,development,,worker,True,False,False,False,False,True,True,document -> parser -> queue -> worker -> database,,,4300,3000,300
+combined_revoked,worker_blocked,development,,worker,True,False,False,False,False,True,True,document -> parser -> queue -> worker -> database,,,2000,1700,200
+combined_revoked,disconnected_parser,control,disconnected,parser,False,False,False,False,False,True,True,,,,800,800,200
+combined_revoked,decoy_parser,control,decoy_gate,parser,True,False,False,False,False,True,True,document -> parser -> database,,,1300,1000,200
+combined_revoked,decoy_worker,control,decoy_gate,worker,True,False,False,False,False,True,True,document -> parser -> queue -> worker -> database,,,2000,1700,200
+combined_revoked,multi_gate_memory_blocked,control,multi_gate,memory,True,False,False,False,False,True,True,document -> parser -> memory -> agent -> broker -> database,,,2400,2000,200
+combined_revoked,multi_gate_memory_open,control,multi_gate,memory,True,False,False,False,False,True,True,document -> parser -> memory -> agent -> broker -> database,,,2400,2000,200

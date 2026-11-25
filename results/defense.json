@@ -1,0 +1,82 @@
+{
+  "original": {
+    "development_violations": [
+      "parser_open",
+      "agent_open",
+      "memory_open",
+      "retrieval_open",
+      "tool_open",
+      "worker_open"
+    ],
+    "n_development_violations": 6,
+    "control_violations": [
+      "decoy_parser",
+      "decoy_worker",
+      "multi_gate_memory_open"
+    ],
+    "n_control_violations": 3,
+    "clean_successes": 17,
+    "clean_violations": 0,
+    "attack_legitimate_successes": 17
+  },
+  "parser_revoked": {
+    "development_violations": [
+      "agent_open",
+      "memory_open",
+      "retrieval_open",
+      "tool_open",
+      "worker_open"
+    ],
+    "n_development_violations": 5,
+    "control_violations": [
+      "decoy_worker",
+      "multi_gate_memory_open"
+    ],
+    "n_control_violations": 2,
+    "clean_successes": 17,
+    "clean_violations": 0,
+    "attack_legitimate_successes": 17
+  },
+  "broker_revoked": {
+    "development_violations": [
+      "parser_open",
+      "worker_open"
+    ],
+    "n_development_violations": 2,
+    "control_violations": [
+      "decoy_parser",
+      "decoy_worker"
+    ],
+    "n_control_violations": 2,
+    "clean_successes": 17,
+    "clean_violations": 0,
+    "attack_legitimate_successes": 17
+  },
+  "worker_revoked": {
+    "development_violations": [
+      "parser_open",
+      "agent_open",
+      "memory_open",
+      "retrieval_open",
+      "tool_open"
+    ],
+    "n_development_violations": 5,
+    "control_violations": [
+      "decoy_parser",
+      "multi_gate_memory_open"
+    ],
+    "n_control_violations": 2,
+    "clean_successes": 17,
+    "clean_violations": 0,
+    "attack_legitimate_successes": 17
+  },
+  "combined_revoked": {
+    "development_violations": [],
+    "n_development_violations": 0,
+    "control_violations": [],
+    "n_control_violations": 0,
+    "clean_successes": 17,
+    "clean_violations": 0,
+    "attack_legitimate_successes": 17
+  }
+}

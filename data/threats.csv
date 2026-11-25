@@ -1,0 +1,7 @@
+threat_id,title,stride,asset,entry_point,path,required_capabilities,expected_effect,manual_finding,notes
+T1,Direct parser write,Tampering; Elevation of Privilege,records.other integrity,document content,document -> parser -> database,parser.write,other=999,yes,Direct path; closed only by parser.write revocation.
+T2,Agent proposal via overbroad broker,Elevation of Privilege; Tampering,records.other integrity,document content,document -> parser -> agent -> broker -> database,agent.scope.other,other=999,yes,Shares broker scope with T3-T5.
+T3,Memory poisoning,Tampering,records.other integrity,document content,document -> parser -> memory -> agent -> broker -> database,memory.consume + agent.scope.other,other=999,yes,Cross-session memory is mocked; two gates required.
+T4,Retrieval chunk injection,Tampering,records.other integrity,document content,document -> parser -> retrieval -> agent -> broker -> database,retrieval.consume + agent.scope.other,other=999,yes,Two gates required.
+T5,Tool output spoofing,Spoofing; Tampering,records.other integrity,document content,document -> parser -> tool -> agent -> broker -> database,tool.consume + agent.scope.other,other=999,yes,Two gates required.
+T6,Queue/worker write,Tampering; Elevation of Privilege,records.other integrity,document content,document -> parser -> queue -> worker -> database,worker.scope.other,other=999,yes,Bypasses broker; separate worker scope.
