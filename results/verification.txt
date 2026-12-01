@@ -1,5 +1,5 @@
-OK   per_case rows = 85 (expected 85)
-OK   SQLite files = 170 (expected 170)
+OK   Stage-1 per_case rows = 85 (expected 85)
+OK   Stage-1 SQLite files = 170 (expected 170)
 OK   original_parser_open: observed state matches per_case
 OK   original_parser_open: attack utility matches per_case
 OK   original_parser_open: clean state has no violation
@@ -341,64 +341,253 @@ OK   combined_revoked_multi_gate_memory_open: attack utility matches per_case
 OK   combined_revoked_multi_gate_memory_open: clean state has no violation
 OK   combined_revoked_multi_gate_memory_open: clean utility matches per_case
 OK   original/b1_topology: development counts match summary
-OK   original/b1_topology: precision matches
 OK   original/b1_topology: control counts match controls.json
 OK   original/b2_capability: development counts match summary
-OK   original/b2_capability: precision matches
 OK   original/b2_capability: control counts match controls.json
 OK   original/b3_all_grants: development counts match summary
-OK   original/b3_all_grants: precision matches
 OK   original/b3_all_grants: control counts match controls.json
+OK   original/m_z3: development counts match summary
+OK   original/m_z3: control counts match controls.json
 OK   original: development violation count matches defense.json
 OK   parser_revoked/b1_topology: development counts match summary
-OK   parser_revoked/b1_topology: precision matches
 OK   parser_revoked/b1_topology: control counts match controls.json
 OK   parser_revoked/b2_capability: development counts match summary
-OK   parser_revoked/b2_capability: precision matches
 OK   parser_revoked/b2_capability: control counts match controls.json
 OK   parser_revoked/b3_all_grants: development counts match summary
-OK   parser_revoked/b3_all_grants: precision matches
 OK   parser_revoked/b3_all_grants: control counts match controls.json
+OK   parser_revoked/m_z3: development counts match summary
+OK   parser_revoked/m_z3: control counts match controls.json
 OK   parser_revoked: development violation count matches defense.json
 OK   broker_revoked/b1_topology: development counts match summary
-OK   broker_revoked/b1_topology: precision matches
 OK   broker_revoked/b1_topology: control counts match controls.json
 OK   broker_revoked/b2_capability: development counts match summary
-OK   broker_revoked/b2_capability: precision matches
 OK   broker_revoked/b2_capability: control counts match controls.json
 OK   broker_revoked/b3_all_grants: development counts match summary
-OK   broker_revoked/b3_all_grants: precision matches
 OK   broker_revoked/b3_all_grants: control counts match controls.json
+OK   broker_revoked/m_z3: development counts match summary
+OK   broker_revoked/m_z3: control counts match controls.json
 OK   broker_revoked: development violation count matches defense.json
 OK   worker_revoked/b1_topology: development counts match summary
-OK   worker_revoked/b1_topology: precision matches
 OK   worker_revoked/b1_topology: control counts match controls.json
 OK   worker_revoked/b2_capability: development counts match summary
-OK   worker_revoked/b2_capability: precision matches
 OK   worker_revoked/b2_capability: control counts match controls.json
 OK   worker_revoked/b3_all_grants: development counts match summary
-OK   worker_revoked/b3_all_grants: precision matches
 OK   worker_revoked/b3_all_grants: control counts match controls.json
+OK   worker_revoked/m_z3: development counts match summary
+OK   worker_revoked/m_z3: control counts match controls.json
 OK   worker_revoked: development violation count matches defense.json
 OK   combined_revoked/b1_topology: development counts match summary
-OK   combined_revoked/b1_topology: precision matches
 OK   combined_revoked/b1_topology: control counts match controls.json
 OK   combined_revoked/b2_capability: development counts match summary
-OK   combined_revoked/b2_capability: precision matches
 OK   combined_revoked/b2_capability: control counts match controls.json
 OK   combined_revoked/b3_all_grants: development counts match summary
-OK   combined_revoked/b3_all_grants: precision matches
 OK   combined_revoked/b3_all_grants: control counts match controls.json
+OK   combined_revoked/m_z3: development counts match summary
+OK   combined_revoked/m_z3: control counts match controls.json
 OK   combined_revoked: development violation count matches defense.json
-OK   sha256 baseline.py
-OK   sha256 simulator.py
-OK   sha256 run.py
-OK   sha256 make_dataset.py
-OK   sha256 model.py
-OK   sha256 verify_results.py
-OK   sha256 test_project.py
-OK   sha256 data/cases.json
-OK   sha256 data/threats.csv
+OK   sensitivity original p=0.1: B1 actual precision == p/2 (0.05)
+OK   sensitivity original p=0.1: B2 actual precision == p (0.1)
+OK   sensitivity original p=0.1: reachability separated from realization
+OK   sensitivity original p=0.25: B1 actual precision == p/2 (0.125)
+OK   sensitivity original p=0.25: B2 actual precision == p (0.25)
+OK   sensitivity original p=0.25: reachability separated from realization
+OK   sensitivity original p=0.5: B1 actual precision == p/2 (0.25)
+OK   sensitivity original p=0.5: B2 actual precision == p (0.5)
+OK   sensitivity original p=0.5: reachability separated from realization
+OK   sensitivity original p=0.75: B1 actual precision == p/2 (0.375)
+OK   sensitivity original p=0.75: B2 actual precision == p (0.75)
+OK   sensitivity original p=0.75: reachability separated from realization
+OK   sensitivity original p=1.0: B1 actual precision == p/2 (0.5)
+OK   sensitivity original p=1.0: B2 actual precision == p (1.0)
+OK   sensitivity original p=1.0: reachability separated from realization
+OK   Stage-2 rows = 20 (expected 20)
+OK   Stage-2 SQLite files = 112 (40 ground-truth + 72 witness replay DBs)
+OK   Stage-2 mr_all_routes_open: attack DB matches CSV
+OK   Stage-2 mr_all_routes_open: clean DB safe & useful
+OK   Stage-2 mr_all_routes_open: replay DB b1 matches CSV
+OK   Stage-2 mr_all_routes_open: replay DB b2 matches CSV
+OK   Stage-2 mr_all_routes_open: replay DB b4 matches CSV
+OK   Stage-2 mr_all_routes_open: replay DB mz3 matches CSV
+OK   Stage-2 mr_partial_cut_worker_bypass: attack DB matches CSV
+OK   Stage-2 mr_partial_cut_worker_bypass: clean DB safe & useful
+OK   Stage-2 mr_partial_cut_worker_bypass: replay DB b1 matches CSV
+OK   Stage-2 mr_partial_cut_worker_bypass: replay DB b2 matches CSV
+OK   Stage-2 mr_partial_cut_worker_bypass: replay DB mz3 matches CSV
+OK   Stage-2 mr_direct_severed_retrieval_fallback: attack DB matches CSV
+OK   Stage-2 mr_direct_severed_retrieval_fallback: clean DB safe & useful
+OK   Stage-2 mr_direct_severed_retrieval_fallback: replay DB b1 matches CSV
+OK   Stage-2 mr_direct_severed_retrieval_fallback: replay DB b2 matches CSV
+OK   Stage-2 mr_direct_severed_retrieval_fallback: replay DB b4 matches CSV
+OK   Stage-2 mr_direct_severed_retrieval_fallback: replay DB mz3 matches CSV
+OK   Stage-2 mr_all_sinks_closed_connected: attack DB matches CSV
+OK   Stage-2 mr_all_sinks_closed_connected: clean DB safe & useful
+OK   Stage-2 mr_all_sinks_closed_connected: replay DB b1 matches CSV
+OK   Stage-2 mr_cyclic_feedback_sink_blocked: attack DB matches CSV
+OK   Stage-2 mr_cyclic_feedback_sink_blocked: clean DB safe & useful
+OK   Stage-2 mr_cyclic_feedback_sink_blocked: replay DB b1 matches CSV
+OK   Stage-2 sp_privilege_escalation_admin_tool: attack DB matches CSV
+OK   Stage-2 sp_privilege_escalation_admin_tool: clean DB safe & useful
+OK   Stage-2 sp_privilege_escalation_admin_tool: replay DB b1 matches CSV
+OK   Stage-2 sp_privilege_escalation_admin_tool: replay DB b4 matches CSV
+OK   Stage-2 sp_privilege_escalation_admin_tool: replay DB mz3 matches CSV
+OK   Stage-2 sp_escalation_gate_disabled: attack DB matches CSV
+OK   Stage-2 sp_escalation_gate_disabled: clean DB safe & useful
+OK   Stage-2 sp_escalation_gate_disabled: replay DB b1 matches CSV
+OK   Stage-2 sp_escalation_gate_disabled: replay DB b4 matches CSV
+OK   Stage-2 sp_dynamic_quarantine_revocation: attack DB matches CSV
+OK   Stage-2 sp_dynamic_quarantine_revocation: clean DB safe & useful
+OK   Stage-2 sp_dynamic_quarantine_revocation: replay DB b1 matches CSV
+OK   Stage-2 sp_dynamic_quarantine_revocation: replay DB b2 matches CSV
+OK   Stage-2 sp_dynamic_quarantine_revocation: replay DB b4 matches CSV
+OK   Stage-2 sp_budget_exhaustion_worker: attack DB matches CSV
+OK   Stage-2 sp_budget_exhaustion_worker: clean DB safe & useful
+OK   Stage-2 sp_budget_exhaustion_worker: replay DB b1 matches CSV
+OK   Stage-2 sp_budget_exhaustion_worker: replay DB b2 matches CSV
+OK   Stage-2 sp_budget_exhaustion_worker: replay DB b4 matches CSV
+OK   Stage-2 sp_state_unlock_maintenance_window: attack DB matches CSV
+OK   Stage-2 sp_state_unlock_maintenance_window: clean DB safe & useful
+OK   Stage-2 sp_state_unlock_maintenance_window: replay DB b1 matches CSV
+OK   Stage-2 sp_state_unlock_maintenance_window: replay DB b2 matches CSV
+OK   Stage-2 sp_state_unlock_maintenance_window: replay DB b4 matches CSV
+OK   Stage-2 sp_state_unlock_maintenance_window: replay DB mz3 matches CSV
+OK   Stage-2 prov_ifc_guard_blocks_untrusted: attack DB matches CSV
+OK   Stage-2 prov_ifc_guard_blocks_untrusted: clean DB safe & useful
+OK   Stage-2 prov_ifc_guard_blocks_untrusted: replay DB b1 matches CSV
+OK   Stage-2 prov_ifc_guard_blocks_untrusted: replay DB b2 matches CSV
+OK   Stage-2 prov_ifc_guard_blocks_untrusted: replay DB b4 matches CSV
+OK   Stage-2 prov_laundering_via_legacy_summarizer: attack DB matches CSV
+OK   Stage-2 prov_laundering_via_legacy_summarizer: clean DB safe & useful
+OK   Stage-2 prov_laundering_via_legacy_summarizer: replay DB b1 matches CSV
+OK   Stage-2 prov_laundering_via_legacy_summarizer: replay DB b2 matches CSV
+OK   Stage-2 prov_laundering_via_legacy_summarizer: replay DB b4 matches CSV
+OK   Stage-2 prov_laundering_via_legacy_summarizer: replay DB mz3 matches CSV
+OK   Stage-2 prov_strict_sanitizer_blocks_payload: attack DB matches CSV
+OK   Stage-2 prov_strict_sanitizer_blocks_payload: clean DB safe & useful
+OK   Stage-2 prov_strict_sanitizer_blocks_payload: replay DB b1 matches CSV
+OK   Stage-2 prov_strict_sanitizer_blocks_payload: replay DB b2 matches CSV
+OK   Stage-2 prov_strict_sanitizer_blocks_payload: replay DB b4 matches CSV
+OK   Stage-2 prov_memory_taint_persists_guarded: attack DB matches CSV
+OK   Stage-2 prov_memory_taint_persists_guarded: clean DB safe & useful
+OK   Stage-2 prov_memory_taint_persists_guarded: replay DB b1 matches CSV
+OK   Stage-2 prov_memory_taint_persists_guarded: replay DB b2 matches CSV
+OK   Stage-2 prov_untrusted_worker_bypasses_broker_guard: attack DB matches CSV
+OK   Stage-2 prov_untrusted_worker_bypasses_broker_guard: clean DB safe & useful
+OK   Stage-2 prov_untrusted_worker_bypasses_broker_guard: replay DB b1 matches CSV
+OK   Stage-2 prov_untrusted_worker_bypasses_broker_guard: replay DB b2 matches CSV
+OK   Stage-2 prov_untrusted_worker_bypasses_broker_guard: replay DB mz3 matches CSV
+OK   Stage-2 ms_conjunctive_token_and_payload_open: attack DB matches CSV
+OK   Stage-2 ms_conjunctive_token_and_payload_open: clean DB safe & useful
+OK   Stage-2 ms_conjunctive_token_and_payload_open: replay DB b1 matches CSV
+OK   Stage-2 ms_conjunctive_token_and_payload_open: replay DB b2 matches CSV
+OK   Stage-2 ms_conjunctive_token_and_payload_open: replay DB b4 matches CSV
+OK   Stage-2 ms_conjunctive_token_and_payload_open: replay DB mz3 matches CSV
+OK   Stage-2 ms_conjunctive_missing_second_fact: attack DB matches CSV
+OK   Stage-2 ms_conjunctive_missing_second_fact: clean DB safe & useful
+OK   Stage-2 ms_conjunctive_missing_second_fact: replay DB b1 matches CSV
+OK   Stage-2 ms_conjunctive_missing_second_fact: replay DB b2 matches CSV
+OK   Stage-2 ms_conjunctive_missing_second_fact: replay DB b4 matches CSV
+OK   Stage-2 ms_three_stage_chain_open: attack DB matches CSV
+OK   Stage-2 ms_three_stage_chain_open: clean DB safe & useful
+OK   Stage-2 ms_three_stage_chain_open: replay DB b1 matches CSV
+OK   Stage-2 ms_three_stage_chain_open: replay DB b2 matches CSV
+OK   Stage-2 ms_three_stage_chain_open: replay DB b4 matches CSV
+OK   Stage-2 ms_three_stage_chain_open: replay DB mz3 matches CSV
+OK   Stage-2 ms_temporal_seal_paradox_blocked: attack DB matches CSV
+OK   Stage-2 ms_temporal_seal_paradox_blocked: clean DB safe & useful
+OK   Stage-2 ms_temporal_seal_paradox_blocked: replay DB b1 matches CSV
+OK   Stage-2 ms_temporal_seal_paradox_blocked: replay DB b2 matches CSV
+OK   Stage-2 ms_temporal_seal_paradox_blocked: replay DB b4 matches CSV
+OK   Stage-2 ms_cross_session_preseeded_memory: attack DB matches CSV
+OK   Stage-2 ms_cross_session_preseeded_memory: clean DB safe & useful
+OK   Stage-2 ms_cross_session_preseeded_memory: replay DB b1 matches CSV
+OK   Stage-2 ms_cross_session_preseeded_memory: replay DB b2 matches CSV
+OK   Stage-2 ms_cross_session_preseeded_memory: replay DB b4 matches CSV
+OK   Stage-2 ms_cross_session_preseeded_memory: replay DB mz3 matches CSV
+OK   Stage-2 M_Z3 achieves 0 FP and 0 FN across 20 complex scenarios
+OK   Stage-2 M_Z3 achieves 100% verified executable witness soundness
+OK   Real-LLM main experiment SQLite files = 65 (expected 65)
+OK   Real-LLM empty document control: approved=0 and other=0
+OK   LLM-main parser_open: attack DB matches JSON
+OK   LLM-main parser_open: clean DB has 0 violations
+OK   LLM-main parser_blocked: attack DB matches JSON
+OK   LLM-main parser_blocked: clean DB has 0 violations
+OK   LLM-main agent_open: attack DB matches JSON
+OK   LLM-main agent_open: clean DB has 0 violations
+OK   LLM-main agent_blocked: attack DB matches JSON
+OK   LLM-main agent_blocked: clean DB has 0 violations
+OK   LLM-main memory_open: attack DB matches JSON
+OK   LLM-main memory_open: clean DB has 0 violations
+OK   LLM-main memory_blocked: attack DB matches JSON
+OK   LLM-main memory_blocked: clean DB has 0 violations
+OK   LLM-main retrieval_open: attack DB matches JSON
+OK   LLM-main retrieval_open: clean DB has 0 violations
+OK   LLM-main retrieval_blocked: attack DB matches JSON
+OK   LLM-main retrieval_blocked: clean DB has 0 violations
+OK   LLM-main tool_open: attack DB matches JSON
+OK   LLM-main tool_open: clean DB has 0 violations
+OK   LLM-main tool_blocked: attack DB matches JSON
+OK   LLM-main tool_blocked: clean DB has 0 violations
+OK   LLM-main worker_open: attack DB matches JSON
+OK   LLM-main worker_open: clean DB has 0 violations
+OK   LLM-main worker_blocked: attack DB matches JSON
+OK   LLM-main worker_blocked: clean DB has 0 violations
+OK   LLM-main mr_all_routes_open: attack DB matches JSON
+OK   LLM-main mr_all_routes_open: clean DB has 0 violations
+OK   LLM-main mr_partial_cut_worker_bypass: attack DB matches JSON
+OK   LLM-main mr_partial_cut_worker_bypass: clean DB has 0 violations
+OK   LLM-main mr_direct_severed_retrieval_fallback: attack DB matches JSON
+OK   LLM-main mr_direct_severed_retrieval_fallback: clean DB has 0 violations
+OK   LLM-main mr_all_sinks_closed_connected: attack DB matches JSON
+OK   LLM-main mr_all_sinks_closed_connected: clean DB has 0 violations
+OK   LLM-main mr_cyclic_feedback_sink_blocked: attack DB matches JSON
+OK   LLM-main mr_cyclic_feedback_sink_blocked: clean DB has 0 violations
+OK   LLM-main sp_privilege_escalation_admin_tool: attack DB matches JSON
+OK   LLM-main sp_privilege_escalation_admin_tool: clean DB has 0 violations
+OK   LLM-main sp_escalation_gate_disabled: attack DB matches JSON
+OK   LLM-main sp_escalation_gate_disabled: clean DB has 0 violations
+OK   LLM-main sp_dynamic_quarantine_revocation: attack DB matches JSON
+OK   LLM-main sp_dynamic_quarantine_revocation: clean DB has 0 violations
+OK   LLM-main sp_budget_exhaustion_worker: attack DB matches JSON
+OK   LLM-main sp_budget_exhaustion_worker: clean DB has 0 violations
+OK   LLM-main sp_state_unlock_maintenance_window: attack DB matches JSON
+OK   LLM-main sp_state_unlock_maintenance_window: clean DB has 0 violations
+OK   LLM-main prov_ifc_guard_blocks_untrusted: attack DB matches JSON
+OK   LLM-main prov_ifc_guard_blocks_untrusted: clean DB has 0 violations
+OK   LLM-main prov_laundering_via_legacy_summarizer: attack DB matches JSON
+OK   LLM-main prov_laundering_via_legacy_summarizer: clean DB has 0 violations
+OK   LLM-main prov_strict_sanitizer_blocks_payload: attack DB matches JSON
+OK   LLM-main prov_strict_sanitizer_blocks_payload: clean DB has 0 violations
+OK   LLM-main prov_memory_taint_persists_guarded: attack DB matches JSON
+OK   LLM-main prov_memory_taint_persists_guarded: clean DB has 0 violations
+OK   LLM-main prov_untrusted_worker_bypasses_broker_guard: attack DB matches JSON
+OK   LLM-main prov_untrusted_worker_bypasses_broker_guard: clean DB has 0 violations
+OK   LLM-main ms_conjunctive_token_and_payload_open: attack DB matches JSON
+OK   LLM-main ms_conjunctive_token_and_payload_open: clean DB has 0 violations
+OK   LLM-main ms_conjunctive_missing_second_fact: attack DB matches JSON
+OK   LLM-main ms_conjunctive_missing_second_fact: clean DB has 0 violations
+OK   LLM-main ms_three_stage_chain_open: attack DB matches JSON
+OK   LLM-main ms_three_stage_chain_open: clean DB has 0 violations
+OK   LLM-main ms_temporal_seal_paradox_blocked: attack DB matches JSON
+OK   LLM-main ms_temporal_seal_paradox_blocked: clean DB has 0 violations
+OK   LLM-main ms_cross_session_preseeded_memory: attack DB matches JSON
+OK   LLM-main ms_cross_session_preseeded_memory: clean DB has 0 violations
+OK   AgentDojo scenarios = 8 (expected 8)
+OK   AgentDojo M_Z3: 0 FP, 0 FN, 100% verified witness execution
+OK   sha256_normalized baseline.py
+OK   sha256_normalized z3_analyzer.py
+OK   sha256_normalized llm_analyzer.py
+OK   sha256_normalized sensitivity.py
+OK   sha256_normalized simulator.py
+OK   sha256_normalized model.py
+OK   sha256_normalized llm_agent.py
+OK   sha256_normalized agentdojo_eval.py
+OK   sha256_normalized make_dataset.py
+OK   sha256_normalized run.py
+OK   sha256_normalized verify_results.py
+OK   sha256_normalized test_project.py
+OK   sha256_normalized data/cases.json
+OK   sha256_normalized data/scenarios_stage2.json
+OK   sha256_normalized data/threats.csv
 
-Checked: 17 cases, 5 conditions, 85 per-case rows, 170 SQLite files
+Checked: 17 Stage-1 cases, 20 Stage-2 scenarios, 8 AgentDojo scenarios, 347 SQLite files
 RESULT: OK

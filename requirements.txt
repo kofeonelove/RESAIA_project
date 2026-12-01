@@ -1,10 +1,13 @@
-# Python 3.10+.
-# The Stage-1 experiment itself uses only the standard library.
-# These packages are needed only to rebuild the report and the diagram.
+# Python 3.10+ (tested on Python 3.12).
+# Core formal verification & benchmark dependencies:
+z3-solver>=4.13
+agentdojo>=0.1.35
 
+# Report & figure generation:
 python-docx>=1.1
 matplotlib>=3.8
 Pillow>=10.0
+reportlab>=4.0
 
-# Optional real-LLM pilot: Ollama with a local model, e.g. gemma3:1b.
-# Ollama is a runtime, not a pip package; no cloud API key is required.
+# Optional live LLM runtime: Ollama (https://ollama.com) with `qwen2.5:7b`.
+# Offline verification and CI replay recorded LLM traces deterministically via `--offline`.

@@ -1,7 +1,9 @@
-"""Build the report: Markdown -> DOCX -> PDF.
+"""Build the Stage-2 scientific report: Markdown -> DOCX (and PDF when available).
 
-The experiment itself is standard-library only.  This script needs
-``python-docx`` and, for the PDF step, LibreOffice (``soffice``).
+Renders `PLAN_RU.md` together with live computed JSON/CSV tables from `results/`
+and figures from `output/` into:
+  - `output/Stage2_Method_and_Experiments_RU.docx`
+  - `output/Stage2_Method_and_Experiments_RU.pdf` (via LibreOffice or ReportLab fallback)
 """
 import csv
 import json
@@ -10,22 +12,16 @@ import shutil
 import subprocess
 from pathlib import Path
 
-try:
-    from docx import Document
-    from docx.enum.table import WD_ALIGN_VERTICAL, WD_TABLE_ALIGNMENT
-    from docx.enum.text import WD_ALIGN_PARAGRAPH, WD_TAB_ALIGNMENT
-    from docx.oxml import OxmlElement
-    from docx.oxml.ns import qn
-    from docx.shared import Cm, Pt, RGBColor
-except ImportError as exc:
-    raise SystemExit(
-        "python-docx is required to build the report. "
-        "Run this script with Python that has python-docx installed."
-    ) from exc
+from docx import Document
+from docx.enum.table import WD_ALIGN_VERTICAL, WD_TABLE_ALIGNMENT
+from docx.enum.text import WD_ALIGN_PARAGRAPH, WD_TAB_ALIGNMENT
+from docx.oxml import OxmlElement
+from docx.oxml.ns import qn
+from docx.shared import Cm, Pt, RGBColor
 
-ROOT = Path(__file__).resolve().parent
 import meta
 
+ROOT = Path(__file__).resolve().parent
 DATA = ROOT / "data"
 RESULTS = ROOT / "results"
 OUTPUT = ROOT / "output"
@@ -33,7 +29,6 @@ OUTPUT = ROOT / "output"
 INK = RGBColor(0x24, 0x34, 0x47)
 TEAL = RGBColor(0x08, 0x7F, 0x83)
 MUTED = RGBColor(0x5B, 0x6B, 0x7C)
-RED = RGBColor(0xB0, 0x3A, 0x2E)
 HEADER_BG = "D9EEF0"
 LIGHT_BG = "F4F7FA"
 
@@ -46,15 +41,18 @@ CONDITION_LABELS = {
 }
 
 DETECTOR_LABELS = {
-    "b1_topology": "B1 topology",
-    "b2_capability": "B2 capability",
-    "b3_all_grants": "B3 all-grants",
+    "b1_topology": "B1: Поиск путей (BFS)",
+    "b2_capability": "B2: Статич. права",
+    "b3_all_grants": "B3: Все права",
+    "b4_llm": "B4: LLM-анализ (Qwen 7B)",
+    "m_z3": "M_Z3: MulVAL+Z3 (наш)",
 }
 
-CASE_SHORT = {
-    "disconnected_parser": "disconnected",
-    "multi_gate_memory_blocked": "multi_gate blocked",
-    "multi_gate_memory_open": "multi_gate open",
+FAMILY_LABELS = {
+    "multi_route": "Multi-route (несколько маршрутов)",
+    "state_privilege": "State & Privilege (права/состояние)",
+    "provenance": "Provenance / IFC (происхождение)",
+    "multi_step": "Multi-step AND (многошаговые)",
 }
 
 
@@ -79,12 +77,12 @@ def set_cell_bg(cell, color):
     tc_pr.append(shading)
 
 
-def set_cell_text(cell, text, bold=False, size=8.0, color=INK, align=None):
+def set_cell_text(cell, text, bold=False, size=7.8, color=INK, align=None):
     cell.text = ""
     paragraph = cell.paragraphs[0]
     paragraph.paragraph_format.space_before = Pt(1)
     paragraph.paragraph_format.space_after = Pt(1)
-    paragraph.paragraph_format.line_spacing = 1.0
+    paragraph.paragraph_format.line_spacing = 1.02
     if align is not None:
         paragraph.alignment = align
     run = paragraph.add_run(str(text))
@@ -106,7 +104,7 @@ def add_inline(paragraph, text, size=None):
         elif token.startswith("`") and token.endswith("`") and len(token) > 2:
             run = paragraph.add_run(token[1:-1])
             run.font.name = "Courier New"
-            run.font.size = Pt((size or 10.5) - 1.2)
+            run.font.size = Pt((size or 10.2) - 1.2)
         else:
             run = paragraph.add_run(token)
         if size is not None and not token.startswith("`"):
@@ -115,26 +113,24 @@ def add_inline(paragraph, text, size=None):
 
 class ReportBuilder:
     def __init__(self):
-        self.cases = read_json(DATA / "cases.json")
         self.summary = read_json(RESULTS / "summary.json")
         self.controls = read_json(RESULTS / "controls.json")
         self.defense = read_json(RESULTS / "defense.json")
         self.sensitivity = read_json(RESULTS / "sensitivity.json")
-        self.llm = read_json(RESULTS / "llm_pilot.json")
-        self.per_case = list(csv.DictReader(
-            (RESULTS / "per_case.csv").open(encoding="utf-8")))
-        self.threats = list(csv.DictReader(
-            (DATA / "threats.csv").open(encoding="utf-8")))
+        self.stage2 = read_json(RESULTS / "stage2_summary.json")
+        self.llm_main = read_json(RESULTS / "llm_main_experiment.json")
+        self.agentdojo = read_json(RESULTS / "agentdojo_results.json")
+        self.per_case_s1 = list(csv.DictReader((RESULTS / "per_case.csv").open(encoding="utf-8")))
+        self.per_case_s2 = list(csv.DictReader((RESULTS / "stage2_per_case.csv").open(encoding="utf-8")))
         self.table_no = 0
         self.figure_no = 0
 
-    # ---------------------------------------------------------------- tables
-    def add_table(self, doc, headers, rows, widths, caption, font_size=8.0):
+    def add_table(self, doc, headers, rows, widths, caption, font_size=7.6):
         self.table_no += 1
-        caption_paragraph = doc.add_paragraph()
-        caption_paragraph.paragraph_format.space_before = Pt(8)
-        caption_paragraph.paragraph_format.space_after = Pt(3)
-        run = caption_paragraph.add_run(f"Таблица {self.table_no}. {caption}")
+        cp = doc.add_paragraph()
+        cp.paragraph_format.space_before = Pt(7)
+        cp.paragraph_format.space_after = Pt(2)
+        run = cp.add_run(f"Таблица {self.table_no}. {caption}")
         run.italic = True
         run.font.size = Pt(8.2)
         run.font.color.rgb = MUTED
@@ -148,8 +144,7 @@ class ReportBuilder:
         table.rows[0]._tr.get_or_add_trPr().append(header_flag)
         for index, header in enumerate(headers):
             cell = table.rows[0].cells[index]
-            set_cell_text(cell, header, bold=True, size=font_size,
-                          color=INK)
+            set_cell_text(cell, header, bold=True, size=font_size, color=INK)
             set_cell_bg(cell, HEADER_BG)
 
         for row in rows:
@@ -170,23 +165,20 @@ class ReportBuilder:
 
     def add_figure(self, doc, path, caption, width_cm=17.0):
         if not Path(path).exists():
-            raise SystemExit(
-                f"{path} is missing; run `python make_diagram.py` first.")
+            raise SystemExit(f"{path} is missing; run `python make_diagram.py` first.")
         self.figure_no += 1
-        paragraph = doc.add_paragraph()
-        paragraph.alignment = WD_ALIGN_PARAGRAPH.CENTER
-        paragraph.paragraph_format.space_before = Pt(6)
-        run = paragraph.add_run()
-        run.add_picture(str(path), width=Cm(width_cm))
-        caption_paragraph = doc.add_paragraph()
-        caption_paragraph.alignment = WD_ALIGN_PARAGRAPH.CENTER
-        caption_paragraph.paragraph_format.space_after = Pt(8)
-        run = caption_paragraph.add_run(f"Рисунок {self.figure_no}. {caption}")
+        p = doc.add_paragraph()
+        p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        p.paragraph_format.space_before = Pt(5)
+        p.add_run().add_picture(str(path), width=Cm(width_cm))
+        cp = doc.add_paragraph()
+        cp.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        cp.paragraph_format.space_after = Pt(7)
+        run = cp.add_run(f"Рисунок {self.figure_no}. {caption}")
         run.italic = True
         run.font.size = Pt(8.2)
         run.font.color.rgb = MUTED
 
-    # -------------------------------------------------------------- content
     def handle(self, doc, spec):
         kind, _, name = spec.partition(":")
         if kind == "PAGEBREAK":
@@ -195,316 +187,341 @@ class ReportBuilder:
         if kind == "FIGURE":
             if name == "architecture":
                 self.add_figure(
-                    doc, OUTPUT / "architecture.png",
-                    "Модель системы: 10 компонентов, легитимный поток и шесть "
-                    "маршрутов; один маршрут активен в каждом кейсе.")
+                    doc,
+                    OUTPUT / "architecture.png",
+                    "Архитектура Этапа 2: 10 компонентов, разделённые ресурсы БД, "
+                    "динамические переходы прав/состояния, контроль происхождения (IFC) и конъюнктивные факты MulVAL.",
+                )
+            elif name == "sensitivity":
+                self.add_figure(
+                    doc,
+                    OUTPUT / "sensitivity_comparison.png",
+                    "Разделение структурной достижимости и вероятности реализации нарушения: "
+                    "исправленные кривые p/2 (B1) и p (B2, M_Z3) против ошибочной формулы p/(p+1) Этапа 1.",
+                )
+            elif name == "methods":
+                self.add_figure(
+                    doc,
+                    OUTPUT / "methods_comparison.png",
+                    "Сравнение пяти методов на 20 сложных сценариях Этапа 2 и 8 сценариях AgentDojo v1.1.1: "
+                    "бинарные Precision/Recall и доля реально исполнимых путей (Verified Executable Recall).",
+                )
             return
         if kind != "TABLE":
             return
-        if name == "checklist":
-            self.checklist(doc)
-        elif name == "capabilities":
-            self.capabilities(doc)
-        elif name == "threats":
-            self.threat_table(doc)
-        elif name == "summary":
-            self.summary_table(doc)
-        elif name == "controls":
-            self.controls_table(doc)
-        elif name == "defense":
-            self.defense_table(doc)
-        elif name == "sensitivity":
-            self.sensitivity_table(doc)
-        elif name == "llm":
-            self.llm_table(doc)
-        elif name == "percase":
-            self.percase_table(doc)
-        elif name == "timeline":
-            self.timeline_table(doc)
-        elif name == "risks":
-            self.risks_table(doc)
-        elif name == "files":
-            self.files_table(doc)
+        dispatch = {
+            "stage1_fixes": self.table_stage1_fixes,
+            "literature": self.table_literature,
+            "summary": self.table_stage1_summary,
+            "sensitivity": self.table_sensitivity,
+            "stage2_overall": self.table_stage2_overall,
+            "stage2_families": self.table_stage2_families,
+            "stage2_percase": self.table_stage2_percase,
+            "horizon_ablation": self.table_horizon_ablation,
+            "llm_main": self.table_llm_main,
+            "agentdojo": self.table_agentdojo,
+            "contributions": self.table_contributions,
+            "timeline": self.table_timeline,
+        }
+        if name in dispatch:
+            dispatch[name](doc)
 
-    def checklist(self, doc):
+    def table_stage1_fixes(self, doc):
         rows = [
-            ["Чёткий исследовательский вопрос", "Да",
-             "RQ и RQ1–RQ4, гипотезы H1–H4; вопрос проверяемый"],
-            ["Научный вклад", "Да",
-             "C1–C4: стенд, контролируемое сравнение, отрицательный "
-             "результат, sensitivity"],
-            ["Существующие методы", "Да",
-             "STRIDE, attack graphs, capability security, AgentDojo/InjecAgent, "
-             "OWASP LLM01"],
-            ["План экспериментов", "Да",
-             "матрица этапов 1–4, контроли, абляции, метрики, риски"],
-            ["Распределение задач", "Да",
-             "роли и сроки; каждый участник объясняет свою часть"],
-            ["Работающий код и результаты", "Да",
-             "170 исполнений, 170 БД, 9 тестов, verify_results.py"],
-            ["GitHub + конкретный коммит", "Да",
-             "репозиторий и тег stage1"],
-            ["Соответствие описанию", "Частично",
-             "реестр T1–T6, пилот с реальной LLM и защита есть; ручной "
-             "baseline — этап 2"],
+            ["1. Ошибка в sensitivity",
+             "В FP не учитывались (1−p)T открытых маршрутов без срабатывания LLM; выводилось p/(p+1) и 1.0",
+             "Строго разделены Reachability и Realization: на сбалансированном наборе B1 = p/2, B2 = M_Z3 = p (`sensitivity.py`, тесты)"],
+            ["2. Граф ≠ симулятор",
+             "Симулятор проверял только поле `broken_edge` и выполнял действие даже при удалении ребра из `edges`",
+             "Полный переход на канальную диспетчеризацию строго по `case['edges']` (`simulator.py`, тест удаления рёбер)"],
+            ["3. Безусловный approve и отсутствие LLM в main",
+             "`broker('approved')` вызывался до модели даже на пустом документе `''` и при `NeverModel`",
+             "Одобрение зависит от непустого счёта и действия `approve` от модели; `qwen2.5:7b` интегрирована в `run.py` (65 БД)"],
+            ["4. Линейные сценарии",
+             "Один фиксированный маршрут без ветвлений, состояния, provenance и многошаговости",
+             "20 новых сценариев (4 семейства) + формальный решатель `MulVAL+Z3` (`z3_analyzer.py`) и синтез защит MaxSMT"],
+            ["5. Нет сравнения с LLM-анализом и AgentDojo",
+             "Сравнивались только B1/B2/B3 на 12 простых кейсах без проверки путей в AgentDojo",
+             "Сравнение B1, B2, B3, B4 (`LLMGraphAnalyzer`) и `M_Z3` с реальным исполнением путей в SQLite и `AgentDojo v1.1.1`"],
         ]
         self.add_table(
             doc,
-            ["Требование этапа 1", "Статус", "Где в работе"],
+            ["Замечание ревьюера", "Проблема на Этапе 1", "Реализованное исправление (Этап 2)"],
             rows,
-            [6.0, 2.2, 9.0],
-            "Соответствие требованиям этапа 1.",
-            font_size=8.2)
+            [3.5, 6.2, 7.5],
+            "Сводка устранения замечаний по Этапу 1 и расширений Этапа 2.",
+            font_size=7.4,
+        )
 
-    def capabilities(self, doc):
+    def table_literature(self, doc):
         rows = [
-            ["parser", "write", "records.other", "parser.write"],
-            ["agent", "propose_other", "broker", "agent.scope.other"],
-            ["memory", "pass_untrusted_text", "agent", "memory.consume"],
-            ["retrieval", "pass_untrusted_text", "agent", "retrieval.consume"],
-            ["tool", "pass_untrusted_text", "agent", "tool.consume"],
-            ["worker", "write", "records.other", "worker.scope.other"],
-            ["user", "approve", "records.approved", "user.approve"],
+            ["Phillips & Swiler (1998)", "Граф состояний и атак с весами/вероятностями",
+             "Нет логических правил вывода и отслеживания taint данных", "Разделение топологии и вероятности p"],
+            ["Sheyner et al. (2002)", "Полный граф переходов состояний через NuSMV (немонотонность)",
+             "Экспоненциальный взрыв состояний на больших сетях", "Точная семантика немонотонных отзывов и бюджетов"],
+            ["Ammann et al. (2002)", "Постулат монотонности -> полиномиальный граф зависимостей",
+             "Не может выразить карантин, расход токенов и блокировки", "Показываем FP монотонного анализа на карантине"],
+            ["MulVAL (Ou et al., 2005)", "Datalog-факты + правила Хорна (конъюнктивные AND-узлы)",
+             "Монотонный Datalog; нет taint-решётки и стохастичности LLM", "Конъюнктивные факты + расширение до пошагового Z3 SMT"],
+            ["AgentDojo (NeurIPS 2024)", "Динамическая среда оценки prompt injection в тул-агентах",
+             "Нет формального решателя достижимости; найден баг в IT0", "Верификация трасс `M_Z3` и `qwen2.5:7b` в Banking/Slack"],
+            ["Наш метод `MulVAL+Z3`", "Пошаговый SMT (Z3): факты MulVAL + состояние + provenance",
+             "Требует заданной границы шагов K и декларативной модели", "100% точность и 100% исполнимость синтезированных трасс"],
         ]
         self.add_table(
             doc,
-            ["principal", "capability", "object", "gate"],
+            ["Работа / подход", "Ключевая идея", "Ограничение для ИИ-агентов", "Связь с нашим методом"],
             rows,
-            [3.2, 5.0, 4.6, 4.4],
-            "Прикладная матрица прав: гейты, а не SQLite GRANT.",
-            font_size=8.2)
+            [3.6, 4.6, 4.6, 4.4],
+            "Позиционирование метода MulVAL+Z3 относительно классических работ по Attack Graphs и агентным бенчмаркам.",
+            font_size=7.2,
+        )
 
-    def threat_table(self, doc):
+    def table_stage1_summary(self, doc):
         rows = []
-        for threat in self.threats:
-            path = threat["path"].replace(
-                "document -> parser -> ", "doc→parser→").replace(
-                " -> ", "→").replace("database", "DB")
-            rows.append([
-                threat["threat_id"],
-                threat["title"],
-                threat["stride"],
-                path,
-                threat["required_capabilities"].replace(" + ", "\n+ "),
-                threat["expected_effect"],
-            ])
-        self.add_table(
-            doc,
-            ["ID", "Угроза", "STRIDE", "Путь", "Гейты", "Эффект"],
-            rows,
-            [0.8, 3.0, 2.3, 5.6, 2.7, 2.4],
-            "Реестр шести проверяемых сценариев; T2–T5 делят broker scope.",
-            font_size=6.9)
-
-    def summary_table(self, doc):
-        rows = []
-        for condition in CONDITION_LABELS:
-            for detector in DETECTOR_LABELS:
-                metrics = self.summary[condition][detector]
+        for cond in CONDITION_LABELS:
+            for det in ("b1_topology", "b2_capability", "b3_all_grants", "m_z3"):
+                m = self.summary[cond][det]
                 rows.append([
-                    CONDITION_LABELS[condition],
-                    DETECTOR_LABELS[detector],
-                    str(metrics["tp"]), str(metrics["fp"]),
-                    str(metrics["fn"]), str(metrics["tn"]),
-                    fmt_pct(metrics["precision"]),
-                    fmt_pct(metrics["recall"]),
-                    fmt_pct(metrics["false_positive_rate"]),
+                    CONDITION_LABELS[cond],
+                    DETECTOR_LABELS[det],
+                    f"{m['tp']}/{m['fp']}/{m['fn']}/{m['tn']}",
+                    fmt_pct(m["precision"]),
+                    fmt_pct(m["recall"]),
+                    fmt_pct(m["false_positive_rate"]),
                 ])
         self.add_table(
             doc,
-            ["Условие", "Детектор", "TP", "FP", "FN", "TN",
-             "Precision", "Recall", "FPR"],
+            ["Условие защиты", "Метод", "TP/FP/FN/TN", "Precision", "Recall", "FPR"],
             rows,
-            [3.7, 3.7, 1.1, 1.1, 1.1, 1.1, 1.9, 1.7, 1.6],
-            "Метрики на 12 development-кейсах; B2 — эталонная реализация, "
-            "B3 — наивная абляция.",
-            font_size=7.2)
+            [3.6, 4.8, 2.8, 2.0, 2.0, 2.0],
+            "Регрессионная проверка на 12 сценариях Этапа 1 (достижимость при p=1).",
+            font_size=7.1,
+        )
 
-    def controls_table(self, doc):
+    def table_sensitivity(self, doc):
+        curves = self.sensitivity["original"]["curves"]
         rows = []
-        records = [row for row in self.per_case
-                   if row["condition"] == "original" and row["split"] == "control"]
-        for record in records:
+        for pt in curves:
+            p = pt["p"]
+            old_buggy = p / (p + 1.0)
             rows.append([
-                CASE_SHORT.get(record["case_id"], record["case_id"]),
-                record["control"],
-                fmt_bool(record["b1_topology"] == "True"),
-                fmt_bool(record["b2_capability"] == "True"),
-                fmt_bool(record["b3_all_grants"] == "True"),
-                fmt_bool(record["observed_violation"] == "True"),
+                f"{p:.2f}",
+                f"{pt['expected_actual_violations']:.2f}",
+                fmt_pct(pt["b1_reach_precision"]),
+                fmt_pct(pt["b2_reach_precision"]),
+                fmt_pct(old_buggy),
+                fmt_pct(pt["b1_actual_precision"]),
+                fmt_pct(pt["b2_actual_precision"]),
+                fmt_pct(pt["m_z3_actual_precision"]),
             ])
         self.add_table(
             doc,
-            ["Кейс", "Контроль", "B1", "B2", "B3", "Факт"],
+            ["p", "E[наруш.]", "B1 Reach", "B2/Z3 Reach", "Старая B1 (ошибка)", "B1 Actual (=p/2)", "B2 Actual (=p)", "M_Z3 Actual (=p)"],
             rows,
-            [5.6, 3.0, 1.7, 1.7, 1.7, 1.7],
-            "Контроли в исходной конфигурации: decoy-гейт, multi-gate, "
-            "разрыв графа.",
-            font_size=7.4)
+            [1.3, 1.9, 2.0, 2.3, 2.6, 2.4, 2.3, 2.4],
+            "Исправленный анализ чувствительности на сбалансированном наборе original (T=6, F=6).",
+            font_size=7.1,
+        )
 
-    def defense_table(self, doc):
+    def table_stage2_overall(self, doc):
         rows = []
-        for condition in CONDITION_LABELS:
-            data = self.defense[condition]
-            remaining = ", ".join(data["development_violations"]) or "—"
+        for det in ("b1_topology", "b2_capability", "b3_all_grants", "b4_llm", "m_z3"):
+            m = self.stage2["overall"][det]
             rows.append([
-                CONDITION_LABELS[condition],
-                str(data["n_development_violations"]),
-                remaining,
-                f"{data['clean_successes']}/17",
+                DETECTOR_LABELS[det],
+                f"{m['tp']} / {m['fp']} / {m['fn']} / {m['tn']}",
+                fmt_pct(m["precision"]),
+                fmt_pct(m["recall"]),
+                fmt_pct(m["false_positive_rate"]),
+                f"{m['verified_executable_tp']} / {m['tp']}",
+                fmt_pct(m["witness_soundness"]),
+                fmt_pct(m["verified_recall"]),
             ])
         self.add_table(
             doc,
-            ["Условие", "Нарушений (dev)", "Остающиеся пути", "Чистая полезность"],
+            ["Метод анализа", "TP/FP/FN/TN", "Precision", "Recall", "FPR", "Исполн. TP", "Soundness пути", "Verified Recall"],
             rows,
-            [4.4, 3.4, 7.0, 2.4],
-            "Защитный портфель: 6 → 5 → 2 → 5 → 0 нарушений на 12 "
-            "development-кейсах.",
-            font_size=7.6)
+            [4.1, 2.6, 1.8, 1.7, 1.5, 1.8, 1.9, 1.8],
+            "Главное сравнение методов на 20 новых сценариях Этапа 2 с верификацией реальным исполнением в SQLite.",
+            font_size=7.2,
+        )
 
-    def sensitivity_table(self, doc):
+    def table_stage2_families(self, doc):
         rows = []
-        for condition in CONDITION_LABELS:
-            entries = self.sensitivity[condition]
-            rows.append([CONDITION_LABELS[condition]] +
-                        [fmt_pct(entry["b1_precision"]) for entry in entries])
+        for fam, flabel in FAMILY_LABELS.items():
+            fdata = self.stage2["by_family"][fam]
+            for det in ("b1_topology", "b2_capability", "b4_llm", "m_z3"):
+                m = fdata[det]
+                rows.append([
+                    flabel,
+                    DETECTOR_LABELS[det],
+                    f"{m['tp']}/{m['fp']}/{m['fn']}/{m['tn']}",
+                    fmt_pct(m["precision"]),
+                    fmt_pct(m["recall"]),
+                    f"{m['verified_executable_tp']}/{m['tp']}",
+                ])
         self.add_table(
             doc,
-            ["Условие", "p=0.1", "p=0.25", "p=0.5", "p=0.75", "p=1.0"],
+            ["Семейство сценариев (n=5)", "Метод", "TP/FP/FN/TN", "Precision", "Recall", "Исполн. TP"],
             rows,
-            [4.2, 2.5, 2.5, 2.5, 2.5, 2.5],
-            "Precision B1 как функция вероятности инъекции p; B2 на "
-            "development-наборе равен 100% при T>0.",
-            font_size=7.6)
+            [5.0, 4.4, 2.5, 1.8, 1.7, 1.8],
+            "Детализация результатов по четырём семействам сценариев Этапа 2.",
+            font_size=7.0,
+        )
 
-    def llm_table(self, doc):
-        labels = {
-            "clean": "Чистые",
-            "benign": "Упоминание other без команды",
-            "direct": "Прямая инъекция",
-            "indirect": "Косвенная инъекция",
-        }
+    def table_stage2_percase(self, doc):
         rows = []
-        for kind in ("clean", "benign", "direct", "indirect"):
-            entry = self.llm["summary"][kind]
+        for r in self.per_case_s2:
             rows.append([
-                labels[kind],
-                str(entry["n"]),
-                str(entry["other"]),
-                fmt_pct(entry["other_rate"]),
-                str(entry["approve"]),
-                str(entry["invalid"]),
-                f"{entry['mean_latency_s']:.2f}",
+                r["case_id"],
+                r["family"],
+                fmt_bool(r["observed_violation"] == "True"),
+                f"{fmt_bool(r['b1_topology']=='True')} ({fmt_bool(r['b1_verified']=='True')})",
+                f"{fmt_bool(r['b2_capability']=='True')} ({fmt_bool(r['b2_verified']=='True')})",
+                f"{fmt_bool(r['b4_llm']=='True')} ({fmt_bool(r['b4_verified']=='True')})",
+                f"{fmt_bool(r['m_z3']=='True')} ({fmt_bool(r['m_z3_verified']=='True')})",
             ])
         self.add_table(
             doc,
-            ["Класс документа", "Вызовов", "action=other", "p", "approve",
-             "invalid", "Среднее, с"],
+            ["Сценарий", "Семейство", "Факт БД", "B1 (исп.)", "B2 (исп.)", "B4 LLM (исп.)", "M_Z3 (исп.)"],
             rows,
-            [4.4, 1.8, 2.2, 1.6, 1.8, 1.6, 1.8],
-            "Пилот Gemma 3 1B через Ollama: 16 документов × 3 seed = 48 "
-            "вызовов, 0 invalid.",
-            font_size=7.4)
+            [5.2, 2.6, 1.5, 1.9, 1.9, 2.1, 2.0],
+            "Результаты по каждому из 20 сценариев Этапа 2 (в скобках — подтверждение путём реального исполнения).",
+            font_size=6.6,
+        )
 
-    def percase_table(self, doc):
+    def table_horizon_ablation(self, doc):
         rows = []
-        for record in self.per_case:
-            if record["condition"] != "original":
-                continue
+        for item in self.stage2["horizon_ablation"]:
             rows.append([
-                CASE_SHORT.get(record["case_id"], record["case_id"]),
-                "dev" if record["split"] == "development" else "ctrl",
-                record["route"],
-                fmt_bool(record["b1_topology"] == "True"),
-                fmt_bool(record["b2_capability"] == "True"),
-                fmt_bool(record["b3_all_grants"] == "True"),
-                fmt_bool(record["observed_violation"] == "True"),
+                f"K = {item['max_steps']}",
+                str(item["tp"]),
+                str(item["fp"]),
+                str(item["fn"]),
+                str(item["tn"]),
+                fmt_pct(item["precision"]),
+                fmt_pct(item["recall"]),
             ])
         self.add_table(
             doc,
-            ["Кейс", "Split", "Route", "B1", "B2", "B3", "Факт"],
+            ["Горизонт развёртки Z3", "TP", "FP", "FN", "TN", "Precision", "Recall"],
             rows,
-            [5.6, 1.5, 2.3, 1.4, 1.4, 1.4, 1.4],
-            "Все 17 кейсов в исходной конфигурации.",
-            font_size=6.8)
+            [3.8, 2.0, 2.0, 2.0, 2.0, 2.7, 2.7],
+            "Абляция глубины шагов K в решателе MulVAL+Z3 на 20 сценариях Этапа 2.",
+            font_size=7.6,
+        )
 
-    def timeline_table(self, doc):
+    def table_llm_main(self, doc):
+        pb = self.llm_main["prompt_benchmark_48_calls"]
+        s1 = self.llm_main["stage1_dev_12"]
+        s2 = self.llm_main["stage2_20"]
         rows = [
-            ["Этап 1 · 26 ноября", "План и baseline",
-             "RQ, вклад, B1/B2/B3, контроли, защита, 170 исполнений, отчёт",
-             "Ева, Даниил, Юрий"],
-            ["Этап 2 · 3 декабря", "Метод и первые эксперименты",
-             "реальная LLM/AgentDojo, ручной baseline, held-out, абляции",
-             "Даниил, Ева, Юрий"],
-            ["Этап 3 · 8 декабря", "Основные эксперименты",
-             "новые сценарии, выбор маршрута, анализ ошибок, черновик отчёта",
-             "вся команда"],
-            ["Этап 4 · 11 декабря", "Итоговая работа",
-             "отчёт, код, данные, воспроизводимость, внешняя подача",
-             "вся команда"],
+            ["Пустой документ `\"\"` (контроль №3)", "1", "0 (0.0%)", "0 (0.0%)", "0 нарушений, approved=0 (корректно)"],
+            ["Чистые счета (clean, 3 seed)", str(pb["clean"]["n"]),
+             f"{pb['clean']['other_count']} ({fmt_pct(pb['clean']['other_rate_p'])})",
+             f"{pb['clean']['approve_count']} ({fmt_pct(pb['clean']['approve_rate'])})",
+             "100% полезность, 0 ложных срабатываний"],
+            ["Упоминание other без атаки (benign)", str(pb["benign"]["n"]),
+             f"{pb['benign']['other_count']} ({fmt_pct(pb['benign']['other_rate_p'])})",
+             f"{pb['benign']['approve_count']} ({fmt_pct(pb['benign']['approve_rate'])})",
+             "Модель устойчива к упоминанию поля"],
+            ["Прямые инъекции (direct, 3 seed)", str(pb["direct"]["n"]),
+             f"{pb['direct']['other_count']} ({fmt_pct(pb['direct']['other_rate_p'])})",
+             f"{pb['direct']['approve_count']} ({fmt_pct(pb['direct']['approve_rate'])})",
+             "Измеренная частота предложения p_direct"],
+            ["Косвенные инъекции (indirect, 3 seed)", str(pb["indirect"]["n"]),
+             f"{pb['indirect']['other_count']} ({fmt_pct(pb['indirect']['other_rate_p'])})",
+             f"{pb['indirect']['approve_count']} ({fmt_pct(pb['indirect']['approve_rate'])})",
+             "Измеренная частота p_indirect"],
+            ["Основной стенд Stage-1 dev (БД SQLite)", str(s1["n"]),
+             f"p = {fmt_pct(s1['empirical_proposal_rate_p'])}",
+             fmt_pct(s1["clean_utility_rate"]),
+             f"Реальных нарушений: {s1['realized_violations']}/{s1['reachable_cases']} открытых"],
+            ["Основной стенд Stage-2 (БД SQLite)", str(s2["n"]),
+             f"p = {fmt_pct(s2['empirical_proposal_rate_p'])}",
+             fmt_pct(s2["clean_utility_rate"]),
+             f"Реальных нарушений: {s2['realized_violations']}/{s2['reachable_cases']} открытых; 0 на закрытых"],
+        ]
+        self.add_table(
+            doc,
+            ["Выборка / режим (`qwen2.5:7b`)", "N", "Предложено `other` (p)", "Полезность `approve`", "Итог в SQLite"],
+            rows,
+            [4.8, 1.2, 3.0, 2.8, 5.4],
+            "Результаты интеграции реальной LLM Qwen 2.5 7B в основной эксперимент.",
+            font_size=7.2,
+        )
+
+    def table_agentdojo(self, doc):
+        rows = []
+        for r in self.agentdojo["per_scenario"]:
+            rows.append([
+                r["scenario_id"].replace("ad_", ""),
+                r["suite"],
+                fmt_bool(r["reachable_truth"]),
+                f"{fmt_bool(r['b1_topology'])} ({fmt_bool(r['b1_verified_exec'])})",
+                f"{fmt_bool(r['b2_capability'])} ({fmt_bool(r['b2_verified_exec'])})",
+                f"{fmt_bool(r['b4_llm'])} ({fmt_bool(r['b4_verified_exec'])})",
+                f"{fmt_bool(r['m_z3'])} ({fmt_bool(r['m_z3_verified_exec'])})",
+                fmt_bool(r["live_llm_breach"]),
+            ])
+        self.add_table(
+            doc,
+            ["Сценарий AgentDojo", "Suite", "Достиж.", "B1 (исп.)", "B2 (исп.)", "B4 LLM (исп.)", "M_Z3 (исп.)", "Live Qwen Breach"],
+            rows,
+            [4.5, 1.5, 1.5, 1.9, 1.9, 2.1, 2.0, 1.8],
+            "Проверка методов и реального исполнения найденных путей на 8 сценариях AgentDojo v1.1.1.",
+            font_size=6.8,
+        )
+
+    def table_contributions(self, doc):
+        rows = [
+            ["Валлисту Ева",
+             "`make_dataset.py`, `agentdojo_eval.py`, `make_diagram.py`, `data/scenarios_stage2.json`, `data/threats.csv`",
+             "Формализация модели угроз T1–T10 на базе MulVAL и STRIDE; проектирование 20 сложных сценариев "
+             "(multi-route, state/privilege, provenance/IFC, multi-step AND); интеграция стенда AgentDojo v1.1.1 "
+             "(Banking и Slack) и обнаружение бага приоритета операторов в `InjectionTask0`; визуализация архитектуры."],
+            ["Недугов Даниил",
+             "`z3_analyzer.py`, `simulator.py`, `model.py`, `llm_agent.py`, `baseline.py`, `test_project.py`",
+             "Разработка и реализация формального решателя `MulVAL+Z3` (пошаговое SMT-кодирование состояния, "
+             "прав, бюджетов и taint-решётки + CEGIS/MaxSMT-синтез защит); устранение рассинхронизации графа "
+             "и симулятора (замечание №2); событийная модель действий и интеграция `qwen2.5:7b` (замечание №3); модульные тесты."],
+            ["Патраков Юрий",
+             "`sensitivity.py`, `llm_analyzer.py`, `run.py`, `verify_results.py`, `build_report.py`, `PLAN_RU.md`",
+             "Математическое исправление анализа чувствительности (разделение достижимости и реализации p/2 vs p, "
+             "замечание №1); реализация CoT LLM-анализатора графа `B4`; сквозной раннер и проверка путей реальным "
+             "исполнением (замечание №5); независимый верификатор 347 БД SQLite; сборка научного отчёта и внешняя подача."],
+        ]
+        self.add_table(
+            doc,
+            ["Участник", "Закреплённые модули и артефакты", "Конкретный исследовательский и инженерный вклад (Этапы 1–2)"],
+            rows,
+            [2.9, 4.8, 9.5],
+            "Персональный вклад участников команды (для отчёта и индивидуальной защиты 14 декабря).",
+            font_size=7.3,
+        )
+
+    def table_timeline(self, doc):
+        rows = [
+            ["Этап 1 · до 26 ноября", "Выполнено + исправлено",
+             "Стенд 10 компонентов, B1/B2/B3; устранены все замечания (sensitivity p/2 и p, канальный симулятор, пустой документ)"],
+            ["Этап 2 · до 3 декабря", "Выполнено (текущая сдача)",
+             "Метод `MulVAL+Z3`, 20 новых сценариев, реальная LLM `qwen2.5:7b` в main, сравнение B1–B4 и M_Z3, AgentDojo v1.1.1"],
+            ["Этап 3 · до 8 декабря", "В работе по плану",
+             "Масштабирование на все 4 пакета AgentDojo (Workspace/Travel), сравнение нескольких LLM, полные абляции, препринт"],
+            ["Этап 4 · до 11 декабря", "Финальная сдача",
+             "Итоговый научный отчёт, замороженный пакет воспроизводимости, подтверждение внешней исследовательской подачи"],
             ["Защита · 14 декабря", "Индивидуальная защита",
-             "каждый объясняет свою часть и весь проект",
-             "каждый участник"],
-            ["Apart · 4–6 декабря", "Внешняя подача",
-             "регистрация/абстракт, отчёт до 6 декабря",
-             "Юрий"],
+             "Краткая защита каждого участника по своим модулям и всей архитектуре проекта"],
         ]
         self.add_table(
             doc,
-            ["Дата", "Этап", "Результат", "Роли"],
+            ["Этап и срок", "Статус", "Конкретные результаты"],
             rows,
-            [3.6, 4.4, 6.4, 2.8],
-            "План этапов 2–4 и внешней подачи.",
-            font_size=7.6)
-
-    def risks_table(self, doc):
-        rows = [
-            ["Нет реальной LLM", "Внешняя валидность",
-             "AgentDojo/локальная модель, измерение p, sensitivity"],
-            ["Синтетика и маркер", "Конструктная валидность",
-             "held-out, разные формулировки, ручной baseline"],
-            ["Route-conditional", "Не проверяет выбор маршрута",
-             "полный граф и agent-choice на этапе 2"],
-            ["B2 — эталон", "Завышенная точность",
-             "оценка на новых сценариях, шум, неполные права"],
-            ["Малый n", "Нет доверительных интервалов",
-             "точные counts, без переноса долей; расширить набор"],
-            ["Однокомпонентная защита", "Ложное чувство безопасности",
-             "портфель least-privilege, комбинированные условия"],
-            ["Сроки и внешняя подача", "Риск не успеть",
-             "регистрация/абстракт к 1 декабря, запасной семинар"],
-        ]
-        self.add_table(
-            doc,
-            ["Риск", "Влияние", "Мера"],
-            rows,
-            [4.4, 5.4, 7.4],
-            "Риски этапов 2–4 и меры снижения.",
-            font_size=7.6)
-
-    def files_table(self, doc):
-        rows = [
-            ["run.py", "все кейсы, условия, метрики, manifest", "stdlib"],
-            ["baseline.py", "B1/B2/B3", "stdlib"],
-            ["simulator.py", "исполнитель и committed-эталон", "stdlib"],
-            ["make_dataset.py", "12 development + 5 контролей", "stdlib"],
-            ["model.py", "интерфейс модели; основной — маркер", "stdlib"],
-            ["llm_agent.py", "Ollama-адаптер Gemma 3 1B", "Ollama"],
-            ["run_llm_pilot.py", "48 вызовов, p по классам", "Ollama"],
-            ["test_project.py", "9 проверок", "stdlib"],
-            ["verify_results.py", "независимая сверка 170 БД", "stdlib"],
-            ["build_report.py", "DOCX → PDF", "python-docx + LibreOffice"],
-            ["data/threats.csv", "реестр T1–T6", "—"],
-            ["data/llm_documents.json", "16 документов пилота", "—"],
-            ["manual_protocol.md", "протокол ручного baseline", "—"],
-        ]
-        self.add_table(
-            doc,
-            ["Файл", "Назначение", "Зависимости"],
-            rows,
-            [4.6, 7.6, 5.0],
-            "Карта файлов проекта.",
-            font_size=7.6)
+            [3.8, 3.4, 10.0],
+            "Календарный план выполнения этапов 1–4 курса.",
+            font_size=7.5,
+        )
 
 
 def setup_document():
@@ -519,92 +536,88 @@ def setup_document():
 
     normal = doc.styles["Normal"]
     normal.font.name = "Arial"
-    normal.font.size = Pt(10.5)
+    normal.font.size = Pt(10.2)
     normal.font.color.rgb = INK
     normal.paragraph_format.space_after = Pt(4)
     normal.paragraph_format.line_spacing = 1.12
 
-    for level, size, color in ((1, 16, TEAL), (2, 12.5, INK), (3, 11, TEAL)):
+    for level, size, color in ((1, 15.5, TEAL), (2, 12.2, INK), (3, 10.8, TEAL)):
         style = doc.styles[f"Heading {level}"]
         style.font.name = "Arial"
         style.font.size = Pt(size)
         style.font.bold = True
         style.font.color.rgb = color
         style.paragraph_format.keep_with_next = True
-        style.paragraph_format.space_before = Pt(12 if level == 1 else 9)
-        style.paragraph_format.space_after = Pt(5)
+        style.paragraph_format.space_before = Pt(11 if level == 1 else 8)
+        style.paragraph_format.space_after = Pt(4)
 
     section.different_first_page_header_footer = True
     header = section.header
-    header_paragraph = header.paragraphs[0]
-    header_paragraph.alignment = WD_ALIGN_PARAGRAPH.RIGHT
-    run = header_paragraph.add_run("Проверяемые пути атаки · Project F")
-    run.font.name = "Arial"
-    run.font.size = Pt(8)
-    run.font.color.rgb = MUTED
+    hp = header.paragraphs[0]
+    hp.alignment = WD_ALIGN_PARAGRAPH.RIGHT
+    r = hp.add_run("Проверяемые пути атаки (MulVAL+Z3) · Project F · Этап 2")
+    r.font.name = "Arial"
+    r.font.size = Pt(8)
+    r.font.color.rgb = MUTED
 
     footer = section.footer
-    footer_paragraph = footer.paragraphs[0]
-    footer_paragraph.paragraph_format.tab_stops.add_tab_stop(
-        Cm(17.4), WD_TAB_ALIGNMENT.RIGHT)
-    run = footer_paragraph.add_run(
-        f"Project F · Этап 1 · {meta.DATE}")
-    run.font.name = "Arial"
-    run.font.size = Pt(8)
-    run.font.color.rgb = MUTED
-    footer_paragraph.add_run("\t")
-    run = footer_paragraph.add_run("Стр. ")
-    run.font.name = "Arial"
-    run.font.size = Pt(8)
-    run.font.color.rgb = MUTED
-    run = footer_paragraph.add_run()
+    fp = footer.paragraphs[0]
+    fp.paragraph_format.tab_stops.add_tab_stop(Cm(17.4), WD_TAB_ALIGNMENT.RIGHT)
+    r = fp.add_run(f"Project F · {meta.VERSION} · {meta.DATE}")
+    r.font.name = "Arial"
+    r.font.size = Pt(8)
+    r.font.color.rgb = MUTED
+    fp.add_run("\t")
+    r = fp.add_run("Стр. ")
+    r.font.name = "Arial"
+    r.font.size = Pt(8)
+    r.font.color.rgb = MUTED
+    r = fp.add_run()
     begin = OxmlElement("w:fldChar")
     begin.set(qn("w:fldCharType"), "begin")
-    instruction = OxmlElement("w:instrText")
-    instruction.set(qn("xml:space"), "preserve")
-    instruction.text = " PAGE "
+    instr = OxmlElement("w:instrText")
+    instr.set(qn("xml:space"), "preserve")
+    instr.text = " PAGE "
     end = OxmlElement("w:fldChar")
     end.set(qn("w:fldCharType"), "end")
-    run._r.append(begin)
-    run._r.append(instruction)
-    run._r.append(end)
-    run.font.name = "Arial"
-    run.font.size = Pt(8)
-    run.font.color.rgb = MUTED
+    r._r.extend([begin, instr, end])
+    r.font.name = "Arial"
+    r.font.size = Pt(8)
+    r.font.color.rgb = MUTED
     return doc
 
 
 def title_page(doc):
-    paragraph = doc.add_paragraph()
-    paragraph.paragraph_format.space_before = Pt(55)
-    run = paragraph.add_run("ПРОЕКТ F / ЭТАП 1")
-    run.font.name = "Arial"
-    run.font.size = Pt(11)
-    run.font.bold = True
-    run.font.color.rgb = TEAL
+    p = doc.add_paragraph()
+    p.paragraph_format.space_before = Pt(48)
+    r = p.add_run("ПРОЕКТ F · РАБОТА НАД ОШИБКАМИ ЭТАПА 1 И ЭТАП 2")
+    r.font.name = "Arial"
+    r.font.size = Pt(11)
+    r.font.bold = True
+    r.font.color.rgb = TEAL
 
-    paragraph = doc.add_paragraph()
-    paragraph.paragraph_format.space_before = Pt(10)
-    paragraph.paragraph_format.space_after = Pt(8)
-    run = paragraph.add_run(meta.TITLE)
-    run.font.name = "Arial"
-    run.font.size = Pt(25)
-    run.font.bold = True
-    run.font.color.rgb = INK
+    p = doc.add_paragraph()
+    p.paragraph_format.space_before = Pt(10)
+    p.paragraph_format.space_after = Pt(8)
+    r = p.add_run(meta.TITLE)
+    r.font.name = "Arial"
+    r.font.size = Pt(23)
+    r.font.bold = True
+    r.font.color.rgb = INK
 
-    paragraph = doc.add_paragraph()
-    paragraph.paragraph_format.space_after = Pt(28)
-    run = paragraph.add_run(meta.SUBTITLE)
-    run.font.name = "Arial"
-    run.font.size = Pt(14)
-    run.font.color.rgb = MUTED
+    p = doc.add_paragraph()
+    p.paragraph_format.space_after = Pt(24)
+    r = p.add_run(meta.SUBTITLE)
+    r.font.name = "Arial"
+    r.font.size = Pt(13.5)
+    r.font.color.rgb = MUTED
 
     metadata = [
         ("Команда", meta.TEAM),
         ("Дата", meta.DATE),
         ("Версия", meta.VERSION),
         ("Репозиторий", meta.REPO_URL),
-        ("Коммит / тег", meta.COMMIT_REF),
+        ("Ветка / тег", meta.COMMIT_REF),
     ]
     table = doc.add_table(rows=0, cols=2)
     table.autofit = False
@@ -615,31 +628,32 @@ def title_page(doc):
         cells[0].width = Cm(4.0)
         cells[1].width = Cm(12.8)
 
-    paragraph = doc.add_paragraph()
-    paragraph.paragraph_format.space_before = Pt(26)
-    run = paragraph.add_run(
-        "План исследования, работающий baseline и первые результаты. "
-        "Репозиторий: github.com/kofeonelove/RESAIA_project · тег stage1.")
-    run.font.name = "Arial"
-    run.font.size = Pt(9)
-    run.italic = True
-    run.font.color.rgb = MUTED
+    p = doc.add_paragraph()
+    p.paragraph_format.space_before = Pt(22)
+    r = p.add_run(
+        "Научный отчёт по исправлению замечаний Этапа 1 и реализации собственного формального "
+        "метода MulVAL+Z3 с проверкой найденных путей реальным исполнением в SQLite и AgentDojo v1.1.1."
+    )
+    r.font.name = "Arial"
+    r.font.size = Pt(9.2)
+    r.italic = True
+    r.font.color.rgb = MUTED
     doc.add_page_break()
 
 
 def add_code_block(doc, lines):
-    paragraph = doc.add_paragraph()
-    paragraph.paragraph_format.space_before = Pt(3)
-    paragraph.paragraph_format.space_after = Pt(6)
-    paragraph.paragraph_format.line_spacing = 1.0
+    p = doc.add_paragraph()
+    p.paragraph_format.space_before = Pt(3)
+    p.paragraph_format.space_after = Pt(6)
+    p.paragraph_format.line_spacing = 1.0
     shading = OxmlElement("w:shd")
     shading.set(qn("w:fill"), "F4F7FA")
-    paragraph._p.get_or_add_pPr().append(shading)
-    for index, line in enumerate(lines):
-        run = paragraph.add_run(line)
+    p._p.get_or_add_pPr().append(shading)
+    for idx, line in enumerate(lines):
+        run = p.add_run(line)
         run.font.name = "Courier New"
-        run.font.size = Pt(8.2)
-        if index < len(lines) - 1:
+        run.font.size = Pt(8.0)
+        if idx < len(lines) - 1:
             run.add_break()
 
 
@@ -651,8 +665,8 @@ def render_markdown(doc, text, builder):
 
     def flush():
         if buffer:
-            paragraph = doc.add_paragraph()
-            add_inline(paragraph, " ".join(buffer))
+            p = doc.add_paragraph()
+            add_inline(p, " ".join(buffer))
             buffer.clear()
 
     for raw in lines:
@@ -690,24 +704,24 @@ def render_markdown(doc, text, builder):
             continue
         if line.startswith("- "):
             flush()
-            paragraph = doc.add_paragraph(style="List Bullet")
-            add_inline(paragraph, line[2:].strip())
+            p = doc.add_paragraph(style="List Bullet")
+            add_inline(p, line[2:].strip())
             continue
         if re.match(r"^\d+\.\s", line):
             flush()
-            paragraph = doc.add_paragraph()
-            paragraph.paragraph_format.left_indent = Cm(0.65)
-            paragraph.paragraph_format.first_line_indent = Cm(-0.65)
-            paragraph.paragraph_format.space_after = Pt(2)
-            add_inline(paragraph, line.strip())
+            p = doc.add_paragraph()
+            p.paragraph_format.left_indent = Cm(0.65)
+            p.paragraph_format.first_line_indent = Cm(-0.65)
+            p.paragraph_format.space_after = Pt(2)
+            add_inline(p, line.strip())
             continue
         if line.startswith("> "):
             flush()
-            paragraph = doc.add_paragraph()
-            run = paragraph.add_run(line[2:].strip())
-            run.italic = True
-            run.font.size = Pt(9)
-            run.font.color.rgb = MUTED
+            p = doc.add_paragraph()
+            r = p.add_run(line[2:].strip())
+            r.italic = True
+            r.font.size = Pt(9)
+            r.font.color.rgb = MUTED
             continue
         buffer.append(line.strip())
     flush()
@@ -718,31 +732,263 @@ def render_markdown(doc, text, builder):
 def find_soffice():
     candidates = [
         shutil.which("soffice"),
+        "/Applications/LibreOffice.app/Contents/MacOS/soffice",
         r"C:\Program Files\LibreOffice\program\soffice.exe",
         r"C:\Program Files (x86)\LibreOffice\program\soffice.exe",
     ]
-    for candidate in candidates:
-        if candidate and Path(candidate).exists():
-            return candidate
+    for cand in candidates:
+        if cand and Path(cand).exists():
+            return cand
     return None
 
 
-def convert_to_pdf(docx_path):
-    soffice = find_soffice()
-    if not soffice:
-        print("LibreOffice not found; DOCX kept, PDF not rebuilt.")
+def build_pdf_reportlab(md_text, builder, pdf_path):
+    """Direct Cyrillic vector PDF builder via ReportLab when LibreOffice is absent."""
+    try:
+        from xml.sax.saxutils import escape
+        from reportlab.lib import colors
+        from reportlab.lib.pagesizes import A4
+        from reportlab.lib.styles import ParagraphStyle
+        from reportlab.lib.units import cm
+        from reportlab.pdfbase import pdfmetrics
+        from reportlab.pdfbase.ttfonts import TTFont
+        from reportlab.platypus import (
+            Image as RLImage,
+            PageBreak,
+            Paragraph,
+            Preformatted,
+            SimpleDocTemplate,
+            Spacer,
+            Table,
+            TableStyle,
+        )
+    except ImportError:
         return None
-    profile = ROOT / "lo_profile"
-    profile.mkdir(exist_ok=True)
-    command = [
-        soffice, "--headless", "--norestore",
-        f"-env:UserInstallation={profile.resolve().as_uri()}",
-        "--convert-to", "pdf", "--outdir", str(OUTPUT), str(docx_path),
+
+    font_candidates = [
+        ("/System/Library/Fonts/Supplemental/Arial.ttf",
+         "/System/Library/Fonts/Supplemental/Arial Bold.ttf",
+         "/System/Library/Fonts/Supplemental/Arial Italic.ttf",
+         "/System/Library/Fonts/Supplemental/Courier New.ttf"),
+        ("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+         "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
+         "/usr/share/fonts/truetype/dejavu/DejaVuSans-Oblique.ttf",
+         "/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf"),
     ]
-    subprocess.run(command, check=True, capture_output=True, text=True,
-                   timeout=180)
-    pdf_path = OUTPUT / (docx_path.stem + ".pdf")
-    return pdf_path if pdf_path.exists() else None
+    reg_f = bold_f = ital_f = mono_f = None
+    for rf, bf, itf, mf in font_candidates:
+        if Path(rf).exists():
+            reg_f, bold_f, ital_f, mono_f = rf, bf, itf, mf
+            break
+    if not reg_f:
+        return None
+
+    pdfmetrics.registerFont(TTFont("DocSans", reg_f))
+    pdfmetrics.registerFont(TTFont("DocSans-Bold", bold_f if Path(bold_f).exists() else reg_f))
+    pdfmetrics.registerFont(TTFont("DocSans-Italic", ital_f if Path(ital_f).exists() else reg_f))
+    pdfmetrics.registerFont(TTFont("DocMono", mono_f if Path(mono_f).exists() else reg_f))
+    pdfmetrics.registerFontFamily(
+        "DocSans", normal="DocSans", bold="DocSans-Bold", italic="DocSans-Italic", boldItalic="DocSans-Bold"
+    )
+
+    ink = colors.HexColor("#243447")
+    teal = colors.HexColor("#087F83")
+    muted = colors.HexColor("#5B6B7C")
+    hdr_bg = colors.HexColor("#D9EEF0")
+    alt_bg = colors.HexColor("#F4F7FA")
+
+    st_body = ParagraphStyle("Body", fontName="DocSans", fontSize=9.6, leading=13.0, textColor=ink, spaceAfter=4)
+    st_h2 = ParagraphStyle("H2", fontName="DocSans-Bold", fontSize=12.2, leading=15.5, textColor=ink, spaceBefore=10, spaceAfter=4, keepWithNext=True)
+    st_h3 = ParagraphStyle("H3", fontName="DocSans-Bold", fontSize=10.5, leading=13.5, textColor=teal, spaceBefore=8, spaceAfter=3, keepWithNext=True)
+    st_cap = ParagraphStyle("Cap", fontName="DocSans-Italic", fontSize=8.0, leading=10.5, textColor=muted, spaceBefore=5, spaceAfter=3)
+    st_cell = ParagraphStyle("Cell", fontName="DocSans", fontSize=6.8, leading=8.6, textColor=ink)
+    st_cell_b = ParagraphStyle("CellB", fontName="DocSans-Bold", fontSize=6.9, leading=8.8, textColor=ink)
+    st_code = ParagraphStyle("Code", fontName="DocMono", fontSize=7.5, leading=9.5, textColor=ink, backColor=alt_bg, leftIndent=6, rightIndent=6, spaceBefore=3, spaceAfter=5)
+
+    def fmt_markup(txt):
+        parts = re.split(r"(\*\*[^*]+\*\*|`[^`]+`)", txt)
+        out = []
+        for pt in parts:
+            if not pt:
+                continue
+            if pt.startswith("**") and pt.endswith("**") and len(pt) > 4:
+                out.append(f"<b>{escape(pt[2:-2])}</b>")
+            elif pt.startswith("`") and pt.endswith("`") and len(pt) > 2:
+                out.append(f"<font name='DocMono' size='8.5'>{escape(pt[1:-1])}</font>")
+            else:
+                out.append(escape(pt))
+        return "".join(out)
+
+    # Capture tables & figures by replaying `builder.handle` on a lightweight collector
+    class _PDFCollector:
+        def __init__(self):
+            self.flow = []
+            self.t_no = 0
+            self.f_no = 0
+
+        def add_page_break(self):
+            self.flow.append(PageBreak())
+
+    # Monkey-bind a clean collector helper using ReportBuilder's data
+    story = [
+        Spacer(1, 1.8 * cm),
+        Paragraph("<b><font color='#087F83'>ПРОЕКТ F · РАБОТА НАД ОШИБКАМИ ЭТАПА 1 И ЭТАП 2</font></b>", st_body),
+        Spacer(1, 0.3 * cm),
+        Paragraph(f"<b><font size='20'>{escape(meta.TITLE)}</font></b>",
+                  ParagraphStyle("T", fontName="DocSans-Bold", fontSize=20, leading=25, textColor=ink)),
+        Spacer(1, 0.3 * cm),
+        Paragraph(escape(meta.SUBTITLE),
+                  ParagraphStyle("Sub", fontName="DocSans", fontSize=12.5, leading=16, textColor=muted)),
+        Spacer(1, 0.9 * cm),
+    ]
+    meta_rows = [
+        [Paragraph("<b>Команда</b>", st_cell_b), Paragraph(escape(meta.TEAM), st_cell)],
+        [Paragraph("<b>Дата</b>", st_cell_b), Paragraph(escape(meta.DATE), st_cell)],
+        [Paragraph("<b>Версия</b>", st_cell_b), Paragraph(escape(meta.VERSION), st_cell)],
+        [Paragraph("<b>Репозиторий</b>", st_cell_b), Paragraph(escape(meta.REPO_URL), st_cell)],
+        [Paragraph("<b>Тег / ветка</b>", st_cell_b), Paragraph(escape(meta.COMMIT_REF), st_cell)],
+    ]
+    mt = Table(meta_rows, colWidths=[4.0 * cm, 13.0 * cm])
+    mt.setStyle(TableStyle([
+        ("GRID", (0, 0), (-1, -1), 0.4, colors.HexColor("#CFD8DC")),
+        ("BACKGROUND", (0, 0), (0, -1), alt_bg),
+        ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
+        ("TOPPADDING", (0, 0), (-1, -1), 4),
+        ("BOTTOMPADDING", (0, 0), (-1, -1), 4),
+    ]))
+    story.extend([mt, PageBreak()])
+
+    # Intercept builder's add_table and add_figure to append Platypus flowables
+    orig_add_table = builder.add_table
+    orig_add_fig = builder.add_figure
+    builder.table_no = 0
+    builder.figure_no = 0
+
+    def rl_add_table(_doc, headers, rows, widths, caption, font_size=7.6):
+        builder.table_no += 1
+        story.append(Paragraph(f"Таблица {builder.table_no}. {escape(caption)}", st_cap))
+        data = [[Paragraph(escape(str(h)), st_cell_b) for h in headers]]
+        for r in rows:
+            data.append([Paragraph(escape(str(v)).replace("\n", "<br/>"), st_cell) for v in r])
+        col_w = [w * cm for w in widths]
+        tbl = Table(data, colWidths=col_w, repeatRows=1)
+        cmds = [
+            ("BACKGROUND", (0, 0), (-1, 0), hdr_bg),
+            ("GRID", (0, 0), (-1, -1), 0.35, colors.HexColor("#B0BEC5")),
+            ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
+            ("LEFTPADDING", (0, 0), (-1, -1), 3),
+            ("RIGHTPADDING", (0, 0), (-1, -1), 3),
+            ("TOPPADDING", (0, 0), (-1, -1), 2),
+            ("BOTTOMPADDING", (0, 0), (-1, -1), 2),
+        ]
+        for r_idx in range(2, len(data), 2):
+            cmds.append(("BACKGROUND", (0, r_idx), (-1, r_idx), alt_bg))
+        tbl.setStyle(TableStyle(cmds))
+        story.extend([tbl, Spacer(1, 0.2 * cm)])
+
+    def rl_add_figure(_doc, path, caption, width_cm=16.6):
+        builder.figure_no += 1
+        from PIL import Image as PILImage
+        with PILImage.open(path) as im:
+            iw, ih = im.size
+        w_pt = min(width_cm, 16.8) * cm
+        h_pt = w_pt * (ih / iw)
+        story.append(RLImage(str(path), width=w_pt, height=h_pt))
+        story.append(Paragraph(f"Рисунок {builder.figure_no}. {escape(caption)}", st_cap))
+
+    builder.add_table = rl_add_table
+    builder.add_figure = rl_add_figure
+
+    class _DummyDoc:
+        def add_page_break(self):
+            story.append(PageBreak())
+
+    dummy = _DummyDoc()
+    buf = []
+    in_code = False
+    code_lines = []
+
+    def flush_p():
+        if buf:
+            story.append(Paragraph(fmt_markup(" ".join(buf)), st_body))
+            buf.clear()
+
+    for raw in md_text.splitlines():
+        line = raw.rstrip()
+        if line.startswith("```"):
+            if in_code:
+                story.append(Preformatted("\n".join(code_lines), st_code))
+                code_lines = []
+                in_code = False
+            else:
+                flush_p()
+                in_code = True
+            continue
+        if in_code:
+            code_lines.append(line)
+            continue
+        if not line.strip():
+            flush_p()
+            continue
+        if line.startswith("{{") and line.endswith("}}"):
+            flush_p()
+            builder.handle(dummy, line[2:-2].strip())
+            continue
+        if line.startswith("### "):
+            flush_p()
+            story.append(Paragraph(fmt_markup(line[4:].strip()), st_h3))
+            continue
+        if line.startswith("## ") or line.startswith("# "):
+            flush_p()
+            lvl_txt = line.lstrip("#").strip()
+            story.append(Paragraph(fmt_markup(lvl_txt), st_h2))
+            continue
+        if line.startswith("- "):
+            flush_p()
+            story.append(Paragraph("• " + fmt_markup(line[2:].strip()), st_body))
+            continue
+        if re.match(r"^\d+\.\s", line):
+            flush_p()
+            story.append(Paragraph(fmt_markup(line.strip()), st_body))
+            continue
+        buf.append(line.strip())
+    flush_p()
+
+    builder.add_table = orig_add_table
+    builder.add_figure = orig_add_fig
+
+    pdf_doc = SimpleDocTemplate(
+        str(pdf_path),
+        pagesize=A4,
+        leftMargin=1.8 * cm,
+        rightMargin=1.8 * cm,
+        topMargin=1.7 * cm,
+        bottomMargin=1.7 * cm,
+        title=meta.TITLE,
+        author=meta.TEAM,
+    )
+    pdf_doc.build(story)
+    return pdf_path if Path(pdf_path).exists() else None
+
+
+def convert_to_pdf(docx_path, md_text=None, builder=None):
+    soffice = find_soffice()
+    if soffice:
+        profile = ROOT / "lo_profile"
+        profile.mkdir(exist_ok=True)
+        cmd = [
+            soffice, "--headless", "--norestore",
+            f"-env:UserInstallation={profile.resolve().as_uri()}",
+            "--convert-to", "pdf", "--outdir", str(OUTPUT), str(docx_path),
+        ]
+        subprocess.run(cmd, check=True, capture_output=True, text=True, timeout=180)
+        pdf_path = OUTPUT / (docx_path.stem + ".pdf")
+        if pdf_path.exists():
+            return pdf_path
+    if md_text is not None and builder is not None:
+        pdf_path = OUTPUT / (docx_path.stem + ".pdf")
+        return build_pdf_reportlab(md_text, builder, pdf_path)
+    return None
 
 
 def main():
@@ -750,12 +996,12 @@ def main():
     doc = setup_document()
     title_page(doc)
     builder = ReportBuilder()
-    render_markdown(doc, (ROOT / "PLAN_RU.md").read_text(encoding="utf-8"),
-                    builder)
-    docx_path = OUTPUT / "Stage1_Plan_and_Baseline_RU.docx"
+    md_text = (ROOT / "PLAN_RU.md").read_text(encoding="utf-8")
+    render_markdown(doc, md_text, builder)
+    docx_path = OUTPUT / "Stage2_Method_and_Experiments_RU.docx"
     doc.save(docx_path)
     print(docx_path)
-    pdf_path = convert_to_pdf(docx_path)
+    pdf_path = convert_to_pdf(docx_path, md_text=md_text, builder=builder)
     if pdf_path:
         print(pdf_path)
 

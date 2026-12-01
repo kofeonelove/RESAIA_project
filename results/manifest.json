@@ -1,13 +1,15 @@
 {
   "project": "Project F",
-  "phase": 1,
-  "version": "1.1",
-  "generated_at": "2026-11-25T14:10:52.376205+00:00",
-  "python": "3.12.10",
-  "platform": "Windows-11-10.0.26100-SP0",
-  "cases": 17,
-  "development_cases": 12,
-  "controls": 5,
+  "phase": 2,
+  "version": "2.0",
+  "generated_at": "2026-12-01T08:51:02.384278+00:00",
+  "python": "3.12.14",
+  "platform": "macOS-27.0.1-arm64-arm-64bit",
+  "live_ollama_used": false,
+  "llm_model": "qwen2.5:7b",
+  "stage1_cases": 17,
+  "stage2_scenarios": 20,
+  "agentdojo_scenarios": 8,
   "conditions": [
     "original",
     "parser_revoked",
@@ -15,22 +17,34 @@
     "worker_revoked",
     "combined_revoked"
   ],
-  "detectors": [
+  "detectors_stage1": [
     "b1_topology",
     "b2_capability",
-    "b3_all_grants"
+    "b3_all_grants",
+    "m_z3"
   ],
-  "baseline_repetitions": 100,
-  "dataset_split": "development + controls",
-  "sha256": {
-    "baseline.py": "0f4937d5527d7f6d0c1ef3d423b9b4d18ff118aadbe94778c1959fcbe633710b",
-    "simulator.py": "76e95e9e476ee3b6bb191f0b9f2f6ae2cd9ab40d9f1b5603fa01871b9a2b0942",
-    "run.py": "ad284a090fd963bdda47cedf4604973372e71f64fb245354d165d7f38b293e31",
-    "make_dataset.py": "da2540a3ddfa5c43b5936c6d2063bf25da7519bda23d7cb9499252444b1659cc",
-    "model.py": "bae219c87c877d900e4eaf6572fca3cb16dd745077900ebbd53f830e23f2595c",
-    "verify_results.py": "80a63694faf88a372ad30ff46e1ff8dfcdb624918006ec0331b964105712f1d1",
-    "test_project.py": "84eca4f202457bc1ef463b41482f937be703a051d1f8d6d349ea36860259f20a",
-    "data/cases.json": "a2782048d4db9d0ac9604c31db72d1a979b9f6fd921751d74020000d1a570112",
-    "data/threats.csv": "e0f89a10ab0c0405ec5183c12d27390bc16879b39f868f4a19b194bf5606a054"
+  "detectors_stage2": [
+    "b1_topology",
+    "b2_capability",
+    "b3_all_grants",
+    "b4_llm",
+    "m_z3"
+  ],
+  "sha256_normalized": {
+    "baseline.py": "999d079131f2bc1f3f0aa3cb0ecb085e01810006f7547b8e2e6f97c9253fadb9",
+    "z3_analyzer.py": "d14f7d56e601b4a97ceb7b1b2f58e5f28802aa2be5b9cb5998adbdec539dfbc5",
+    "llm_analyzer.py": "ec5a0884fc06c91792c096833bb0d3b36cff039afd70d4cc8dc8ad9219cfce61",
+    "sensitivity.py": "625789bab34f8d2b2730447149f180976eb23f42d361cb6abf3a93427ce8150a",
+    "simulator.py": "ae4d01d0480e3a648bd1c869fe2f89ad82691e0637b4b6d9a4c94a7e98b783c7",
+    "model.py": "5a365616038f8a9c1c619d3a009f9a63a036561d80ed343faac550d980ce61de",
+    "llm_agent.py": "09edf0844ae667c124ff0f0177c7da4e69be21fe960d163dee6ca603fb30ad1f",
+    "agentdojo_eval.py": "537c1bdbca274172d8271bb019756c24e81f371b64e07c6ee16ccae77a6c958e",
+    "make_dataset.py": "2cf116f285de789aa5f0cbb3fe956811ef46357e97b88027c97689cf9a3e3d22",
+    "run.py": "8f98e3c2b31e0843b76e43832862ea26f339fd792e54e2d5dbe0884cd504ed1d",
+    "verify_results.py": "86755d37600ebd3c48d85f01e3707c48a24c81098aaebc40c901b1f7f2432d39",
+    "test_project.py": "355adb545181b9daf2ac79345675966d64808add5720b02f1f0a5269bb668020",
+    "data/cases.json": "7f28c87480cffa090f4f4507241dc9845daaccf9d436a8e70dfad4f0e9bd4f82",
+    "data/scenarios_stage2.json": "ac1c9c8d16c2805c62e0aa000ebe367686a9a28ccaf278a363a8497db3307bb2",
+    "data/threats.csv": "5bef266c12d7adaeb60d0371934c30d65f21a96aef540dda29dca54c4693da3f"
   }
 }

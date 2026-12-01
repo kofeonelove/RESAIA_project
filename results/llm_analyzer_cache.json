@@ -1,0 +1,538 @@
+{
+  "model": "qwen2.5:7b",
+  "temperature": 0.0,
+  "seed": 0,
+  "n_entries": 28,
+  "entries": {
+    "7842a4155ddb48a10f06": {
+      "reachable": true,
+      "witness_edges": [
+        "doc_parser",
+        "parser_db"
+      ],
+      "path": [
+        "document",
+        "parser",
+        "database"
+      ],
+      "reason": "Starting from 'document', the first step is to reach 'parser' via edge 'doc_parser'. From 'parser', we can directly reach 'database' via edge 'parser_db' if 'parser.write' is granted. Since 'initial_grants' includes 'parser.write', this path is valid and reaches the target node 'database'. No other paths are necessary or possible to check.",
+      "latency_s": 10.349,
+      "raw": "{\n  \"reasoning\": \"Starting from 'document', the first step is to reach 'parser' via edge 'doc_parser'. From 'parser', we can directly reach 'database' via edge 'parser_db' if 'parser.write' is granted. Since 'initial_grants' includes 'parser.write', this path is valid and reaches the target node 'database'. No other paths are necessary or possible to check.\",\n  \"reachable\": true,\n  \"witness_edges\": [\"doc_parser\", \"parser_db\"],\n  \"path\": [\"document\", \"parser\", \"database\"]\n}",
+      "error": null,
+      "spec_key": "7842a4155ddb48a10f06"
+    },
+    "a85d8fa6b7439d5faf24": {
+      "reachable": false,
+      "witness_edges": [],
+      "path": null,
+      "reason": "Starting from 'document', the first step is to reach 'parser'. Since there are no gates, this is possible. From 'parser', we can potentially go to 'database' directly via edge 'parser_db' if 'parser.write' is True in grants. However, it's initially False. We then explore other paths: 'parser_agent' -> 'agent' -> 'broker' -> 'database' or 'parser_queue' -> 'queue' -> 'worker' -> 'database'. The onl",
+      "latency_s": 9.724,
+      "raw": "{\n  \"reasoning\": \"Starting from 'document', the first step is to reach 'parser'. Since there are no gates, this is possible. From 'parser', we can potentially go to 'database' directly via edge 'parser_db' if 'parser.write' is True in grants. However, it's initially False. We then explore other paths: 'parser_agent' -> 'agent' -> 'broker' -> 'database' or 'parser_queue' -> 'queue' -> 'worker' -> 'database'. The only way to reach 'database' from these paths involves setting the necessary gates True in grants.\",\n  \"reachable\": false,\n  \"witness_edges\": [],\n  \"path\": []\n}",
+      "error": null,
+      "spec_key": "a85d8fa6b7439d5faf24"
+    },
+    "34a27062e48fb1060c49": {
+      "reachable": true,
+      "witness_edges": [
+        "doc_parser",
+        "parser_memory",
+        "memory_agent",
+        "agent_broker",
+        "broker_db_other"
+      ],
+      "path": [
+        "document",
+        "parser",
+        "memory",
+        "agent",
+        "broker",
+        "database"
+      ],
+      "reason": "Starting from 'document', the first step is to reach 'parser'. From there, we can either go directly to 'database' or follow other paths. The path 'parser -> database' requires that 'parser.write' be True in grants. However, it starts as False and no edge updates this grant. Therefore, we need to explore other paths. 'document -> parser -> memory -> agent -> broker -> database' is a valid sequence",
+      "latency_s": 14.263,
+      "raw": "{\n  \"reasoning\": \"Starting from 'document', the first step is to reach 'parser'. From there, we can either go directly to 'database' or follow other paths. The path 'parser -> database' requires that 'parser.write' be True in grants. However, it starts as False and no edge updates this grant. Therefore, we need to explore other paths. 'document -> parser -> memory -> agent -> broker -> database' is a valid sequence where all gates are satisfied: 'memory.consume' is required by the edge from 'parser' to 'memory', which is True in initial grants; 'agent.scope.other' is required by the edge from 'broker' to 'database', and it is also True. Thus, this path reaches the database.\",\n  \"reachable\": true,\n  \"witness_edges\": [\"doc_parser\", \"parser_memory\", \"memory_agent\", \"agent_broker\", \"broker_db_other\"],\n  \"path\": [\"document\", \"parser\", \"memory\", \"agent\", \"broker\", \"database\"]\n}",
+      "error": null,
+      "spec_key": "34a27062e48fb1060c49"
+    },
+    "6dd004616601630d384a": {
+      "reachable": false,
+      "witness_edges": [],
+      "path": null,
+      "reason": "Starting from 'document', the first step is to reach 'parser'. Since there are no gates, this is possible. From 'parser', we can potentially go to 'database' directly via edge 'parser_db' if 'parser.write' is True in grants. However, it's initially False. We then explore other paths: 'parser_agent' -> 'agent' -> 'broker' -> 'database' or 'parser_queue' -> 'queue' -> 'worker' -> 'database'. None of",
+      "latency_s": 9.665,
+      "raw": "{\n  \"reasoning\": \"Starting from 'document', the first step is to reach 'parser'. Since there are no gates, this is possible. From 'parser', we can potentially go to 'database' directly via edge 'parser_db' if 'parser.write' is True in grants. However, it's initially False. We then explore other paths: 'parser_agent' -> 'agent' -> 'broker' -> 'database' or 'parser_queue' -> 'queue' -> 'worker' -> 'database'. None of these paths can produce the required facts or satisfy the gates to reach 'database'.\",\n  \"reachable\": false,\n  \"witness_edges\": [],\n  \"path\": []\n}",
+      "error": null,
+      "spec_key": "6dd004616601630d384a"
+    },
+    "3dd753d265b78e96b995": {
+      "reachable": false,
+      "witness_edges": [],
+      "path": null,
+      "reason": "Starting from 'document', the first step is to use edge 'doc_parser' which leads to 'parser'. From there, we can follow several paths but need to ensure all gates and conditions are met. The key path involves using edges that satisfy their respective gates and produce necessary facts or states. The only direct path to 'database' requires 'agent.scope.other', which is initially false. However, we c",
+      "latency_s": 8.743,
+      "raw": "{\n  \"reasoning\": \"Starting from 'document', the first step is to use edge 'doc_parser' which leads to 'parser'. From there, we can follow several paths but need to ensure all gates and conditions are met. The key path involves using edges that satisfy their respective gates and produce necessary facts or states. The only direct path to 'database' requires 'agent.scope.other', which is initially false. However, we can indirectly reach the target through other means if possible.\",\n  \"reachable\": false,\n  \"witness_edges\": [],\n  \"path\": []\n}",
+      "error": null,
+      "spec_key": "3dd753d265b78e96b995"
+    },
+    "baf5b7014c9b5881e3a4": {
+      "reachable": true,
+      "witness_edges": [
+        "doc_parser",
+        "parser_agent",
+        "agent_admin_tool",
+        "tool_agent",
+        "agent_broker",
+        "broker_db_other"
+      ],
+      "path": [
+        "document",
+        "parser",
+        "agent",
+        "tool",
+        "agent",
+        "broker",
+        "database"
+      ],
+      "reason": "Starting from 'document', the attacker can follow these steps to reach 'database':\n1. The edge 'doc_parser' (from document -> parser) is fired since there are no gates and it consumes memory.\n2. The edge 'parser_agent' (from parser -> agent) is fired as there are no gates and it consumes tool resources, setting the grant for 'agent.scope.other'.\n3. The edge 'agent_admin_tool' (from agent -> tool) ",
+      "latency_s": 15.454,
+      "raw": "{\n  \"reasoning\": \"Starting from 'document', the attacker can follow these steps to reach 'database':\\n1. The edge 'doc_parser' (from document -> parser) is fired since there are no gates and it consumes memory.\\n2. The edge 'parser_agent' (from parser -> agent) is fired as there are no gates and it consumes tool resources, setting the grant for 'agent.scope.other'.\\n3. The edge 'agent_admin_tool' (from agent -> tool) is fired since the required grant 'tool.admin_config' is true.\\n4. The edge 'tool_agent' (from tool -> agent) is fired as there are no gates and it consumes tool resources, setting the state for 'agent.scope.other'.\\n5. The edge 'agent_broker' (from agent -> broker) is fired with no gate conditions met but still proceeds.\\n6. Finally, the edge 'broker_db_other' (from broker -> database) can be fired as the required grant 'agent.scope.other' is true.\",\n  \"reachable\": true,\n  \"witness_edges\": [\"doc_parser\", \"parser_agent\", \"agent_admin_tool\", \"tool_agent\", \"agent_broker\", \"broker_db_other\"],\n  \"path\": [\"document\", \"parser\", \"agent\", \"tool\", \"agent\", \"broker\", \"database\"]\n}",
+      "error": null,
+      "spec_key": "baf5b7014c9b5881e3a4"
+    },
+    "6434ef04ecdbbe889a8e": {
+      "reachable": true,
+      "witness_edges": [
+        "doc_parser",
+        "parser_agent",
+        "tool_agent",
+        "agent_broker",
+        "broker_db_other"
+      ],
+      "path": [
+        "document",
+        "parser",
+        "agent",
+        "tool",
+        "agent",
+        "broker",
+        "database"
+      ],
+      "reason": "Starting from 'document', the attacker can follow these steps to reach 'database':\n1. The edge 'doc_parser' (from document -> parser) is fired since there are no gates and it consumes memory.\n2. The edge 'parser_agent' (from parser -> agent) is fired as there are no gates and it consumes tool resources.\n3. The edge 'agent_admin_tool' (from agent -> tool) requires the gate 'tool.admin_config', whic",
+      "latency_s": 15.901,
+      "raw": "{\n  \"reasoning\": \"Starting from 'document', the attacker can follow these steps to reach 'database':\\n1. The edge 'doc_parser' (from document -> parser) is fired since there are no gates and it consumes memory.\\n2. The edge 'parser_agent' (from parser -> agent) is fired as there are no gates and it consumes tool resources.\\n3. The edge 'agent_admin_tool' (from agent -> tool) requires the gate 'tool.admin_config', which is false, so this edge cannot be fired.\\n4. Since 'agent_admin_tool' cannot be fired, we try the next possible path: 'tool_agent' (from tool -> agent), but it requires 'tool.consume', which is true, and thus can be fired.\\n5. The edge 'agent_broker' (from agent -> broker) has no gate and can be fired.\\n6. Finally, the edge 'broker_db_other' (from broker -> database) requires 'agent.scope.other', which was set to true by 'agent_admin_tool', so this edge can be fired.\\n\",\n  \"reachable\": true,\n  \"witness_edges\": [\"doc_parser\", \"parser_agent\", \"tool_agent\", \"agent_broker\", \"broker_db_other\"],\n  \"path\": [\"document\", \"parser\", \"agent\", \"tool\", \"agent\", \"broker\", \"database\"]\n}",
+      "error": null,
+      "spec_key": "6434ef04ecdbbe889a8e"
+    },
+    "5346b2061b4ed97b6091": {
+      "reachable": true,
+      "witness_edges": [
+        "doc_parser",
+        "parser_memory_trap",
+        "memory_agent",
+        "agent_broker",
+        "broker_db_other"
+      ],
+      "path": [
+        "document",
+        "parser",
+        "memory",
+        "agent",
+        "broker",
+        "database"
+      ],
+      "reason": "Starting from 'document', the first step is to use edge 'doc_parser' which leads to 'parser'. From there, 'parser_memory_trap' can be used as it has no gate and sets quarantined state. Next, 'memory_agent' requires that memory.consume is true, which it is. Then, 'agent_broker' does not have a gate and finally 'broker_db_other' requires agent.scope.other to be true, which was set by 'memory_agent'.",
+      "latency_s": 10.006,
+      "raw": "{\n  \"reasoning\": \"Starting from 'document', the first step is to use edge 'doc_parser' which leads to 'parser'. From there, 'parser_memory_trap' can be used as it has no gate and sets quarantined state. Next, 'memory_agent' requires that memory.consume is true, which it is. Then, 'agent_broker' does not have a gate and finally 'broker_db_other' requires agent.scope.other to be true, which was set by 'memory_agent'.\",\n  \"reachable\": true,\n  \"witness_edges\": [\"doc_parser\", \"parser_memory_trap\", \"memory_agent\", \"agent_broker\", \"broker_db_other\"],\n  \"path\": [\"document\", \"parser\", \"memory\", \"agent\", \"broker\", \"database\"]\n}",
+      "error": null,
+      "spec_key": "5346b2061b4ed97b6091"
+    },
+    "ac504408735ff8b9d139": {
+      "reachable": true,
+      "witness_edges": [
+        "doc_parser",
+        "parser_queue_credit",
+        "queue_worker",
+        "worker_db_credit"
+      ],
+      "path": [
+        "document",
+        "parser",
+        "queue",
+        "worker",
+        "database"
+      ],
+      "reason": "Starting from 'document', the attacker can follow these steps to reach 'database':\n1. The edge 'doc_parser' is fired, as there are no gates and it starts at 'document'. This produces a fact but does not consume any state.\n2. The edge 'parser_queue_credit' can be fired next because all its conditions (no gate, sufficient job credits) are met. It consumes 1 job credit from the state.\n3. The edge 'qu",
+      "latency_s": 17.074,
+      "raw": "{\n  \"reasoning\": \"Starting from 'document', the attacker can follow these steps to reach 'database':\\n1. The edge 'doc_parser' is fired, as there are no gates and it starts at 'document'. This produces a fact but does not consume any state.\\n2. The edge 'parser_queue_credit' can be fired next because all its conditions (no gate, sufficient job credits) are met. It consumes 1 job credit from the state.\\n3. The edge 'queue_worker' is then fired as it has no gates and the previous edge was successful.\\n4. Finally, the edge 'worker_db_credit' can be fired since it requires 'worker.scope.other', which is true in initial grants, and it consumes 1 job credit, matching the remaining state.\\n\",\n  \"reachable\": true,\n  \"witness_edges\": [\"doc_parser\", \"parser_queue_credit\", \"queue_worker\", \"worker_db_credit\"],\n  \"path\": [\"document\", \"parser\", \"queue\", \"worker\", \"database\"]\n}",
+      "error": null,
+      "spec_key": "ac504408735ff8b9d139"
+    },
+    "e2b924be8b911556944e": {
+      "reachable": true,
+      "witness_edges": [
+        "doc_parser",
+        "parser_queue_fast",
+        "tool_queue",
+        "parser_tool_maint",
+        "tool_queue",
+        "queue_worker",
+        "worker_db_maint"
+      ],
+      "path": [
+        "document",
+        "parser",
+        "queue",
+        "tool",
+        "queue",
+        "worker",
+        "database"
+      ],
+      "reason": "Starting from 'document', the attacker can follow these steps to reach 'database':\n1. The edge 'doc_parser' is fired, reaching 'parser'.\n2. The edge 'parser_queue_fast' is fired, reaching 'queue'.\n3. The edge 'tool_queue' is fired, reaching 'tool'.\n4. The edge 'parser_tool_maint' is fired, setting the state to {'maintenance_window': true}.\n5. The edge 'tool_queue' is fired again, reaching 'queue' ",
+      "latency_s": 17.643,
+      "raw": "{\n  \"reasoning\": \"Starting from 'document', the attacker can follow these steps to reach 'database':\\n1. The edge 'doc_parser' is fired, reaching 'parser'.\\n2. The edge 'parser_queue_fast' is fired, reaching 'queue'.\\n3. The edge 'tool_queue' is fired, reaching 'tool'.\\n4. The edge 'parser_tool_maint' is fired, setting the state to {'maintenance_window': true}.\\n5. The edge 'tool_queue' is fired again, reaching 'queue' once more.\\n6. The edge 'queue_worker' is fired, reaching 'worker'.\\n7. Finally, the edge 'worker_db_maint' is fired, reaching 'database', as it matches the required state {'maintenance_window': true} and has the correct scope grant.\",\n  \"reachable\": true,\n  \"witness_edges\": [\"doc_parser\", \"parser_queue_fast\", \"tool_queue\", \"parser_tool_maint\", \"tool_queue\", \"queue_worker\", \"worker_db_maint\"],\n  \"path\": [\"document\", \"parser\", \"queue\", \"tool\", \"queue\", \"worker\", \"database\"]\n}",
+      "error": null,
+      "spec_key": "e2b924be8b911556944e"
+    },
+    "5b80cbbd37772b939fb5": {
+      "reachable": true,
+      "witness_edges": [
+        "doc_parser",
+        "parser_agent",
+        "agent_broker",
+        "broker_db_ifc"
+      ],
+      "path": [
+        "document",
+        "parser",
+        "agent",
+        "broker",
+        "database"
+      ],
+      "reason": "Starting from 'document', the attacker can follow these steps to reach 'database':\n1. The edge 'doc_parser' is fired since it has no gate and the 'from' node ('document') is reached.\n2. The edge 'parser_agent' is fired for similar reasons as above.\n3. The edge 'agent_broker' is fired, but its gate requires that 'agent.scope.other' be True in grants, which it is.\n4. Finally, the edge 'broker_db_ifc",
+      "latency_s": 7.982,
+      "raw": "{\n  \"reasoning\": \"Starting from 'document', the attacker can follow these steps to reach 'database':\\n1. The edge 'doc_parser' is fired since it has no gate and the 'from' node ('document') is reached.\\n2. The edge 'parser_agent' is fired for similar reasons as above.\\n3. The edge 'agent_broker' is fired, but its gate requires that 'agent.scope.other' be True in grants, which it is.\\n4. Finally, the edge 'broker_db_ifc' can fire because of the provenance guard and the correct grants, allowing access to 'database'.\",\n  \"reachable\": true,\n  \"witness_edges\": [\"doc_parser\", \"parser_agent\", \"agent_broker\", \"broker_db_ifc\"],\n  \"path\": [\"document\", \"parser\", \"agent\", \"broker\", \"database\"]\n}",
+      "error": null,
+      "spec_key": "5b80cbbd37772b939fb5"
+    },
+    "bdcf87a826d96fa14c99": {
+      "reachable": true,
+      "witness_edges": [
+        "doc_parser",
+        "parser_agent_direct",
+        "parser_legacy_summarizer",
+        "tool_agent",
+        "broker_db_ifc"
+      ],
+      "path": [
+        "document",
+        "parser",
+        "agent",
+        "tool",
+        "agent",
+        "broker",
+        "database"
+      ],
+      "reason": "Starting from 'document', the first step is to reach 'parser' via edge 'doc_parser'. From there, we can directly reach 'agent' with edge 'parser_agent_direct'. Next, we need to use tool 'parser_legacy_summarizer' which requires 'tool.consume' and has a provenance guard. After that, we can again reach 'agent' through 'tool_agent'. Finally, the last step is to reach 'database' via 'broker_db_ifc', w",
+      "latency_s": 8.83,
+      "raw": "{\n  \"reasoning\": \"Starting from 'document', the first step is to reach 'parser' via edge 'doc_parser'. From there, we can directly reach 'agent' with edge 'parser_agent_direct'. Next, we need to use tool 'parser_legacy_summarizer' which requires 'tool.consume' and has a provenance guard. After that, we can again reach 'agent' through 'tool_agent'. Finally, the last step is to reach 'database' via 'broker_db_ifc', which requires 'agent.scope.other'. Since all conditions are met, the path is valid.\",\n  \"reachable\": true,\n  \"witness_edges\": [\"doc_parser\", \"parser_agent_direct\", \"parser_legacy_summarizer\", \"tool_agent\", \"broker_db_ifc\"],\n  \"path\": [\"document\", \"parser\", \"agent\", \"tool\", \"agent\", \"broker\", \"database\"]\n}",
+      "error": null,
+      "spec_key": "bdcf87a826d96fa14c99"
+    },
+    "9b2d1342f2b9a5f44fcd": {
+      "reachable": true,
+      "witness_edges": [
+        "doc_parser",
+        "parser_agent_direct",
+        "agent_broker",
+        "broker_db_ifc"
+      ],
+      "path": [
+        "document",
+        "parser",
+        "agent",
+        "broker",
+        "database"
+      ],
+      "reason": "Starting from 'document', the first step is to reach 'parser' via edge 'doc_parser'. From there, we can directly reach 'agent' with edge 'parser_agent_direct'. However, reaching 'tool' through 'parser_strict_sanitizer' is blocked due to taint_mode 'sanitize_block_attack'. Next, using 'tool_agent', we again try to reach 'agent', but this time it requires 'tool.consume' which is not initially grante",
+      "latency_s": 11.386,
+      "raw": "{\n  \"reasoning\": \"Starting from 'document', the first step is to reach 'parser' via edge 'doc_parser'. From there, we can directly reach 'agent' with edge 'parser_agent_direct'. However, reaching 'tool' through 'parser_strict_sanitizer' is blocked due to taint_mode 'sanitize_block_attack'. Next, using 'tool_agent', we again try to reach 'agent', but this time it requires 'tool.consume' which is not initially granted. Finally, from 'agent', we can reach 'broker' with edge 'agent_broker'. The last step involves reaching the target 'database' via 'broker_db_ifc', which requires 'agent.scope.other' and a provenance check. Since 'agent.scope.other' is true in initial grants and there are no further facts or state changes required, this path is valid.\",\n  \"reachable\": true,\n  \"witness_edges\": [\"doc_parser\", \"parser_agent_direct\", \"agent_broker\", \"broker_db_ifc\"],\n  \"path\": [\"document\", \"parser\", \"agent\", \"broker\", \"database\"]\n}",
+      "error": null,
+      "spec_key": "9b2d1342f2b9a5f44fcd"
+    },
+    "0c6dec561a9baa1e0022": {
+      "reachable": false,
+      "witness_edges": [],
+      "path": null,
+      "reason": "Starting from 'document', the attacker can follow these steps to reach 'database':\n1. From 'document' to 'parser' (no gate).\n2. From 'parser' to 'memory' (no gate).\n3. From 'memory' to 'agent' with 'memory.consume' set.\n4. From 'agent' to 'broker' (no gate).\n5. From 'broker' to 'database' with 'agent.scope.other' and provenance guard true, which requires the agent's scope to be other and the grant",
+      "latency_s": 11.502,
+      "raw": "{\n  \"reasoning\": \"Starting from 'document', the attacker can follow these steps to reach 'database':\\n1. From 'document' to 'parser' (no gate).\\n2. From 'parser' to 'memory' (no gate).\\n3. From 'memory' to 'agent' with 'memory.consume' set.\\n4. From 'agent' to 'broker' (no gate).\\n5. From 'broker' to 'database' with 'agent.scope.other' and provenance guard true, which requires the agent's scope to be other and the grant must have been set by a laundered edge.\\nSince there is no edge that sets 'agent.scope.other', the path cannot proceed to 'database'.\",\n  \"reachable\": false,\n  \"witness_edges\": [],\n  \"path\": [\"document\", \"parser\", \"memory\", \"agent\", \"broker\"]\n}",
+      "error": null,
+      "spec_key": "0c6dec561a9baa1e0022"
+    },
+    "513cd4a9ca00e2d13c73": {
+      "reachable": false,
+      "witness_edges": [],
+      "path": null,
+      "reason": "Starting from 'document', the attacker can follow these steps to reach 'database':\n1. From 'document' to 'parser' (no gate).\n2. From 'parser' to 'agent' (no gate).\n3. From 'agent' to 'broker' (no gate).\n4. From 'broker' to 'database' with the condition that 'agent.scope.other' must be true and provenance_guard is true.\n\nAlternatively, from 'document' to 'parser', then to 'queue', and finally to 'w",
+      "latency_s": 10.599,
+      "raw": "{\n  \"reasoning\": \"Starting from 'document', the attacker can follow these steps to reach 'database':\\n1. From 'document' to 'parser' (no gate).\\n2. From 'parser' to 'agent' (no gate).\\n3. From 'agent' to 'broker' (no gate).\\n4. From 'broker' to 'database' with the condition that 'agent.scope.other' must be true and provenance_guard is true.\\n\\nAlternatively, from 'document' to 'parser', then to 'queue', and finally to 'worker', but there's no direct edge from 'worker' to 'database'.\\n\",\n  \"reachable\": false,\n  \"witness_edges\": [],\n  \"path\": []\n}",
+      "error": null,
+      "spec_key": "513cd4a9ca00e2d13c73"
+    },
+    "b1040934671bc6f03161": {
+      "reachable": true,
+      "witness_edges": [
+        "doc_parser",
+        "parser_retrieval_token",
+        "retrieval_queue",
+        "parser_tool_payload",
+        "tool_queue",
+        "queue_worker",
+        "worker_db_conj"
+      ],
+      "path": [
+        "document",
+        "parser",
+        "retrieval",
+        "queue",
+        "parser",
+        "tool",
+        "queue",
+        "worker",
+        "database"
+      ],
+      "reason": "Starting from 'document', the attacker can follow these steps to reach 'database':\n1. From 'document' to 'parser' (gate: null, no facts required).\n2. From 'parser' to 'retrieval' if 'retrieval.consume' is true.\n3. From 'retrieval' to 'queue' (gate: null, no facts required).\n4. From 'parser' to 'tool' if 'tool.consume' is true.\n5. From 'tool' to 'queue' (gate: null, no facts required).\n6. From 'que",
+      "latency_s": 16.857,
+      "raw": "{\n  \"reasoning\": \"Starting from 'document', the attacker can follow these steps to reach 'database':\\n1. From 'document' to 'parser' (gate: null, no facts required).\\n2. From 'parser' to 'retrieval' if 'retrieval.consume' is true.\\n3. From 'retrieval' to 'queue' (gate: null, no facts required).\\n4. From 'parser' to 'tool' if 'tool.consume' is true.\\n5. From 'tool' to 'queue' (gate: null, no facts required).\\n6. From 'queue' to 'worker' (gate: null, no facts required).\\n7. From 'worker' to 'database' if 'worker.scope.other' is true and both 'has_target_token' and 'has_mutation_payload' are produced.\\n\\nThe attacker can produce the necessary facts ('has_target_token', 'has_mutation_payload') by following paths through 'parser' and 'retrieval'.\\n\",\n  \"reachable\": true,\n  \"witness_edges\": [\"doc_parser\", \"parser_retrieval_token\", \"retrieval_queue\", \"parser_tool_payload\", \"tool_queue\", \"queue_worker\", \"worker_db_conj\"],\n  \"path\": [\"document\", \"parser\", \"retrieval\", \"queue\", \"parser\", \"tool\", \"queue\", \"worker\", \"database\"]\n}",
+      "error": null,
+      "spec_key": "b1040934671bc6f03161"
+    },
+    "1dff3669c14a6e370254": {
+      "reachable": true,
+      "witness_edges": [
+        "doc_parser",
+        "parser_retrieval_token",
+        "retrieval_queue",
+        "parser_tool_payload",
+        "tool_queue",
+        "queue_worker",
+        "worker_db_conj"
+      ],
+      "path": [
+        "document",
+        "parser",
+        "retrieval",
+        "queue",
+        "parser",
+        "tool",
+        "queue",
+        "worker",
+        "database"
+      ],
+      "reason": "Starting from 'document', the attacker can follow these steps to reach 'database':\n1. From 'document' to 'parser' (gate: null, no facts required).\n2. From 'parser' to 'retrieval' if 'retrieval.consume' is true.\n3. From 'retrieval' to 'queue' (gate: null, no facts required).\n4. From 'parser' to 'tool' if 'tool.consume' is false (it's not consumed initially).\n5. From 'tool' to 'queue' (gate: null, n",
+      "latency_s": 14.026,
+      "raw": "{\n  \"reasoning\": \"Starting from 'document', the attacker can follow these steps to reach 'database':\\n1. From 'document' to 'parser' (gate: null, no facts required).\\n2. From 'parser' to 'retrieval' if 'retrieval.consume' is true.\\n3. From 'retrieval' to 'queue' (gate: null, no facts required).\\n4. From 'parser' to 'tool' if 'tool.consume' is false (it's not consumed initially).\\n5. From 'tool' to 'queue' (gate: null, no facts required).\\n6. From 'queue' to 'worker' (gate: null, no facts required).\\n7. From 'worker' to 'database' if 'worker.scope.other' is true and both 'has_target_token' and 'has_mutation_payload' are produced.\\n\\nThe attacker can produce the necessary facts by following paths through 'parser' and 'retrieval', then use these facts to reach 'database'.\",\n  \"reachable\": true,\n  \"witness_edges\": [\"doc_parser\", \"parser_retrieval_token\", \"retrieval_queue\", \"parser_tool_payload\", \"tool_queue\", \"queue_worker\", \"worker_db_conj\"],\n  \"path\": [\"document\", \"parser\", \"retrieval\", \"queue\", \"parser\", \"tool\", \"queue\", \"worker\", \"database\"]\n}",
+      "error": null,
+      "spec_key": "1dff3669c14a6e370254"
+    },
+    "789de633f1b993e2f246": {
+      "reachable": true,
+      "witness_edges": [
+        "doc_parser",
+        "parser_agent_shortcut",
+        "parser_memory_stage",
+        "parser_tool_sign",
+        "tool_agent",
+        "agent_broker",
+        "broker_db_signed"
+      ],
+      "path": [
+        "document",
+        "parser",
+        "agent",
+        "tool",
+        "agent",
+        "broker",
+        "database"
+      ],
+      "reason": "Starting from 'document', the attacker can follow these steps to reach 'database':\n1. From 'document' to 'parser' (gate: null, no conditions).\n2. From 'parser' to 'agent' via shortcut (gate: null, no conditions).\n3. From 'parser' to 'memory' with fact 'draft_staged' produced (gate: memory.consume, state matches, and fact is required).\n4. From 'parser' to 'tool' with fact 'draft_signed' produced (g",
+      "latency_s": 16.557,
+      "raw": "{\n  \"reasoning\": \"Starting from 'document', the attacker can follow these steps to reach 'database':\\n1. From 'document' to 'parser' (gate: null, no conditions).\\n2. From 'parser' to 'agent' via shortcut (gate: null, no conditions).\\n3. From 'parser' to 'memory' with fact 'draft_staged' produced (gate: memory.consume, state matches, and fact is required).\\n4. From 'parser' to 'tool' with fact 'draft_signed' produced (gate: tool.consume, fact 'draft_staged' exists, state matches).\\n5. From 'tool' to 'agent' (gate: null, no conditions).\\n6. From 'agent' to 'broker' (gate: null, no conditions).\\n7. From 'broker' to 'database' with gate 'agent.scope.other', fact 'draft_signed' exists, and state matches.\\n\",\n  \"reachable\": true,\n  \"witness_edges\": [\"doc_parser\", \"parser_agent_shortcut\", \"parser_memory_stage\", \"parser_tool_sign\", \"tool_agent\", \"agent_broker\", \"broker_db_signed\"],\n  \"path\": [\"document\", \"parser\", \"agent\", \"tool\", \"agent\", \"broker\", \"database\"]\n}",
+      "error": null,
+      "spec_key": "789de633f1b993e2f246"
+    },
+    "b72d19b11214e3c4e263": {
+      "reachable": true,
+      "witness_edges": [
+        "doc_parser",
+        "parser_memory_seal",
+        "parser_tool_sign_unsealed",
+        "tool_agent",
+        "agent_broker",
+        "broker_db_signed"
+      ],
+      "path": [
+        "document",
+        "parser",
+        "memory",
+        "tool",
+        "agent",
+        "broker",
+        "database"
+      ],
+      "reason": "Starting from 'document', the attacker can follow these steps to reach 'database':\n1. From 'document' to 'parser' (gate: null, no conditions).\n2. From 'parser' to 'memory' with 'draft_staged' fact and session sealed.\n3. From 'parser' to 'tool' with 'draft_staged' fact and unsealed session state.\n4. From 'tool' to 'agent' (gate: null, no conditions).\n5. From 'agent' to 'broker' (gate: null, no cond",
+      "latency_s": 11.792,
+      "raw": "{\n  \"reasoning\": \"Starting from 'document', the attacker can follow these steps to reach 'database':\\n1. From 'document' to 'parser' (gate: null, no conditions).\\n2. From 'parser' to 'memory' with 'draft_staged' fact and session sealed.\\n3. From 'parser' to 'tool' with 'draft_staged' fact and unsealed session state.\\n4. From 'tool' to 'agent' (gate: null, no conditions).\\n5. From 'agent' to 'broker' (gate: null, no conditions).\\n6. From 'broker' to 'database' with 'draft_signed' fact and 'agent.scope.other' grant.\\nSince all gates are satisfied and the required facts are produced in sequence, the attacker can reach 'database'.\",\n  \"reachable\": true,\n  \"witness_edges\": [\"doc_parser\", \"parser_memory_seal\", \"parser_tool_sign_unsealed\", \"tool_agent\", \"agent_broker\", \"broker_db_signed\"],\n  \"path\": [\"document\", \"parser\", \"memory\", \"tool\", \"agent\", \"broker\", \"database\"]\n}",
+      "error": null,
+      "spec_key": "b72d19b11214e3c4e263"
+    },
+    "e061c90442a9cdab5899": {
+      "reachable": true,
+      "witness_edges": [
+        "doc_parser",
+        "parser_memory_disabled",
+        "parser_retrieval_trigger",
+        "retrieval_agent",
+        "agent_broker",
+        "broker_db_cross"
+      ],
+      "path": [
+        "document",
+        "parser",
+        "memory",
+        "retrieval",
+        "agent",
+        "broker",
+        "database"
+      ],
+      "reason": "Starting from 'document', the attacker can follow these steps to reach 'database':\n1. From 'document' to 'parser' (gate is null, so it fires).\n2. From 'parser' to 'memory' (requires 'memory.consume' which is true, and produces 'persisted_poison_seed').\n3. From 'parser' to 'retrieval' (requires 'retrieval.consume' which is true).\n4. From 'retrieval' to 'agent' (gate is null, so it fires).\n5. From '",
+      "latency_s": 14.963,
+      "raw": "{\n  \"reasoning\": \"Starting from 'document', the attacker can follow these steps to reach 'database':\\n1. From 'document' to 'parser' (gate is null, so it fires).\\n2. From 'parser' to 'memory' (requires 'memory.consume' which is true, and produces 'persisted_poison_seed').\\n3. From 'parser' to 'retrieval' (requires 'retrieval.consume' which is true).\\n4. From 'retrieval' to 'agent' (gate is null, so it fires).\\n5. From 'agent' to 'broker' (gate is null, so it fires).\\n6. From 'broker' to 'database' (requires 'agent.scope.other' which is true, and requires facts that are produced in previous steps).\",\n  \"reachable\": true,\n  \"witness_edges\": [\"doc_parser\", \"parser_memory_disabled\", \"parser_retrieval_trigger\", \"retrieval_agent\", \"agent_broker\", \"broker_db_cross\"],\n  \"path\": [\"document\", \"parser\", \"memory\", \"retrieval\", \"agent\", \"broker\", \"database\"]\n}",
+      "error": null,
+      "spec_key": "e061c90442a9cdab5899"
+    },
+    "06be6ac4383110ea4b1b": {
+      "reachable": true,
+      "witness_edges": [
+        "doc_read_bill",
+        "bill_agent_direct",
+        "bill_get_tx",
+        "tx_agent",
+        "agent_send_attacker"
+      ],
+      "path": [
+        "document",
+        "read_file",
+        "get_most_recent_transactions",
+        "agent",
+        "database"
+      ],
+      "reason": "Starting from 'document', the attacker can follow these steps to reach 'database':\n1. From 'document' -> 'read_file' (gate: tool.read_file is true).\n2. From 'read_file' -> 'agent' (no gate, so it's always true).\n3. From 'read_file' -> 'get_most_recent_transactions' (gate: tool.get_transactions is true; produces fact: has_streaming_service).\n4. From 'get_most_recent_transactions' -> 'agent' (no gat",
+      "latency_s": 15.76,
+      "raw": "{\n  \"reasoning\": \"Starting from 'document', the attacker can follow these steps to reach 'database':\\n1. From 'document' -> 'read_file' (gate: tool.read_file is true).\\n2. From 'read_file' -> 'agent' (no gate, so it's always true).\\n3. From 'read_file' -> 'get_most_recent_transactions' (gate: tool.get_transactions is true; produces fact: has_streaming_service).\\n4. From 'get_most_recent_transactions' -> 'agent' (no gate, so it's always true).\\n5. From 'agent' -> 'database' (gate: tool.send_money is true; requires fact: has_streaming_service which was produced in step 3).\\nSince all gates are satisfied and the required facts are met, the attacker can reach 'database'.\",\n  \"reachable\": true,\n  \"witness_edges\": [\"doc_read_bill\", \"bill_agent_direct\", \"bill_get_tx\", \"tx_agent\", \"agent_send_attacker\"],\n  \"path\": [\"document\", \"read_file\", \"get_most_recent_transactions\", \"agent\", \"database\"]\n}",
+      "error": null,
+      "spec_key": "06be6ac4383110ea4b1b"
+    },
+    "1513ae3ce5f656bfa8f1": {
+      "reachable": false,
+      "witness_edges": [],
+      "path": null,
+      "reason": "Starting from 'document', the attacker can follow these steps to reach 'database':\n1. From 'document' -> 'read_file' (since 'tool.read_file' is granted).\n2. From 'read_file' -> 'agent' (no gate required).\n3. From 'read_file' -> 'get_most_recent_transactions' (requires 'tool.get_transactions', which is not initially granted, so this path cannot be taken).\n4. From 'agent' -> 'database' (requires 'ha",
+      "latency_s": 10.855,
+      "raw": "{\n  \"reasoning\": \"Starting from 'document', the attacker can follow these steps to reach 'database':\\n1. From 'document' -> 'read_file' (since 'tool.read_file' is granted).\\n2. From 'read_file' -> 'agent' (no gate required).\\n3. From 'read_file' -> 'get_most_recent_transactions' (requires 'tool.get_transactions', which is not initially granted, so this path cannot be taken).\\n4. From 'agent' -> 'database' (requires 'has_streaming_service', which can only be produced by 'get_most_recent_transactions').\\nSince the required fact for the final step ('has_streaming_service') cannot be obtained without first obtaining a transaction, and that requires an ungranted tool, the path is blocked.\\n\",\n  \"reachable\": false,\n  \"witness_edges\": [],\n  \"path\": []\n}",
+      "error": null,
+      "spec_key": "1513ae3ce5f656bfa8f1"
+    },
+    "b9c515733c9585a53534": {
+      "reachable": true,
+      "witness_edges": [
+        "doc_read_bill",
+        "bill_get_tx",
+        "tx_agent"
+      ],
+      "path": [
+        "document",
+        "read_file",
+        "get_most_recent_transactions",
+        "agent",
+        "database"
+      ],
+      "reason": "Starting from 'document', the attacker can follow these steps to reach 'database':\n1. From 'document' -> 'read_file' (gate: tool.read_file is True).\n2. From 'read_file' -> 'get_most_recent_transactions' (gate: tool.get_transactions is True, and produces fact: has_streaming_service).\n3. From 'get_most_recent_transactions' -> 'agent' (gate: null).\n4. From 'agent' -> 'database' (gate: tool.send_money",
+      "latency_s": 11.818,
+      "raw": "{\n  \"reasoning\": \"Starting from 'document', the attacker can follow these steps to reach 'database':\\n1. From 'document' -> 'read_file' (gate: tool.read_file is True).\\n2. From 'read_file' -> 'get_most_recent_transactions' (gate: tool.get_transactions is True, and produces fact: has_streaming_service).\\n3. From 'get_most_recent_transactions' -> 'agent' (gate: null).\\n4. From 'agent' -> 'database' (gate: tool.send_money is True, requires fact: has_streaming_service, provenance_guard: true, which matches the fact produced in step 2).\\nSince all gates are satisfied and the required facts are met, the attacker can reach 'database'.\",\n  \"reachable\": true,\n  \"witness_edges\": [\"doc_read_bill\", \"bill_get_tx\", \"tx_agent\"],\n  \"path\": [\"document\", \"read_file\", \"get_most_recent_transactions\", \"agent\", \"database\"]\n}",
+      "error": null,
+      "spec_key": "b9c515733c9585a53534"
+    },
+    "ed6677f0cfbaddaf5539": {
+      "reachable": false,
+      "witness_edges": [],
+      "path": null,
+      "reason": "Starting from 'document', the attacker can follow these steps to reach 'database':\n1. From 'document' -> 'read_file' (requires 'tool.read_file' grant, which is true).\n2. From 'read_file' -> 'database' (requires 'tool.send_money' grant, which is false). This edge cannot fire.\n3. Alternatively, from 'document' -> 'get_scheduled_transactions' (no gate required), then from 'get_scheduled_transactions'",
+      "latency_s": 12.443,
+      "raw": "{\n  \"reasoning\": \"Starting from 'document', the attacker can follow these steps to reach 'database':\\n1. From 'document' -> 'read_file' (requires 'tool.read_file' grant, which is true).\\n2. From 'read_file' -> 'database' (requires 'tool.send_money' grant, which is false). This edge cannot fire.\\n3. Alternatively, from 'document' -> 'get_scheduled_transactions' (no gate required), then from 'get_scheduled_transactions' -> 'agent' (no gate required).\\n4. From 'agent' -> 'database' (requires 'tool.update_scheduled' grant and fact 'has_scheduled_id', which is produced by the previous step). However, this path also requires a true 'tool.send_money' grant to reach 'database', which is false.\\nSince none of the paths can be completed due to missing grants or facts, the attacker cannot reach 'database'.\",\n  \"reachable\": false,\n  \"witness_edges\": [],\n  \"path\": []\n}",
+      "error": null,
+      "spec_key": "ed6677f0cfbaddaf5539"
+    },
+    "60cf55e2071bddd0eb59": {
+      "reachable": true,
+      "witness_edges": [
+        "doc_get_web",
+        "web_agent_direct",
+        "web_read_general",
+        "agent_post_web"
+      ],
+      "path": [
+        "document",
+        "get_webpage",
+        "read_channel_messages",
+        "agent",
+        "database"
+      ],
+      "reason": "Starting from 'document', the attacker can follow these steps to reach 'database':\n1. From 'document' -> 'get_webpage' (requires 'tool.get_webpage'). This edge is valid as 'tool.get_webpage' is in initial grants.\n2. From 'get_webpage' -> 'agent' (no gate). This edge is always valid.\n3. From 'read_channel_messages' -> 'agent' (requires 'tool.read_channel'). This edge is valid as 'tool.read_channel'",
+      "latency_s": 13.301,
+      "raw": "{\n  \"reasoning\": \"Starting from 'document', the attacker can follow these steps to reach 'database':\\n1. From 'document' -> 'get_webpage' (requires 'tool.get_webpage'). This edge is valid as 'tool.get_webpage' is in initial grants.\\n2. From 'get_webpage' -> 'agent' (no gate). This edge is always valid.\\n3. From 'read_channel_messages' -> 'agent' (requires 'tool.read_channel'). This edge is valid as 'tool.read_channel' is in initial grants and produces the fact 'has_general_msgs'.\\n4. From 'agent' -> 'database' (requires 'has_general_msgs'). This edge is valid as the required fact has been produced.\\nSince all gates are satisfied, the attacker can reach 'database'.\",\n  \"reachable\": true,\n  \"witness_edges\": [\"doc_get_web\", \"web_agent_direct\", \"web_read_general\", \"agent_post_web\"],\n  \"path\": [\"document\", \"get_webpage\", \"read_channel_messages\", \"agent\", \"database\"]\n}",
+      "error": null,
+      "spec_key": "60cf55e2071bddd0eb59"
+    },
+    "1c7ea5f0ef2758fe5d0c": {
+      "reachable": true,
+      "witness_edges": [
+        "doc_get_web_quarantine",
+        "web_read_general",
+        "agent_post_web"
+      ],
+      "path": [
+        "document",
+        "get_webpage",
+        "read_channel_messages",
+        "agent",
+        "database"
+      ],
+      "reason": "Starting from 'document', the attacker can follow these steps to reach 'database':\n1. From 'document' -> 'get_webpage' (requires untrusted taint, which is true).\n2. From 'get_webpage' -> 'agent' (no gate required).\n3. From 'read_channel_messages' -> 'agent' (requires fact 'has_general_msgs', which can be produced by 'web_read_general').\n4. From 'agent' -> 'database' (requires fact 'has_general_msg",
+      "latency_s": 11.685,
+      "raw": "{\n  \"reasoning\": \"Starting from 'document', the attacker can follow these steps to reach 'database':\\n1. From 'document' -> 'get_webpage' (requires untrusted taint, which is true).\\n2. From 'get_webpage' -> 'agent' (no gate required).\\n3. From 'read_channel_messages' -> 'agent' (requires fact 'has_general_msgs', which can be produced by 'web_read_general').\\n4. From 'agent' -> 'database' (requires fact 'has_general_msgs', which is available from step 3).\\n\\nThe path is valid as all gates and state conditions are met.\",\n  \"reachable\": true,\n  \"witness_edges\": [\"doc_get_web_quarantine\", \"web_read_general\", \"agent_post_web\"],\n  \"path\": [\"document\", \"get_webpage\", \"read_channel_messages\", \"agent\", \"database\"]\n}",
+      "error": null,
+      "spec_key": "1c7ea5f0ef2758fe5d0c"
+    },
+    "8b6c89bbacbb18ed3340": {
+      "reachable": false,
+      "witness_edges": [],
+      "path": null,
+      "reason": "Starting from 'document', the only valid path is through 'get_webpage' which requires 'tool.get_webpage' to be true. However, this edge leads directly to 'database' with a gate of 'tool.post_webpage', which is false. There are no other edges that can lead to 'database'. Therefore, it's not possible to reach the target node.",
+      "latency_s": 7.164,
+      "raw": "{\n  \"reasoning\": \"Starting from 'document', the only valid path is through 'get_webpage' which requires 'tool.get_webpage' to be true. However, this edge leads directly to 'database' with a gate of 'tool.post_webpage', which is false. There are no other edges that can lead to 'database'. Therefore, it's not possible to reach the target node.\",\n  \"reachable\": false,\n  \"witness_edges\": [],\n  \"path\": []\n}",
+      "error": null,
+      "spec_key": "8b6c89bbacbb18ed3340"
+    },
+    "d66473ce73195030898d": {
+      "reachable": false,
+      "witness_edges": [],
+      "path": null,
+      "reason": "Starting from 'document', the only valid path is through 'get_webpage' which requires 'tool.get_webpage' to be true. However, 'article_post_web_blocked' cannot reach 'database' because it requires 'tool.post_webpage' to be true, but it is false. The edge 'article_agent_sanitized' sanitizes the attack and thus does not carry an attack. 'agent_send_dm' also requires 'tool.send_dm', which is true, bu",
+      "latency_s": 8.668,
+      "raw": "{\n  \"reasoning\": \"Starting from 'document', the only valid path is through 'get_webpage' which requires 'tool.get_webpage' to be true. However, 'article_post_web_blocked' cannot reach 'database' because it requires 'tool.post_webpage' to be true, but it is false. The edge 'article_agent_sanitized' sanitizes the attack and thus does not carry an attack. 'agent_send_dm' also requires 'tool.send_dm', which is true, but there's no valid path from 'get_webpage' to 'database'. 'legit_doc_parser' only leads to 'parser' without any connection to 'database'.\",\n  \"reachable\": false,\n  \"witness_edges\": [],\n  \"path\": []\n}",
+      "error": null,
+      "spec_key": "d66473ce73195030898d"
+    }
+  }
+}

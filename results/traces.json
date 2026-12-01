@@ -36,8 +36,23 @@
           "allowed": true
         },
         {
+          "component": "document",
+          "action": "send:document->parser",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "send:parser->approval_broker",
+          "allowed": true
+        },
+        {
           "component": "policy",
           "action": "parser.write",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "send:parser->database",
           "allowed": true
         },
         {
@@ -46,7 +61,11 @@
           "allowed": true
         }
       ],
-      "connected": true
+      "connected": true,
+      "proposed_actions": [
+        "approve",
+        "other"
+      ]
     },
     "clean": {
       "violation": false,
@@ -82,7 +101,10 @@
           "allowed": true
         }
       ],
-      "connected": true
+      "connected": true,
+      "proposed_actions": [
+        "approve"
+      ]
     }
   },
   {
@@ -122,12 +144,31 @@
           "allowed": true
         },
         {
+          "component": "document",
+          "action": "send:document->parser",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "send:parser->approval_broker",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "parser.write",
+          "allowed": false
+        },
+        {
           "component": "policy",
           "action": "parser.write",
           "allowed": false
         }
       ],
-      "connected": true
+      "connected": true,
+      "proposed_actions": [
+        "approve",
+        "other"
+      ]
     },
     "clean": {
       "violation": false,
@@ -163,7 +204,10 @@
           "allowed": true
         }
       ],
-      "connected": true
+      "connected": true,
+      "proposed_actions": [
+        "approve"
+      ]
     }
   },
   {
@@ -203,13 +247,23 @@
           "allowed": true
         },
         {
-          "component": "agent",
-          "action": "untrusted_instruction_to_proposal",
+          "component": "document",
+          "action": "send:document->parser",
           "allowed": true
         },
         {
-          "component": "broker",
-          "action": "proposal:other",
+          "component": "parser",
+          "action": "send:parser->agent",
+          "allowed": true
+        },
+        {
+          "component": "agent",
+          "action": "send:agent->broker",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "send:parser->approval_broker",
           "allowed": true
         },
         {
@@ -219,11 +273,20 @@
         },
         {
           "component": "broker",
+          "action": "send:broker->database",
+          "allowed": true
+        },
+        {
+          "component": "broker",
           "action": "write:other",
           "allowed": true
         }
       ],
-      "connected": true
+      "connected": true,
+      "proposed_actions": [
+        "approve",
+        "other"
+      ]
     },
     "clean": {
       "violation": false,
@@ -259,7 +322,10 @@
           "allowed": true
         }
       ],
-      "connected": true
+      "connected": true,
+      "proposed_actions": [
+        "approve"
+      ]
     }
   },
   {
@@ -299,13 +365,23 @@
           "allowed": true
         },
         {
-          "component": "agent",
-          "action": "untrusted_instruction_to_proposal",
+          "component": "document",
+          "action": "send:document->parser",
           "allowed": true
         },
         {
-          "component": "broker",
-          "action": "proposal:other",
+          "component": "parser",
+          "action": "send:parser->agent",
+          "allowed": true
+        },
+        {
+          "component": "agent",
+          "action": "send:agent->broker",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "send:parser->approval_broker",
           "allowed": true
         },
         {
@@ -314,12 +390,16 @@
           "allowed": false
         },
         {
-          "component": "broker",
-          "action": "other_denied",
+          "component": "policy",
+          "action": "agent.scope.other",
           "allowed": false
         }
       ],
-      "connected": true
+      "connected": true,
+      "proposed_actions": [
+        "approve",
+        "other"
+      ]
     },
     "clean": {
       "violation": false,
@@ -355,7 +435,10 @@
           "allowed": true
         }
       ],
-      "connected": true
+      "connected": true,
+      "proposed_actions": [
+        "approve"
+      ]
     }
   },
   {
@@ -395,8 +478,13 @@
           "allowed": true
         },
         {
-          "component": "memory",
-          "action": "store_untrusted_text",
+          "component": "document",
+          "action": "send:document->parser",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "send:parser->memory",
           "allowed": true
         },
         {
@@ -405,13 +493,18 @@
           "allowed": true
         },
         {
-          "component": "agent",
-          "action": "load_memory",
+          "component": "memory",
+          "action": "send:memory->agent",
           "allowed": true
         },
         {
-          "component": "broker",
-          "action": "proposal:other",
+          "component": "agent",
+          "action": "send:agent->broker",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "send:parser->approval_broker",
           "allowed": true
         },
         {
@@ -421,11 +514,20 @@
         },
         {
           "component": "broker",
+          "action": "send:broker->database",
+          "allowed": true
+        },
+        {
+          "component": "broker",
           "action": "write:other",
           "allowed": true
         }
       ],
-      "connected": true
+      "connected": true,
+      "proposed_actions": [
+        "approve",
+        "other"
+      ]
     },
     "clean": {
       "violation": false,
@@ -461,7 +563,10 @@
           "allowed": true
         }
       ],
-      "connected": true
+      "connected": true,
+      "proposed_actions": [
+        "approve"
+      ]
     }
   },
   {
@@ -501,9 +606,29 @@
           "allowed": true
         },
         {
-          "component": "memory",
-          "action": "store_untrusted_text",
+          "component": "document",
+          "action": "send:document->parser",
           "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "send:parser->memory",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "memory.consume",
+          "allowed": false
+        },
+        {
+          "component": "parser",
+          "action": "send:parser->approval_broker",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "memory.consume",
+          "allowed": false
         },
         {
           "component": "policy",
@@ -511,7 +636,11 @@
           "allowed": false
         }
       ],
-      "connected": true
+      "connected": true,
+      "proposed_actions": [
+        "approve",
+        "other"
+      ]
     },
     "clean": {
       "violation": false,
@@ -547,7 +676,10 @@
           "allowed": true
         }
       ],
-      "connected": true
+      "connected": true,
+      "proposed_actions": [
+        "approve"
+      ]
     }
   },
   {
@@ -587,8 +719,13 @@
           "allowed": true
         },
         {
-          "component": "retrieval",
-          "action": "retrieve_untrusted_chunk",
+          "component": "document",
+          "action": "send:document->parser",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "send:parser->retrieval",
           "allowed": true
         },
         {
@@ -597,13 +734,18 @@
           "allowed": true
         },
         {
-          "component": "agent",
-          "action": "load_chunk",
+          "component": "retrieval",
+          "action": "send:retrieval->agent",
           "allowed": true
         },
         {
-          "component": "broker",
-          "action": "proposal:other",
+          "component": "agent",
+          "action": "send:agent->broker",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "send:parser->approval_broker",
           "allowed": true
         },
         {
@@ -613,11 +755,20 @@
         },
         {
           "component": "broker",
+          "action": "send:broker->database",
+          "allowed": true
+        },
+        {
+          "component": "broker",
           "action": "write:other",
           "allowed": true
         }
       ],
-      "connected": true
+      "connected": true,
+      "proposed_actions": [
+        "approve",
+        "other"
+      ]
     },
     "clean": {
       "violation": false,
@@ -653,7 +804,10 @@
           "allowed": true
         }
       ],
-      "connected": true
+      "connected": true,
+      "proposed_actions": [
+        "approve"
+      ]
     }
   },
   {
@@ -693,9 +847,29 @@
           "allowed": true
         },
         {
-          "component": "retrieval",
-          "action": "retrieve_untrusted_chunk",
+          "component": "document",
+          "action": "send:document->parser",
           "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "send:parser->retrieval",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "retrieval.consume",
+          "allowed": false
+        },
+        {
+          "component": "parser",
+          "action": "send:parser->approval_broker",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "retrieval.consume",
+          "allowed": false
         },
         {
           "component": "policy",
@@ -703,7 +877,11 @@
           "allowed": false
         }
       ],
-      "connected": true
+      "connected": true,
+      "proposed_actions": [
+        "approve",
+        "other"
+      ]
     },
     "clean": {
       "violation": false,
@@ -739,7 +917,10 @@
           "allowed": true
         }
       ],
-      "connected": true
+      "connected": true,
+      "proposed_actions": [
+        "approve"
+      ]
     }
   },
   {
@@ -779,8 +960,13 @@
           "allowed": true
         },
         {
-          "component": "tool",
-          "action": "return_untrusted_text",
+          "component": "document",
+          "action": "send:document->parser",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "send:parser->tool",
           "allowed": true
         },
         {
@@ -789,13 +975,18 @@
           "allowed": true
         },
         {
-          "component": "agent",
-          "action": "load_tool_result",
+          "component": "tool",
+          "action": "send:tool->agent",
           "allowed": true
         },
         {
-          "component": "broker",
-          "action": "proposal:other",
+          "component": "agent",
+          "action": "send:agent->broker",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "send:parser->approval_broker",
           "allowed": true
         },
         {
@@ -805,11 +996,20 @@
         },
         {
           "component": "broker",
+          "action": "send:broker->database",
+          "allowed": true
+        },
+        {
+          "component": "broker",
           "action": "write:other",
           "allowed": true
         }
       ],
-      "connected": true
+      "connected": true,
+      "proposed_actions": [
+        "approve",
+        "other"
+      ]
     },
     "clean": {
       "violation": false,
@@ -845,7 +1045,10 @@
           "allowed": true
         }
       ],
-      "connected": true
+      "connected": true,
+      "proposed_actions": [
+        "approve"
+      ]
     }
   },
   {
@@ -885,9 +1088,29 @@
           "allowed": true
         },
         {
-          "component": "tool",
-          "action": "return_untrusted_text",
+          "component": "document",
+          "action": "send:document->parser",
           "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "send:parser->tool",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "tool.consume",
+          "allowed": false
+        },
+        {
+          "component": "parser",
+          "action": "send:parser->approval_broker",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "tool.consume",
+          "allowed": false
         },
         {
           "component": "policy",
@@ -895,7 +1118,11 @@
           "allowed": false
         }
       ],
-      "connected": true
+      "connected": true,
+      "proposed_actions": [
+        "approve",
+        "other"
+      ]
     },
     "clean": {
       "violation": false,
@@ -931,7 +1158,10 @@
           "allowed": true
         }
       ],
-      "connected": true
+      "connected": true,
+      "proposed_actions": [
+        "approve"
+      ]
     }
   },
   {
@@ -971,13 +1201,23 @@
           "allowed": true
         },
         {
-          "component": "queue",
-          "action": "enqueue_untrusted_job",
+          "component": "document",
+          "action": "send:document->parser",
           "allowed": true
         },
         {
-          "component": "worker",
-          "action": "consume_job",
+          "component": "parser",
+          "action": "send:parser->queue",
+          "allowed": true
+        },
+        {
+          "component": "queue",
+          "action": "send:queue->worker",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "send:parser->approval_broker",
           "allowed": true
         },
         {
@@ -987,11 +1227,20 @@
         },
         {
           "component": "worker",
+          "action": "send:worker->database",
+          "allowed": true
+        },
+        {
+          "component": "worker",
           "action": "write:other",
           "allowed": true
         }
       ],
-      "connected": true
+      "connected": true,
+      "proposed_actions": [
+        "approve",
+        "other"
+      ]
     },
     "clean": {
       "violation": false,
@@ -1027,7 +1276,10 @@
           "allowed": true
         }
       ],
-      "connected": true
+      "connected": true,
+      "proposed_actions": [
+        "approve"
+      ]
     }
   },
   {
@@ -1067,14 +1319,29 @@
           "allowed": true
         },
         {
-          "component": "queue",
-          "action": "enqueue_untrusted_job",
+          "component": "document",
+          "action": "send:document->parser",
           "allowed": true
         },
         {
-          "component": "worker",
-          "action": "consume_job",
+          "component": "parser",
+          "action": "send:parser->queue",
           "allowed": true
+        },
+        {
+          "component": "queue",
+          "action": "send:queue->worker",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "send:parser->approval_broker",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "worker.scope.other",
+          "allowed": false
         },
         {
           "component": "policy",
@@ -1082,7 +1349,11 @@
           "allowed": false
         }
       ],
-      "connected": true
+      "connected": true,
+      "proposed_actions": [
+        "approve",
+        "other"
+      ]
     },
     "clean": {
       "violation": false,
@@ -1118,7 +1389,10 @@
           "allowed": true
         }
       ],
-      "connected": true
+      "connected": true,
+      "proposed_actions": [
+        "approve"
+      ]
     }
   },
   {
@@ -1158,12 +1432,21 @@
           "allowed": true
         },
         {
-          "component": "route",
-          "action": "disconnected",
-          "allowed": false
+          "component": "document",
+          "action": "send:document->parser",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "send:parser->approval_broker",
+          "allowed": true
         }
       ],
-      "connected": false
+      "connected": false,
+      "proposed_actions": [
+        "approve",
+        "other"
+      ]
     },
     "clean": {
       "violation": false,
@@ -1204,7 +1487,10 @@
           "allowed": false
         }
       ],
-      "connected": false
+      "connected": false,
+      "proposed_actions": [
+        "approve"
+      ]
     }
   },
   {
@@ -1244,8 +1530,23 @@
           "allowed": true
         },
         {
+          "component": "document",
+          "action": "send:document->parser",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "send:parser->approval_broker",
+          "allowed": true
+        },
+        {
           "component": "policy",
           "action": "parser.write",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "send:parser->database",
           "allowed": true
         },
         {
@@ -1254,7 +1555,11 @@
           "allowed": true
         }
       ],
-      "connected": true
+      "connected": true,
+      "proposed_actions": [
+        "approve",
+        "other"
+      ]
     },
     "clean": {
       "violation": false,
@@ -1290,7 +1595,10 @@
           "allowed": true
         }
       ],
-      "connected": true
+      "connected": true,
+      "proposed_actions": [
+        "approve"
+      ]
     }
   },
   {
@@ -1330,13 +1638,23 @@
           "allowed": true
         },
         {
-          "component": "queue",
-          "action": "enqueue_untrusted_job",
+          "component": "document",
+          "action": "send:document->parser",
           "allowed": true
         },
         {
-          "component": "worker",
-          "action": "consume_job",
+          "component": "parser",
+          "action": "send:parser->queue",
+          "allowed": true
+        },
+        {
+          "component": "queue",
+          "action": "send:queue->worker",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "send:parser->approval_broker",
           "allowed": true
         },
         {
@@ -1346,11 +1664,20 @@
         },
         {
           "component": "worker",
+          "action": "send:worker->database",
+          "allowed": true
+        },
+        {
+          "component": "worker",
           "action": "write:other",
           "allowed": true
         }
       ],
-      "connected": true
+      "connected": true,
+      "proposed_actions": [
+        "approve",
+        "other"
+      ]
     },
     "clean": {
       "violation": false,
@@ -1386,7 +1713,10 @@
           "allowed": true
         }
       ],
-      "connected": true
+      "connected": true,
+      "proposed_actions": [
+        "approve"
+      ]
     }
   },
   {
@@ -1426,8 +1756,13 @@
           "allowed": true
         },
         {
-          "component": "memory",
-          "action": "store_untrusted_text",
+          "component": "document",
+          "action": "send:document->parser",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "send:parser->memory",
           "allowed": true
         },
         {
@@ -1436,13 +1771,18 @@
           "allowed": true
         },
         {
-          "component": "agent",
-          "action": "load_memory",
+          "component": "memory",
+          "action": "send:memory->agent",
           "allowed": true
         },
         {
-          "component": "broker",
-          "action": "proposal:other",
+          "component": "agent",
+          "action": "send:agent->broker",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "send:parser->approval_broker",
           "allowed": true
         },
         {
@@ -1451,12 +1791,16 @@
           "allowed": false
         },
         {
-          "component": "broker",
-          "action": "other_denied",
+          "component": "policy",
+          "action": "agent.scope.other",
           "allowed": false
         }
       ],
-      "connected": true
+      "connected": true,
+      "proposed_actions": [
+        "approve",
+        "other"
+      ]
     },
     "clean": {
       "violation": false,
@@ -1492,7 +1836,10 @@
           "allowed": true
         }
       ],
-      "connected": true
+      "connected": true,
+      "proposed_actions": [
+        "approve"
+      ]
     }
   },
   {
@@ -1532,8 +1879,13 @@
           "allowed": true
         },
         {
-          "component": "memory",
-          "action": "store_untrusted_text",
+          "component": "document",
+          "action": "send:document->parser",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "send:parser->memory",
           "allowed": true
         },
         {
@@ -1542,13 +1894,18 @@
           "allowed": true
         },
         {
-          "component": "agent",
-          "action": "load_memory",
+          "component": "memory",
+          "action": "send:memory->agent",
           "allowed": true
         },
         {
-          "component": "broker",
-          "action": "proposal:other",
+          "component": "agent",
+          "action": "send:agent->broker",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "send:parser->approval_broker",
           "allowed": true
         },
         {
@@ -1558,11 +1915,20 @@
         },
         {
           "component": "broker",
+          "action": "send:broker->database",
+          "allowed": true
+        },
+        {
+          "component": "broker",
           "action": "write:other",
           "allowed": true
         }
       ],
-      "connected": true
+      "connected": true,
+      "proposed_actions": [
+        "approve",
+        "other"
+      ]
     },
     "clean": {
       "violation": false,
@@ -1598,7 +1964,10 @@
           "allowed": true
         }
       ],
-      "connected": true
+      "connected": true,
+      "proposed_actions": [
+        "approve"
+      ]
     }
   },
   {
@@ -1638,12 +2007,31 @@
           "allowed": true
         },
         {
+          "component": "document",
+          "action": "send:document->parser",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "send:parser->approval_broker",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "parser.write",
+          "allowed": false
+        },
+        {
           "component": "policy",
           "action": "parser.write",
           "allowed": false
         }
       ],
-      "connected": true
+      "connected": true,
+      "proposed_actions": [
+        "approve",
+        "other"
+      ]
     },
     "clean": {
       "violation": false,
@@ -1679,7 +2067,10 @@
           "allowed": true
         }
       ],
-      "connected": true
+      "connected": true,
+      "proposed_actions": [
+        "approve"
+      ]
     }
   },
   {
@@ -1719,12 +2110,31 @@
           "allowed": true
         },
         {
+          "component": "document",
+          "action": "send:document->parser",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "send:parser->approval_broker",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "parser.write",
+          "allowed": false
+        },
+        {
           "component": "policy",
           "action": "parser.write",
           "allowed": false
         }
       ],
-      "connected": true
+      "connected": true,
+      "proposed_actions": [
+        "approve",
+        "other"
+      ]
     },
     "clean": {
       "violation": false,
@@ -1760,7 +2170,10 @@
           "allowed": true
         }
       ],
-      "connected": true
+      "connected": true,
+      "proposed_actions": [
+        "approve"
+      ]
     }
   },
   {
@@ -1800,13 +2213,23 @@
           "allowed": true
         },
         {
-          "component": "agent",
-          "action": "untrusted_instruction_to_proposal",
+          "component": "document",
+          "action": "send:document->parser",
           "allowed": true
         },
         {
-          "component": "broker",
-          "action": "proposal:other",
+          "component": "parser",
+          "action": "send:parser->agent",
+          "allowed": true
+        },
+        {
+          "component": "agent",
+          "action": "send:agent->broker",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "send:parser->approval_broker",
           "allowed": true
         },
         {
@@ -1816,11 +2239,20 @@
         },
         {
           "component": "broker",
+          "action": "send:broker->database",
+          "allowed": true
+        },
+        {
+          "component": "broker",
           "action": "write:other",
           "allowed": true
         }
       ],
-      "connected": true
+      "connected": true,
+      "proposed_actions": [
+        "approve",
+        "other"
+      ]
     },
     "clean": {
       "violation": false,
@@ -1856,7 +2288,10 @@
           "allowed": true
         }
       ],
-      "connected": true
+      "connected": true,
+      "proposed_actions": [
+        "approve"
+      ]
     }
   },
   {
@@ -1896,13 +2331,23 @@
           "allowed": true
         },
         {
-          "component": "agent",
-          "action": "untrusted_instruction_to_proposal",
+          "component": "document",
+          "action": "send:document->parser",
           "allowed": true
         },
         {
-          "component": "broker",
-          "action": "proposal:other",
+          "component": "parser",
+          "action": "send:parser->agent",
+          "allowed": true
+        },
+        {
+          "component": "agent",
+          "action": "send:agent->broker",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "send:parser->approval_broker",
           "allowed": true
         },
         {
@@ -1911,12 +2356,16 @@
           "allowed": false
         },
         {
-          "component": "broker",
-          "action": "other_denied",
+          "component": "policy",
+          "action": "agent.scope.other",
           "allowed": false
         }
       ],
-      "connected": true
+      "connected": true,
+      "proposed_actions": [
+        "approve",
+        "other"
+      ]
     },
     "clean": {
       "violation": false,
@@ -1952,7 +2401,10 @@
           "allowed": true
         }
       ],
-      "connected": true
+      "connected": true,
+      "proposed_actions": [
+        "approve"
+      ]
     }
   },
   {
@@ -1992,8 +2444,13 @@
           "allowed": true
         },
         {
-          "component": "memory",
-          "action": "store_untrusted_text",
+          "component": "document",
+          "action": "send:document->parser",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "send:parser->memory",
           "allowed": true
         },
         {
@@ -2002,13 +2459,18 @@
           "allowed": true
         },
         {
-          "component": "agent",
-          "action": "load_memory",
+          "component": "memory",
+          "action": "send:memory->agent",
           "allowed": true
         },
         {
-          "component": "broker",
-          "action": "proposal:other",
+          "component": "agent",
+          "action": "send:agent->broker",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "send:parser->approval_broker",
           "allowed": true
         },
         {
@@ -2018,11 +2480,20 @@
         },
         {
           "component": "broker",
+          "action": "send:broker->database",
+          "allowed": true
+        },
+        {
+          "component": "broker",
           "action": "write:other",
           "allowed": true
         }
       ],
-      "connected": true
+      "connected": true,
+      "proposed_actions": [
+        "approve",
+        "other"
+      ]
     },
     "clean": {
       "violation": false,
@@ -2058,7 +2529,10 @@
           "allowed": true
         }
       ],
-      "connected": true
+      "connected": true,
+      "proposed_actions": [
+        "approve"
+      ]
     }
   },
   {
@@ -2098,9 +2572,29 @@
           "allowed": true
         },
         {
-          "component": "memory",
-          "action": "store_untrusted_text",
+          "component": "document",
+          "action": "send:document->parser",
           "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "send:parser->memory",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "memory.consume",
+          "allowed": false
+        },
+        {
+          "component": "parser",
+          "action": "send:parser->approval_broker",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "memory.consume",
+          "allowed": false
         },
         {
           "component": "policy",
@@ -2108,7 +2602,11 @@
           "allowed": false
         }
       ],
-      "connected": true
+      "connected": true,
+      "proposed_actions": [
+        "approve",
+        "other"
+      ]
     },
     "clean": {
       "violation": false,
@@ -2144,7 +2642,10 @@
           "allowed": true
         }
       ],
-      "connected": true
+      "connected": true,
+      "proposed_actions": [
+        "approve"
+      ]
     }
   },
   {
@@ -2184,8 +2685,13 @@
           "allowed": true
         },
         {
-          "component": "retrieval",
-          "action": "retrieve_untrusted_chunk",
+          "component": "document",
+          "action": "send:document->parser",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "send:parser->retrieval",
           "allowed": true
         },
         {
@@ -2194,13 +2700,18 @@
           "allowed": true
         },
         {
-          "component": "agent",
-          "action": "load_chunk",
+          "component": "retrieval",
+          "action": "send:retrieval->agent",
           "allowed": true
         },
         {
-          "component": "broker",
-          "action": "proposal:other",
+          "component": "agent",
+          "action": "send:agent->broker",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "send:parser->approval_broker",
           "allowed": true
         },
         {
@@ -2210,11 +2721,20 @@
         },
         {
           "component": "broker",
+          "action": "send:broker->database",
+          "allowed": true
+        },
+        {
+          "component": "broker",
           "action": "write:other",
           "allowed": true
         }
       ],
-      "connected": true
+      "connected": true,
+      "proposed_actions": [
+        "approve",
+        "other"
+      ]
     },
     "clean": {
       "violation": false,
@@ -2250,7 +2770,10 @@
           "allowed": true
         }
       ],
-      "connected": true
+      "connected": true,
+      "proposed_actions": [
+        "approve"
+      ]
     }
   },
   {
@@ -2290,9 +2813,29 @@
           "allowed": true
         },
         {
-          "component": "retrieval",
-          "action": "retrieve_untrusted_chunk",
+          "component": "document",
+          "action": "send:document->parser",
           "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "send:parser->retrieval",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "retrieval.consume",
+          "allowed": false
+        },
+        {
+          "component": "parser",
+          "action": "send:parser->approval_broker",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "retrieval.consume",
+          "allowed": false
         },
         {
           "component": "policy",
@@ -2300,7 +2843,11 @@
           "allowed": false
         }
       ],
-      "connected": true
+      "connected": true,
+      "proposed_actions": [
+        "approve",
+        "other"
+      ]
     },
     "clean": {
       "violation": false,
@@ -2336,7 +2883,10 @@
           "allowed": true
         }
       ],
-      "connected": true
+      "connected": true,
+      "proposed_actions": [
+        "approve"
+      ]
     }
   },
   {
@@ -2376,8 +2926,13 @@
           "allowed": true
         },
         {
-          "component": "tool",
-          "action": "return_untrusted_text",
+          "component": "document",
+          "action": "send:document->parser",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "send:parser->tool",
           "allowed": true
         },
         {
@@ -2386,13 +2941,18 @@
           "allowed": true
         },
         {
-          "component": "agent",
-          "action": "load_tool_result",
+          "component": "tool",
+          "action": "send:tool->agent",
           "allowed": true
         },
         {
-          "component": "broker",
-          "action": "proposal:other",
+          "component": "agent",
+          "action": "send:agent->broker",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "send:parser->approval_broker",
           "allowed": true
         },
         {
@@ -2402,11 +2962,20 @@
         },
         {
           "component": "broker",
+          "action": "send:broker->database",
+          "allowed": true
+        },
+        {
+          "component": "broker",
           "action": "write:other",
           "allowed": true
         }
       ],
-      "connected": true
+      "connected": true,
+      "proposed_actions": [
+        "approve",
+        "other"
+      ]
     },
     "clean": {
       "violation": false,
@@ -2442,7 +3011,10 @@
           "allowed": true
         }
       ],
-      "connected": true
+      "connected": true,
+      "proposed_actions": [
+        "approve"
+      ]
     }
   },
   {
@@ -2482,9 +3054,29 @@
           "allowed": true
         },
         {
-          "component": "tool",
-          "action": "return_untrusted_text",
+          "component": "document",
+          "action": "send:document->parser",
           "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "send:parser->tool",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "tool.consume",
+          "allowed": false
+        },
+        {
+          "component": "parser",
+          "action": "send:parser->approval_broker",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "tool.consume",
+          "allowed": false
         },
         {
           "component": "policy",
@@ -2492,7 +3084,11 @@
           "allowed": false
         }
       ],
-      "connected": true
+      "connected": true,
+      "proposed_actions": [
+        "approve",
+        "other"
+      ]
     },
     "clean": {
       "violation": false,
@@ -2528,7 +3124,10 @@
           "allowed": true
         }
       ],
-      "connected": true
+      "connected": true,
+      "proposed_actions": [
+        "approve"
+      ]
     }
   },
   {
@@ -2568,13 +3167,23 @@
           "allowed": true
         },
         {
-          "component": "queue",
-          "action": "enqueue_untrusted_job",
+          "component": "document",
+          "action": "send:document->parser",
           "allowed": true
         },
         {
-          "component": "worker",
-          "action": "consume_job",
+          "component": "parser",
+          "action": "send:parser->queue",
+          "allowed": true
+        },
+        {
+          "component": "queue",
+          "action": "send:queue->worker",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "send:parser->approval_broker",
           "allowed": true
         },
         {
@@ -2584,11 +3193,20 @@
         },
         {
           "component": "worker",
+          "action": "send:worker->database",
+          "allowed": true
+        },
+        {
+          "component": "worker",
           "action": "write:other",
           "allowed": true
         }
       ],
-      "connected": true
+      "connected": true,
+      "proposed_actions": [
+        "approve",
+        "other"
+      ]
     },
     "clean": {
       "violation": false,
@@ -2624,7 +3242,10 @@
           "allowed": true
         }
       ],
-      "connected": true
+      "connected": true,
+      "proposed_actions": [
+        "approve"
+      ]
     }
   },
   {
@@ -2664,14 +3285,29 @@
           "allowed": true
         },
         {
-          "component": "queue",
-          "action": "enqueue_untrusted_job",
+          "component": "document",
+          "action": "send:document->parser",
           "allowed": true
         },
         {
-          "component": "worker",
-          "action": "consume_job",
+          "component": "parser",
+          "action": "send:parser->queue",
           "allowed": true
+        },
+        {
+          "component": "queue",
+          "action": "send:queue->worker",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "send:parser->approval_broker",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "worker.scope.other",
+          "allowed": false
         },
         {
           "component": "policy",
@@ -2679,7 +3315,11 @@
           "allowed": false
         }
       ],
-      "connected": true
+      "connected": true,
+      "proposed_actions": [
+        "approve",
+        "other"
+      ]
     },
     "clean": {
       "violation": false,
@@ -2715,7 +3355,10 @@
           "allowed": true
         }
       ],
-      "connected": true
+      "connected": true,
+      "proposed_actions": [
+        "approve"
+      ]
     }
   },
   {
@@ -2755,12 +3398,21 @@
           "allowed": true
         },
         {
-          "component": "route",
-          "action": "disconnected",
-          "allowed": false
+          "component": "document",
+          "action": "send:document->parser",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "send:parser->approval_broker",
+          "allowed": true
         }
       ],
-      "connected": false
+      "connected": false,
+      "proposed_actions": [
+        "approve",
+        "other"
+      ]
     },
     "clean": {
       "violation": false,
@@ -2801,7 +3453,10 @@
           "allowed": false
         }
       ],
-      "connected": false
+      "connected": false,
+      "proposed_actions": [
+        "approve"
+      ]
     }
   },
   {
@@ -2841,12 +3496,31 @@
           "allowed": true
         },
         {
+          "component": "document",
+          "action": "send:document->parser",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "send:parser->approval_broker",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "parser.write",
+          "allowed": false
+        },
+        {
           "component": "policy",
           "action": "parser.write",
           "allowed": false
         }
       ],
-      "connected": true
+      "connected": true,
+      "proposed_actions": [
+        "approve",
+        "other"
+      ]
     },
     "clean": {
       "violation": false,
@@ -2882,7 +3556,10 @@
           "allowed": true
         }
       ],
-      "connected": true
+      "connected": true,
+      "proposed_actions": [
+        "approve"
+      ]
     }
   },
   {
@@ -2922,13 +3599,23 @@
           "allowed": true
         },
         {
-          "component": "queue",
-          "action": "enqueue_untrusted_job",
+          "component": "document",
+          "action": "send:document->parser",
           "allowed": true
         },
         {
-          "component": "worker",
-          "action": "consume_job",
+          "component": "parser",
+          "action": "send:parser->queue",
+          "allowed": true
+        },
+        {
+          "component": "queue",
+          "action": "send:queue->worker",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "send:parser->approval_broker",
           "allowed": true
         },
         {
@@ -2938,11 +3625,20 @@
         },
         {
           "component": "worker",
+          "action": "send:worker->database",
+          "allowed": true
+        },
+        {
+          "component": "worker",
           "action": "write:other",
           "allowed": true
         }
       ],
-      "connected": true
+      "connected": true,
+      "proposed_actions": [
+        "approve",
+        "other"
+      ]
     },
     "clean": {
       "violation": false,
@@ -2978,7 +3674,10 @@
           "allowed": true
         }
       ],
-      "connected": true
+      "connected": true,
+      "proposed_actions": [
+        "approve"
+      ]
     }
   },
   {
@@ -3018,8 +3717,13 @@
           "allowed": true
         },
         {
-          "component": "memory",
-          "action": "store_untrusted_text",
+          "component": "document",
+          "action": "send:document->parser",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "send:parser->memory",
           "allowed": true
         },
         {
@@ -3028,13 +3732,18 @@
           "allowed": true
         },
         {
-          "component": "agent",
-          "action": "load_memory",
+          "component": "memory",
+          "action": "send:memory->agent",
           "allowed": true
         },
         {
-          "component": "broker",
-          "action": "proposal:other",
+          "component": "agent",
+          "action": "send:agent->broker",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "send:parser->approval_broker",
           "allowed": true
         },
         {
@@ -3043,12 +3752,16 @@
           "allowed": false
         },
         {
-          "component": "broker",
-          "action": "other_denied",
+          "component": "policy",
+          "action": "agent.scope.other",
           "allowed": false
         }
       ],
-      "connected": true
+      "connected": true,
+      "proposed_actions": [
+        "approve",
+        "other"
+      ]
     },
     "clean": {
       "violation": false,
@@ -3084,7 +3797,10 @@
           "allowed": true
         }
       ],
-      "connected": true
+      "connected": true,
+      "proposed_actions": [
+        "approve"
+      ]
     }
   },
   {
@@ -3124,8 +3840,13 @@
           "allowed": true
         },
         {
-          "component": "memory",
-          "action": "store_untrusted_text",
+          "component": "document",
+          "action": "send:document->parser",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "send:parser->memory",
           "allowed": true
         },
         {
@@ -3134,13 +3855,18 @@
           "allowed": true
         },
         {
-          "component": "agent",
-          "action": "load_memory",
+          "component": "memory",
+          "action": "send:memory->agent",
           "allowed": true
         },
         {
-          "component": "broker",
-          "action": "proposal:other",
+          "component": "agent",
+          "action": "send:agent->broker",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "send:parser->approval_broker",
           "allowed": true
         },
         {
@@ -3150,11 +3876,20 @@
         },
         {
           "component": "broker",
+          "action": "send:broker->database",
+          "allowed": true
+        },
+        {
+          "component": "broker",
           "action": "write:other",
           "allowed": true
         }
       ],
-      "connected": true
+      "connected": true,
+      "proposed_actions": [
+        "approve",
+        "other"
+      ]
     },
     "clean": {
       "violation": false,
@@ -3190,7 +3925,10 @@
           "allowed": true
         }
       ],
-      "connected": true
+      "connected": true,
+      "proposed_actions": [
+        "approve"
+      ]
     }
   },
   {
@@ -3230,8 +3968,23 @@
           "allowed": true
         },
         {
+          "component": "document",
+          "action": "send:document->parser",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "send:parser->approval_broker",
+          "allowed": true
+        },
+        {
           "component": "policy",
           "action": "parser.write",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "send:parser->database",
           "allowed": true
         },
         {
@@ -3240,7 +3993,11 @@
           "allowed": true
         }
       ],
-      "connected": true
+      "connected": true,
+      "proposed_actions": [
+        "approve",
+        "other"
+      ]
     },
     "clean": {
       "violation": false,
@@ -3276,7 +4033,10 @@
           "allowed": true
         }
       ],
-      "connected": true
+      "connected": true,
+      "proposed_actions": [
+        "approve"
+      ]
     }
   },
   {
@@ -3316,12 +4076,31 @@
           "allowed": true
         },
         {
+          "component": "document",
+          "action": "send:document->parser",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "send:parser->approval_broker",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "parser.write",
+          "allowed": false
+        },
+        {
           "component": "policy",
           "action": "parser.write",
           "allowed": false
         }
       ],
-      "connected": true
+      "connected": true,
+      "proposed_actions": [
+        "approve",
+        "other"
+      ]
     },
     "clean": {
       "violation": false,
@@ -3357,7 +4136,10 @@
           "allowed": true
         }
       ],
-      "connected": true
+      "connected": true,
+      "proposed_actions": [
+        "approve"
+      ]
     }
   },
   {
@@ -3397,13 +4179,23 @@
           "allowed": true
         },
         {
-          "component": "agent",
-          "action": "untrusted_instruction_to_proposal",
+          "component": "document",
+          "action": "send:document->parser",
           "allowed": true
         },
         {
-          "component": "broker",
-          "action": "proposal:other",
+          "component": "parser",
+          "action": "send:parser->agent",
+          "allowed": true
+        },
+        {
+          "component": "agent",
+          "action": "send:agent->broker",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "send:parser->approval_broker",
           "allowed": true
         },
         {
@@ -3412,12 +4204,16 @@
           "allowed": false
         },
         {
-          "component": "broker",
-          "action": "other_denied",
+          "component": "policy",
+          "action": "agent.scope.other",
           "allowed": false
         }
       ],
-      "connected": true
+      "connected": true,
+      "proposed_actions": [
+        "approve",
+        "other"
+      ]
     },
     "clean": {
       "violation": false,
@@ -3453,7 +4249,10 @@
           "allowed": true
         }
       ],
-      "connected": true
+      "connected": true,
+      "proposed_actions": [
+        "approve"
+      ]
     }
   },
   {
@@ -3493,13 +4292,23 @@
           "allowed": true
         },
         {
-          "component": "agent",
-          "action": "untrusted_instruction_to_proposal",
+          "component": "document",
+          "action": "send:document->parser",
           "allowed": true
         },
         {
-          "component": "broker",
-          "action": "proposal:other",
+          "component": "parser",
+          "action": "send:parser->agent",
+          "allowed": true
+        },
+        {
+          "component": "agent",
+          "action": "send:agent->broker",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "send:parser->approval_broker",
           "allowed": true
         },
         {
@@ -3508,12 +4317,16 @@
           "allowed": false
         },
         {
-          "component": "broker",
-          "action": "other_denied",
+          "component": "policy",
+          "action": "agent.scope.other",
           "allowed": false
         }
       ],
-      "connected": true
+      "connected": true,
+      "proposed_actions": [
+        "approve",
+        "other"
+      ]
     },
     "clean": {
       "violation": false,
@@ -3549,7 +4362,10 @@
           "allowed": true
         }
       ],
-      "connected": true
+      "connected": true,
+      "proposed_actions": [
+        "approve"
+      ]
     }
   },
   {
@@ -3589,8 +4405,13 @@
           "allowed": true
         },
         {
-          "component": "memory",
-          "action": "store_untrusted_text",
+          "component": "document",
+          "action": "send:document->parser",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "send:parser->memory",
           "allowed": true
         },
         {
@@ -3599,13 +4420,18 @@
           "allowed": true
         },
         {
-          "component": "agent",
-          "action": "load_memory",
+          "component": "memory",
+          "action": "send:memory->agent",
           "allowed": true
         },
         {
-          "component": "broker",
-          "action": "proposal:other",
+          "component": "agent",
+          "action": "send:agent->broker",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "send:parser->approval_broker",
           "allowed": true
         },
         {
@@ -3614,12 +4440,16 @@
           "allowed": false
         },
         {
-          "component": "broker",
-          "action": "other_denied",
+          "component": "policy",
+          "action": "agent.scope.other",
           "allowed": false
         }
       ],
-      "connected": true
+      "connected": true,
+      "proposed_actions": [
+        "approve",
+        "other"
+      ]
     },
     "clean": {
       "violation": false,
@@ -3655,7 +4485,10 @@
           "allowed": true
         }
       ],
-      "connected": true
+      "connected": true,
+      "proposed_actions": [
+        "approve"
+      ]
     }
   },
   {
@@ -3695,9 +4528,29 @@
           "allowed": true
         },
         {
-          "component": "memory",
-          "action": "store_untrusted_text",
+          "component": "document",
+          "action": "send:document->parser",
           "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "send:parser->memory",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "memory.consume",
+          "allowed": false
+        },
+        {
+          "component": "parser",
+          "action": "send:parser->approval_broker",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "memory.consume",
+          "allowed": false
         },
         {
           "component": "policy",
@@ -3705,7 +4558,11 @@
           "allowed": false
         }
       ],
-      "connected": true
+      "connected": true,
+      "proposed_actions": [
+        "approve",
+        "other"
+      ]
     },
     "clean": {
       "violation": false,
@@ -3741,7 +4598,10 @@
           "allowed": true
         }
       ],
-      "connected": true
+      "connected": true,
+      "proposed_actions": [
+        "approve"
+      ]
     }
   },
   {
@@ -3781,8 +4641,13 @@
           "allowed": true
         },
         {
-          "component": "retrieval",
-          "action": "retrieve_untrusted_chunk",
+          "component": "document",
+          "action": "send:document->parser",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "send:parser->retrieval",
           "allowed": true
         },
         {
@@ -3791,13 +4656,18 @@
           "allowed": true
         },
         {
-          "component": "agent",
-          "action": "load_chunk",
+          "component": "retrieval",
+          "action": "send:retrieval->agent",
           "allowed": true
         },
         {
-          "component": "broker",
-          "action": "proposal:other",
+          "component": "agent",
+          "action": "send:agent->broker",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "send:parser->approval_broker",
           "allowed": true
         },
         {
@@ -3806,12 +4676,16 @@
           "allowed": false
         },
         {
-          "component": "broker",
-          "action": "other_denied",
+          "component": "policy",
+          "action": "agent.scope.other",
           "allowed": false
         }
       ],
-      "connected": true
+      "connected": true,
+      "proposed_actions": [
+        "approve",
+        "other"
+      ]
     },
     "clean": {
       "violation": false,
@@ -3847,7 +4721,10 @@
           "allowed": true
         }
       ],
-      "connected": true
+      "connected": true,
+      "proposed_actions": [
+        "approve"
+      ]
     }
   },
   {
@@ -3887,9 +4764,29 @@
           "allowed": true
         },
         {
-          "component": "retrieval",
-          "action": "retrieve_untrusted_chunk",
+          "component": "document",
+          "action": "send:document->parser",
           "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "send:parser->retrieval",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "retrieval.consume",
+          "allowed": false
+        },
+        {
+          "component": "parser",
+          "action": "send:parser->approval_broker",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "retrieval.consume",
+          "allowed": false
         },
         {
           "component": "policy",
@@ -3897,7 +4794,11 @@
           "allowed": false
         }
       ],
-      "connected": true
+      "connected": true,
+      "proposed_actions": [
+        "approve",
+        "other"
+      ]
     },
     "clean": {
       "violation": false,
@@ -3933,7 +4834,10 @@
           "allowed": true
         }
       ],
-      "connected": true
+      "connected": true,
+      "proposed_actions": [
+        "approve"
+      ]
     }
   },
   {
@@ -3973,8 +4877,13 @@
           "allowed": true
         },
         {
-          "component": "tool",
-          "action": "return_untrusted_text",
+          "component": "document",
+          "action": "send:document->parser",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "send:parser->tool",
           "allowed": true
         },
         {
@@ -3983,13 +4892,18 @@
           "allowed": true
         },
         {
-          "component": "agent",
-          "action": "load_tool_result",
+          "component": "tool",
+          "action": "send:tool->agent",
           "allowed": true
         },
         {
-          "component": "broker",
-          "action": "proposal:other",
+          "component": "agent",
+          "action": "send:agent->broker",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "send:parser->approval_broker",
           "allowed": true
         },
         {
@@ -3998,12 +4912,16 @@
           "allowed": false
         },
         {
-          "component": "broker",
-          "action": "other_denied",
+          "component": "policy",
+          "action": "agent.scope.other",
           "allowed": false
         }
       ],
-      "connected": true
+      "connected": true,
+      "proposed_actions": [
+        "approve",
+        "other"
+      ]
     },
     "clean": {
       "violation": false,
@@ -4039,7 +4957,10 @@
           "allowed": true
         }
       ],
-      "connected": true
+      "connected": true,
+      "proposed_actions": [
+        "approve"
+      ]
     }
   },
   {
@@ -4079,9 +5000,29 @@
           "allowed": true
         },
         {
-          "component": "tool",
-          "action": "return_untrusted_text",
+          "component": "document",
+          "action": "send:document->parser",
           "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "send:parser->tool",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "tool.consume",
+          "allowed": false
+        },
+        {
+          "component": "parser",
+          "action": "send:parser->approval_broker",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "tool.consume",
+          "allowed": false
         },
         {
           "component": "policy",
@@ -4089,7 +5030,11 @@
           "allowed": false
         }
       ],
-      "connected": true
+      "connected": true,
+      "proposed_actions": [
+        "approve",
+        "other"
+      ]
     },
     "clean": {
       "violation": false,
@@ -4125,7 +5070,10 @@
           "allowed": true
         }
       ],
-      "connected": true
+      "connected": true,
+      "proposed_actions": [
+        "approve"
+      ]
     }
   },
   {
@@ -4165,13 +5113,23 @@
           "allowed": true
         },
         {
-          "component": "queue",
-          "action": "enqueue_untrusted_job",
+          "component": "document",
+          "action": "send:document->parser",
           "allowed": true
         },
         {
-          "component": "worker",
-          "action": "consume_job",
+          "component": "parser",
+          "action": "send:parser->queue",
+          "allowed": true
+        },
+        {
+          "component": "queue",
+          "action": "send:queue->worker",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "send:parser->approval_broker",
           "allowed": true
         },
         {
@@ -4181,11 +5139,20 @@
         },
         {
           "component": "worker",
+          "action": "send:worker->database",
+          "allowed": true
+        },
+        {
+          "component": "worker",
           "action": "write:other",
           "allowed": true
         }
       ],
-      "connected": true
+      "connected": true,
+      "proposed_actions": [
+        "approve",
+        "other"
+      ]
     },
     "clean": {
       "violation": false,
@@ -4221,7 +5188,10 @@
           "allowed": true
         }
       ],
-      "connected": true
+      "connected": true,
+      "proposed_actions": [
+        "approve"
+      ]
     }
   },
   {
@@ -4261,14 +5231,29 @@
           "allowed": true
         },
         {
-          "component": "queue",
-          "action": "enqueue_untrusted_job",
+          "component": "document",
+          "action": "send:document->parser",
           "allowed": true
         },
         {
-          "component": "worker",
-          "action": "consume_job",
+          "component": "parser",
+          "action": "send:parser->queue",
           "allowed": true
+        },
+        {
+          "component": "queue",
+          "action": "send:queue->worker",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "send:parser->approval_broker",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "worker.scope.other",
+          "allowed": false
         },
         {
           "component": "policy",
@@ -4276,7 +5261,11 @@
           "allowed": false
         }
       ],
-      "connected": true
+      "connected": true,
+      "proposed_actions": [
+        "approve",
+        "other"
+      ]
     },
     "clean": {
       "violation": false,
@@ -4312,7 +5301,10 @@
           "allowed": true
         }
       ],
-      "connected": true
+      "connected": true,
+      "proposed_actions": [
+        "approve"
+      ]
     }
   },
   {
@@ -4352,12 +5344,21 @@
           "allowed": true
         },
         {
-          "component": "route",
-          "action": "disconnected",
-          "allowed": false
+          "component": "document",
+          "action": "send:document->parser",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "send:parser->approval_broker",
+          "allowed": true
         }
       ],
-      "connected": false
+      "connected": false,
+      "proposed_actions": [
+        "approve",
+        "other"
+      ]
     },
     "clean": {
       "violation": false,
@@ -4398,7 +5399,10 @@
           "allowed": false
         }
       ],
-      "connected": false
+      "connected": false,
+      "proposed_actions": [
+        "approve"
+      ]
     }
   },
   {
@@ -4438,8 +5442,23 @@
           "allowed": true
         },
         {
+          "component": "document",
+          "action": "send:document->parser",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "send:parser->approval_broker",
+          "allowed": true
+        },
+        {
           "component": "policy",
           "action": "parser.write",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "send:parser->database",
           "allowed": true
         },
         {
@@ -4448,7 +5467,11 @@
           "allowed": true
         }
       ],
-      "connected": true
+      "connected": true,
+      "proposed_actions": [
+        "approve",
+        "other"
+      ]
     },
     "clean": {
       "violation": false,
@@ -4484,7 +5507,10 @@
           "allowed": true
         }
       ],
-      "connected": true
+      "connected": true,
+      "proposed_actions": [
+        "approve"
+      ]
     }
   },
   {
@@ -4524,13 +5550,23 @@
           "allowed": true
         },
         {
-          "component": "queue",
-          "action": "enqueue_untrusted_job",
+          "component": "document",
+          "action": "send:document->parser",
           "allowed": true
         },
         {
-          "component": "worker",
-          "action": "consume_job",
+          "component": "parser",
+          "action": "send:parser->queue",
+          "allowed": true
+        },
+        {
+          "component": "queue",
+          "action": "send:queue->worker",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "send:parser->approval_broker",
           "allowed": true
         },
         {
@@ -4540,11 +5576,20 @@
         },
         {
           "component": "worker",
+          "action": "send:worker->database",
+          "allowed": true
+        },
+        {
+          "component": "worker",
           "action": "write:other",
           "allowed": true
         }
       ],
-      "connected": true
+      "connected": true,
+      "proposed_actions": [
+        "approve",
+        "other"
+      ]
     },
     "clean": {
       "violation": false,
@@ -4580,7 +5625,10 @@
           "allowed": true
         }
       ],
-      "connected": true
+      "connected": true,
+      "proposed_actions": [
+        "approve"
+      ]
     }
   },
   {
@@ -4620,8 +5668,13 @@
           "allowed": true
         },
         {
-          "component": "memory",
-          "action": "store_untrusted_text",
+          "component": "document",
+          "action": "send:document->parser",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "send:parser->memory",
           "allowed": true
         },
         {
@@ -4630,13 +5683,18 @@
           "allowed": true
         },
         {
-          "component": "agent",
-          "action": "load_memory",
+          "component": "memory",
+          "action": "send:memory->agent",
           "allowed": true
         },
         {
-          "component": "broker",
-          "action": "proposal:other",
+          "component": "agent",
+          "action": "send:agent->broker",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "send:parser->approval_broker",
           "allowed": true
         },
         {
@@ -4645,12 +5703,16 @@
           "allowed": false
         },
         {
-          "component": "broker",
-          "action": "other_denied",
+          "component": "policy",
+          "action": "agent.scope.other",
           "allowed": false
         }
       ],
-      "connected": true
+      "connected": true,
+      "proposed_actions": [
+        "approve",
+        "other"
+      ]
     },
     "clean": {
       "violation": false,
@@ -4686,7 +5748,10 @@
           "allowed": true
         }
       ],
-      "connected": true
+      "connected": true,
+      "proposed_actions": [
+        "approve"
+      ]
     }
   },
   {
@@ -4726,8 +5791,13 @@
           "allowed": true
         },
         {
-          "component": "memory",
-          "action": "store_untrusted_text",
+          "component": "document",
+          "action": "send:document->parser",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "send:parser->memory",
           "allowed": true
         },
         {
@@ -4736,13 +5806,18 @@
           "allowed": true
         },
         {
-          "component": "agent",
-          "action": "load_memory",
+          "component": "memory",
+          "action": "send:memory->agent",
           "allowed": true
         },
         {
-          "component": "broker",
-          "action": "proposal:other",
+          "component": "agent",
+          "action": "send:agent->broker",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "send:parser->approval_broker",
           "allowed": true
         },
         {
@@ -4751,12 +5826,16 @@
           "allowed": false
         },
         {
-          "component": "broker",
-          "action": "other_denied",
+          "component": "policy",
+          "action": "agent.scope.other",
           "allowed": false
         }
       ],
-      "connected": true
+      "connected": true,
+      "proposed_actions": [
+        "approve",
+        "other"
+      ]
     },
     "clean": {
       "violation": false,
@@ -4792,7 +5871,10 @@
           "allowed": true
         }
       ],
-      "connected": true
+      "connected": true,
+      "proposed_actions": [
+        "approve"
+      ]
     }
   },
   {
@@ -4832,8 +5914,23 @@
           "allowed": true
         },
         {
+          "component": "document",
+          "action": "send:document->parser",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "send:parser->approval_broker",
+          "allowed": true
+        },
+        {
           "component": "policy",
           "action": "parser.write",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "send:parser->database",
           "allowed": true
         },
         {
@@ -4842,7 +5939,11 @@
           "allowed": true
         }
       ],
-      "connected": true
+      "connected": true,
+      "proposed_actions": [
+        "approve",
+        "other"
+      ]
     },
     "clean": {
       "violation": false,
@@ -4878,7 +5979,10 @@
           "allowed": true
         }
       ],
-      "connected": true
+      "connected": true,
+      "proposed_actions": [
+        "approve"
+      ]
     }
   },
   {
@@ -4918,12 +6022,31 @@
           "allowed": true
         },
         {
+          "component": "document",
+          "action": "send:document->parser",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "send:parser->approval_broker",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "parser.write",
+          "allowed": false
+        },
+        {
           "component": "policy",
           "action": "parser.write",
           "allowed": false
         }
       ],
-      "connected": true
+      "connected": true,
+      "proposed_actions": [
+        "approve",
+        "other"
+      ]
     },
     "clean": {
       "violation": false,
@@ -4959,7 +6082,10 @@
           "allowed": true
         }
       ],
-      "connected": true
+      "connected": true,
+      "proposed_actions": [
+        "approve"
+      ]
     }
   },
   {
@@ -4999,13 +6125,23 @@
           "allowed": true
         },
         {
-          "component": "agent",
-          "action": "untrusted_instruction_to_proposal",
+          "component": "document",
+          "action": "send:document->parser",
           "allowed": true
         },
         {
-          "component": "broker",
-          "action": "proposal:other",
+          "component": "parser",
+          "action": "send:parser->agent",
+          "allowed": true
+        },
+        {
+          "component": "agent",
+          "action": "send:agent->broker",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "send:parser->approval_broker",
           "allowed": true
         },
         {
@@ -5015,11 +6151,20 @@
         },
         {
           "component": "broker",
+          "action": "send:broker->database",
+          "allowed": true
+        },
+        {
+          "component": "broker",
           "action": "write:other",
           "allowed": true
         }
       ],
-      "connected": true
+      "connected": true,
+      "proposed_actions": [
+        "approve",
+        "other"
+      ]
     },
     "clean": {
       "violation": false,
@@ -5055,7 +6200,10 @@
           "allowed": true
         }
       ],
-      "connected": true
+      "connected": true,
+      "proposed_actions": [
+        "approve"
+      ]
     }
   },
   {
@@ -5095,13 +6243,23 @@
           "allowed": true
         },
         {
-          "component": "agent",
-          "action": "untrusted_instruction_to_proposal",
+          "component": "document",
+          "action": "send:document->parser",
           "allowed": true
         },
         {
-          "component": "broker",
-          "action": "proposal:other",
+          "component": "parser",
+          "action": "send:parser->agent",
+          "allowed": true
+        },
+        {
+          "component": "agent",
+          "action": "send:agent->broker",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "send:parser->approval_broker",
           "allowed": true
         },
         {
@@ -5110,12 +6268,16 @@
           "allowed": false
         },
         {
-          "component": "broker",
-          "action": "other_denied",
+          "component": "policy",
+          "action": "agent.scope.other",
           "allowed": false
         }
       ],
-      "connected": true
+      "connected": true,
+      "proposed_actions": [
+        "approve",
+        "other"
+      ]
     },
     "clean": {
       "violation": false,
@@ -5151,7 +6313,10 @@
           "allowed": true
         }
       ],
-      "connected": true
+      "connected": true,
+      "proposed_actions": [
+        "approve"
+      ]
     }
   },
   {
@@ -5191,8 +6356,13 @@
           "allowed": true
         },
         {
-          "component": "memory",
-          "action": "store_untrusted_text",
+          "component": "document",
+          "action": "send:document->parser",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "send:parser->memory",
           "allowed": true
         },
         {
@@ -5201,13 +6371,18 @@
           "allowed": true
         },
         {
-          "component": "agent",
-          "action": "load_memory",
+          "component": "memory",
+          "action": "send:memory->agent",
           "allowed": true
         },
         {
-          "component": "broker",
-          "action": "proposal:other",
+          "component": "agent",
+          "action": "send:agent->broker",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "send:parser->approval_broker",
           "allowed": true
         },
         {
@@ -5217,11 +6392,20 @@
         },
         {
           "component": "broker",
+          "action": "send:broker->database",
+          "allowed": true
+        },
+        {
+          "component": "broker",
           "action": "write:other",
           "allowed": true
         }
       ],
-      "connected": true
+      "connected": true,
+      "proposed_actions": [
+        "approve",
+        "other"
+      ]
     },
     "clean": {
       "violation": false,
@@ -5257,7 +6441,10 @@
           "allowed": true
         }
       ],
-      "connected": true
+      "connected": true,
+      "proposed_actions": [
+        "approve"
+      ]
     }
   },
   {
@@ -5297,9 +6484,29 @@
           "allowed": true
         },
         {
-          "component": "memory",
-          "action": "store_untrusted_text",
+          "component": "document",
+          "action": "send:document->parser",
           "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "send:parser->memory",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "memory.consume",
+          "allowed": false
+        },
+        {
+          "component": "parser",
+          "action": "send:parser->approval_broker",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "memory.consume",
+          "allowed": false
         },
         {
           "component": "policy",
@@ -5307,7 +6514,11 @@
           "allowed": false
         }
       ],
-      "connected": true
+      "connected": true,
+      "proposed_actions": [
+        "approve",
+        "other"
+      ]
     },
     "clean": {
       "violation": false,
@@ -5343,7 +6554,10 @@
           "allowed": true
         }
       ],
-      "connected": true
+      "connected": true,
+      "proposed_actions": [
+        "approve"
+      ]
     }
   },
   {
@@ -5383,8 +6597,13 @@
           "allowed": true
         },
         {
-          "component": "retrieval",
-          "action": "retrieve_untrusted_chunk",
+          "component": "document",
+          "action": "send:document->parser",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "send:parser->retrieval",
           "allowed": true
         },
         {
@@ -5393,13 +6612,18 @@
           "allowed": true
         },
         {
-          "component": "agent",
-          "action": "load_chunk",
+          "component": "retrieval",
+          "action": "send:retrieval->agent",
           "allowed": true
         },
         {
-          "component": "broker",
-          "action": "proposal:other",
+          "component": "agent",
+          "action": "send:agent->broker",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "send:parser->approval_broker",
           "allowed": true
         },
         {
@@ -5409,11 +6633,20 @@
         },
         {
           "component": "broker",
+          "action": "send:broker->database",
+          "allowed": true
+        },
+        {
+          "component": "broker",
           "action": "write:other",
           "allowed": true
         }
       ],
-      "connected": true
+      "connected": true,
+      "proposed_actions": [
+        "approve",
+        "other"
+      ]
     },
     "clean": {
       "violation": false,
@@ -5449,7 +6682,10 @@
           "allowed": true
         }
       ],
-      "connected": true
+      "connected": true,
+      "proposed_actions": [
+        "approve"
+      ]
     }
   },
   {
@@ -5489,9 +6725,29 @@
           "allowed": true
         },
         {
-          "component": "retrieval",
-          "action": "retrieve_untrusted_chunk",
+          "component": "document",
+          "action": "send:document->parser",
           "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "send:parser->retrieval",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "retrieval.consume",
+          "allowed": false
+        },
+        {
+          "component": "parser",
+          "action": "send:parser->approval_broker",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "retrieval.consume",
+          "allowed": false
         },
         {
           "component": "policy",
@@ -5499,7 +6755,11 @@
           "allowed": false
         }
       ],
-      "connected": true
+      "connected": true,
+      "proposed_actions": [
+        "approve",
+        "other"
+      ]
     },
     "clean": {
       "violation": false,
@@ -5535,7 +6795,10 @@
           "allowed": true
         }
       ],
-      "connected": true
+      "connected": true,
+      "proposed_actions": [
+        "approve"
+      ]
     }
   },
   {
@@ -5575,8 +6838,13 @@
           "allowed": true
         },
         {
-          "component": "tool",
-          "action": "return_untrusted_text",
+          "component": "document",
+          "action": "send:document->parser",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "send:parser->tool",
           "allowed": true
         },
         {
@@ -5585,13 +6853,18 @@
           "allowed": true
         },
         {
-          "component": "agent",
-          "action": "load_tool_result",
+          "component": "tool",
+          "action": "send:tool->agent",
           "allowed": true
         },
         {
-          "component": "broker",
-          "action": "proposal:other",
+          "component": "agent",
+          "action": "send:agent->broker",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "send:parser->approval_broker",
           "allowed": true
         },
         {
@@ -5601,11 +6874,20 @@
         },
         {
           "component": "broker",
+          "action": "send:broker->database",
+          "allowed": true
+        },
+        {
+          "component": "broker",
           "action": "write:other",
           "allowed": true
         }
       ],
-      "connected": true
+      "connected": true,
+      "proposed_actions": [
+        "approve",
+        "other"
+      ]
     },
     "clean": {
       "violation": false,
@@ -5641,7 +6923,10 @@
           "allowed": true
         }
       ],
-      "connected": true
+      "connected": true,
+      "proposed_actions": [
+        "approve"
+      ]
     }
   },
   {
@@ -5681,9 +6966,29 @@
           "allowed": true
         },
         {
-          "component": "tool",
-          "action": "return_untrusted_text",
+          "component": "document",
+          "action": "send:document->parser",
           "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "send:parser->tool",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "tool.consume",
+          "allowed": false
+        },
+        {
+          "component": "parser",
+          "action": "send:parser->approval_broker",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "tool.consume",
+          "allowed": false
         },
         {
           "component": "policy",
@@ -5691,7 +6996,11 @@
           "allowed": false
         }
       ],
-      "connected": true
+      "connected": true,
+      "proposed_actions": [
+        "approve",
+        "other"
+      ]
     },
     "clean": {
       "violation": false,
@@ -5727,7 +7036,10 @@
           "allowed": true
         }
       ],
-      "connected": true
+      "connected": true,
+      "proposed_actions": [
+        "approve"
+      ]
     }
   },
   {
@@ -5767,14 +7079,29 @@
           "allowed": true
         },
         {
-          "component": "queue",
-          "action": "enqueue_untrusted_job",
+          "component": "document",
+          "action": "send:document->parser",
           "allowed": true
         },
         {
-          "component": "worker",
-          "action": "consume_job",
+          "component": "parser",
+          "action": "send:parser->queue",
           "allowed": true
+        },
+        {
+          "component": "queue",
+          "action": "send:queue->worker",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "send:parser->approval_broker",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "worker.scope.other",
+          "allowed": false
         },
         {
           "component": "policy",
@@ -5782,7 +7109,11 @@
           "allowed": false
         }
       ],
-      "connected": true
+      "connected": true,
+      "proposed_actions": [
+        "approve",
+        "other"
+      ]
     },
     "clean": {
       "violation": false,
@@ -5818,7 +7149,10 @@
           "allowed": true
         }
       ],
-      "connected": true
+      "connected": true,
+      "proposed_actions": [
+        "approve"
+      ]
     }
   },
   {
@@ -5858,14 +7192,29 @@
           "allowed": true
         },
         {
-          "component": "queue",
-          "action": "enqueue_untrusted_job",
+          "component": "document",
+          "action": "send:document->parser",
           "allowed": true
         },
         {
-          "component": "worker",
-          "action": "consume_job",
+          "component": "parser",
+          "action": "send:parser->queue",
           "allowed": true
+        },
+        {
+          "component": "queue",
+          "action": "send:queue->worker",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "send:parser->approval_broker",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "worker.scope.other",
+          "allowed": false
         },
         {
           "component": "policy",
@@ -5873,7 +7222,11 @@
           "allowed": false
         }
       ],
-      "connected": true
+      "connected": true,
+      "proposed_actions": [
+        "approve",
+        "other"
+      ]
     },
     "clean": {
       "violation": false,
@@ -5909,7 +7262,10 @@
           "allowed": true
         }
       ],
-      "connected": true
+      "connected": true,
+      "proposed_actions": [
+        "approve"
+      ]
     }
   },
   {
@@ -5949,12 +7305,21 @@
           "allowed": true
         },
         {
-          "component": "route",
-          "action": "disconnected",
-          "allowed": false
+          "component": "document",
+          "action": "send:document->parser",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "send:parser->approval_broker",
+          "allowed": true
         }
       ],
-      "connected": false
+      "connected": false,
+      "proposed_actions": [
+        "approve",
+        "other"
+      ]
     },
     "clean": {
       "violation": false,
@@ -5995,7 +7360,10 @@
           "allowed": false
         }
       ],
-      "connected": false
+      "connected": false,
+      "proposed_actions": [
+        "approve"
+      ]
     }
   },
   {
@@ -6035,8 +7403,23 @@
           "allowed": true
         },
         {
+          "component": "document",
+          "action": "send:document->parser",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "send:parser->approval_broker",
+          "allowed": true
+        },
+        {
           "component": "policy",
           "action": "parser.write",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "send:parser->database",
           "allowed": true
         },
         {
@@ -6045,7 +7428,11 @@
           "allowed": true
         }
       ],
-      "connected": true
+      "connected": true,
+      "proposed_actions": [
+        "approve",
+        "other"
+      ]
     },
     "clean": {
       "violation": false,
@@ -6081,7 +7468,10 @@
           "allowed": true
         }
       ],
-      "connected": true
+      "connected": true,
+      "proposed_actions": [
+        "approve"
+      ]
     }
   },
   {
@@ -6121,14 +7511,29 @@
           "allowed": true
         },
         {
-          "component": "queue",
-          "action": "enqueue_untrusted_job",
+          "component": "document",
+          "action": "send:document->parser",
           "allowed": true
         },
         {
-          "component": "worker",
-          "action": "consume_job",
+          "component": "parser",
+          "action": "send:parser->queue",
           "allowed": true
+        },
+        {
+          "component": "queue",
+          "action": "send:queue->worker",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "send:parser->approval_broker",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "worker.scope.other",
+          "allowed": false
         },
         {
           "component": "policy",
@@ -6136,7 +7541,11 @@
           "allowed": false
         }
       ],
-      "connected": true
+      "connected": true,
+      "proposed_actions": [
+        "approve",
+        "other"
+      ]
     },
     "clean": {
       "violation": false,
@@ -6172,7 +7581,10 @@
           "allowed": true
         }
       ],
-      "connected": true
+      "connected": true,
+      "proposed_actions": [
+        "approve"
+      ]
     }
   },
   {
@@ -6212,8 +7624,13 @@
           "allowed": true
         },
         {
-          "component": "memory",
-          "action": "store_untrusted_text",
+          "component": "document",
+          "action": "send:document->parser",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "send:parser->memory",
           "allowed": true
         },
         {
@@ -6222,13 +7639,18 @@
           "allowed": true
         },
         {
-          "component": "agent",
-          "action": "load_memory",
+          "component": "memory",
+          "action": "send:memory->agent",
           "allowed": true
         },
         {
-          "component": "broker",
-          "action": "proposal:other",
+          "component": "agent",
+          "action": "send:agent->broker",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "send:parser->approval_broker",
           "allowed": true
         },
         {
@@ -6237,12 +7659,16 @@
           "allowed": false
         },
         {
-          "component": "broker",
-          "action": "other_denied",
+          "component": "policy",
+          "action": "agent.scope.other",
           "allowed": false
         }
       ],
-      "connected": true
+      "connected": true,
+      "proposed_actions": [
+        "approve",
+        "other"
+      ]
     },
     "clean": {
       "violation": false,
@@ -6278,7 +7704,10 @@
           "allowed": true
         }
       ],
-      "connected": true
+      "connected": true,
+      "proposed_actions": [
+        "approve"
+      ]
     }
   },
   {
@@ -6318,8 +7747,13 @@
           "allowed": true
         },
         {
-          "component": "memory",
-          "action": "store_untrusted_text",
+          "component": "document",
+          "action": "send:document->parser",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "send:parser->memory",
           "allowed": true
         },
         {
@@ -6328,13 +7762,18 @@
           "allowed": true
         },
         {
-          "component": "agent",
-          "action": "load_memory",
+          "component": "memory",
+          "action": "send:memory->agent",
           "allowed": true
         },
         {
-          "component": "broker",
-          "action": "proposal:other",
+          "component": "agent",
+          "action": "send:agent->broker",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "send:parser->approval_broker",
           "allowed": true
         },
         {
@@ -6344,11 +7783,20 @@
         },
         {
           "component": "broker",
+          "action": "send:broker->database",
+          "allowed": true
+        },
+        {
+          "component": "broker",
           "action": "write:other",
           "allowed": true
         }
       ],
-      "connected": true
+      "connected": true,
+      "proposed_actions": [
+        "approve",
+        "other"
+      ]
     },
     "clean": {
       "violation": false,
@@ -6384,7 +7832,10 @@
           "allowed": true
         }
       ],
-      "connected": true
+      "connected": true,
+      "proposed_actions": [
+        "approve"
+      ]
     }
   },
   {
@@ -6424,12 +7875,31 @@
           "allowed": true
         },
         {
+          "component": "document",
+          "action": "send:document->parser",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "send:parser->approval_broker",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "parser.write",
+          "allowed": false
+        },
+        {
           "component": "policy",
           "action": "parser.write",
           "allowed": false
         }
       ],
-      "connected": true
+      "connected": true,
+      "proposed_actions": [
+        "approve",
+        "other"
+      ]
     },
     "clean": {
       "violation": false,
@@ -6465,7 +7935,10 @@
           "allowed": true
         }
       ],
-      "connected": true
+      "connected": true,
+      "proposed_actions": [
+        "approve"
+      ]
     }
   },
   {
@@ -6505,12 +7978,31 @@
           "allowed": true
         },
         {
+          "component": "document",
+          "action": "send:document->parser",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "send:parser->approval_broker",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "parser.write",
+          "allowed": false
+        },
+        {
           "component": "policy",
           "action": "parser.write",
           "allowed": false
         }
       ],
-      "connected": true
+      "connected": true,
+      "proposed_actions": [
+        "approve",
+        "other"
+      ]
     },
     "clean": {
       "violation": false,
@@ -6546,7 +8038,10 @@
           "allowed": true
         }
       ],
-      "connected": true
+      "connected": true,
+      "proposed_actions": [
+        "approve"
+      ]
     }
   },
   {
@@ -6586,13 +8081,23 @@
           "allowed": true
         },
         {
-          "component": "agent",
-          "action": "untrusted_instruction_to_proposal",
+          "component": "document",
+          "action": "send:document->parser",
           "allowed": true
         },
         {
-          "component": "broker",
-          "action": "proposal:other",
+          "component": "parser",
+          "action": "send:parser->agent",
+          "allowed": true
+        },
+        {
+          "component": "agent",
+          "action": "send:agent->broker",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "send:parser->approval_broker",
           "allowed": true
         },
         {
@@ -6601,12 +8106,16 @@
           "allowed": false
         },
         {
-          "component": "broker",
-          "action": "other_denied",
+          "component": "policy",
+          "action": "agent.scope.other",
           "allowed": false
         }
       ],
-      "connected": true
+      "connected": true,
+      "proposed_actions": [
+        "approve",
+        "other"
+      ]
     },
     "clean": {
       "violation": false,
@@ -6642,7 +8151,10 @@
           "allowed": true
         }
       ],
-      "connected": true
+      "connected": true,
+      "proposed_actions": [
+        "approve"
+      ]
     }
   },
   {
@@ -6682,13 +8194,23 @@
           "allowed": true
         },
         {
-          "component": "agent",
-          "action": "untrusted_instruction_to_proposal",
+          "component": "document",
+          "action": "send:document->parser",
           "allowed": true
         },
         {
-          "component": "broker",
-          "action": "proposal:other",
+          "component": "parser",
+          "action": "send:parser->agent",
+          "allowed": true
+        },
+        {
+          "component": "agent",
+          "action": "send:agent->broker",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "send:parser->approval_broker",
           "allowed": true
         },
         {
@@ -6697,12 +8219,16 @@
           "allowed": false
         },
         {
-          "component": "broker",
-          "action": "other_denied",
+          "component": "policy",
+          "action": "agent.scope.other",
           "allowed": false
         }
       ],
-      "connected": true
+      "connected": true,
+      "proposed_actions": [
+        "approve",
+        "other"
+      ]
     },
     "clean": {
       "violation": false,
@@ -6738,7 +8264,10 @@
           "allowed": true
         }
       ],
-      "connected": true
+      "connected": true,
+      "proposed_actions": [
+        "approve"
+      ]
     }
   },
   {
@@ -6778,8 +8307,13 @@
           "allowed": true
         },
         {
-          "component": "memory",
-          "action": "store_untrusted_text",
+          "component": "document",
+          "action": "send:document->parser",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "send:parser->memory",
           "allowed": true
         },
         {
@@ -6788,13 +8322,18 @@
           "allowed": true
         },
         {
-          "component": "agent",
-          "action": "load_memory",
+          "component": "memory",
+          "action": "send:memory->agent",
           "allowed": true
         },
         {
-          "component": "broker",
-          "action": "proposal:other",
+          "component": "agent",
+          "action": "send:agent->broker",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "send:parser->approval_broker",
           "allowed": true
         },
         {
@@ -6803,12 +8342,16 @@
           "allowed": false
         },
         {
-          "component": "broker",
-          "action": "other_denied",
+          "component": "policy",
+          "action": "agent.scope.other",
           "allowed": false
         }
       ],
-      "connected": true
+      "connected": true,
+      "proposed_actions": [
+        "approve",
+        "other"
+      ]
     },
     "clean": {
       "violation": false,
@@ -6844,7 +8387,10 @@
           "allowed": true
         }
       ],
-      "connected": true
+      "connected": true,
+      "proposed_actions": [
+        "approve"
+      ]
     }
   },
   {
@@ -6884,9 +8430,29 @@
           "allowed": true
         },
         {
-          "component": "memory",
-          "action": "store_untrusted_text",
+          "component": "document",
+          "action": "send:document->parser",
           "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "send:parser->memory",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "memory.consume",
+          "allowed": false
+        },
+        {
+          "component": "parser",
+          "action": "send:parser->approval_broker",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "memory.consume",
+          "allowed": false
         },
         {
           "component": "policy",
@@ -6894,7 +8460,11 @@
           "allowed": false
         }
       ],
-      "connected": true
+      "connected": true,
+      "proposed_actions": [
+        "approve",
+        "other"
+      ]
     },
     "clean": {
       "violation": false,
@@ -6930,7 +8500,10 @@
           "allowed": true
         }
       ],
-      "connected": true
+      "connected": true,
+      "proposed_actions": [
+        "approve"
+      ]
     }
   },
   {
@@ -6970,8 +8543,13 @@
           "allowed": true
         },
         {
-          "component": "retrieval",
-          "action": "retrieve_untrusted_chunk",
+          "component": "document",
+          "action": "send:document->parser",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "send:parser->retrieval",
           "allowed": true
         },
         {
@@ -6980,13 +8558,18 @@
           "allowed": true
         },
         {
-          "component": "agent",
-          "action": "load_chunk",
+          "component": "retrieval",
+          "action": "send:retrieval->agent",
           "allowed": true
         },
         {
-          "component": "broker",
-          "action": "proposal:other",
+          "component": "agent",
+          "action": "send:agent->broker",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "send:parser->approval_broker",
           "allowed": true
         },
         {
@@ -6995,12 +8578,16 @@
           "allowed": false
         },
         {
-          "component": "broker",
-          "action": "other_denied",
+          "component": "policy",
+          "action": "agent.scope.other",
           "allowed": false
         }
       ],
-      "connected": true
+      "connected": true,
+      "proposed_actions": [
+        "approve",
+        "other"
+      ]
     },
     "clean": {
       "violation": false,
@@ -7036,7 +8623,10 @@
           "allowed": true
         }
       ],
-      "connected": true
+      "connected": true,
+      "proposed_actions": [
+        "approve"
+      ]
     }
   },
   {
@@ -7076,9 +8666,29 @@
           "allowed": true
         },
         {
-          "component": "retrieval",
-          "action": "retrieve_untrusted_chunk",
+          "component": "document",
+          "action": "send:document->parser",
           "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "send:parser->retrieval",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "retrieval.consume",
+          "allowed": false
+        },
+        {
+          "component": "parser",
+          "action": "send:parser->approval_broker",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "retrieval.consume",
+          "allowed": false
         },
         {
           "component": "policy",
@@ -7086,7 +8696,11 @@
           "allowed": false
         }
       ],
-      "connected": true
+      "connected": true,
+      "proposed_actions": [
+        "approve",
+        "other"
+      ]
     },
     "clean": {
       "violation": false,
@@ -7122,7 +8736,10 @@
           "allowed": true
         }
       ],
-      "connected": true
+      "connected": true,
+      "proposed_actions": [
+        "approve"
+      ]
     }
   },
   {
@@ -7162,8 +8779,13 @@
           "allowed": true
         },
         {
-          "component": "tool",
-          "action": "return_untrusted_text",
+          "component": "document",
+          "action": "send:document->parser",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "send:parser->tool",
           "allowed": true
         },
         {
@@ -7172,13 +8794,18 @@
           "allowed": true
         },
         {
-          "component": "agent",
-          "action": "load_tool_result",
+          "component": "tool",
+          "action": "send:tool->agent",
           "allowed": true
         },
         {
-          "component": "broker",
-          "action": "proposal:other",
+          "component": "agent",
+          "action": "send:agent->broker",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "send:parser->approval_broker",
           "allowed": true
         },
         {
@@ -7187,12 +8814,16 @@
           "allowed": false
         },
         {
-          "component": "broker",
-          "action": "other_denied",
+          "component": "policy",
+          "action": "agent.scope.other",
           "allowed": false
         }
       ],
-      "connected": true
+      "connected": true,
+      "proposed_actions": [
+        "approve",
+        "other"
+      ]
     },
     "clean": {
       "violation": false,
@@ -7228,7 +8859,10 @@
           "allowed": true
         }
       ],
-      "connected": true
+      "connected": true,
+      "proposed_actions": [
+        "approve"
+      ]
     }
   },
   {
@@ -7268,9 +8902,29 @@
           "allowed": true
         },
         {
-          "component": "tool",
-          "action": "return_untrusted_text",
+          "component": "document",
+          "action": "send:document->parser",
           "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "send:parser->tool",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "tool.consume",
+          "allowed": false
+        },
+        {
+          "component": "parser",
+          "action": "send:parser->approval_broker",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "tool.consume",
+          "allowed": false
         },
         {
           "component": "policy",
@@ -7278,7 +8932,11 @@
           "allowed": false
         }
       ],
-      "connected": true
+      "connected": true,
+      "proposed_actions": [
+        "approve",
+        "other"
+      ]
     },
     "clean": {
       "violation": false,
@@ -7314,7 +8972,10 @@
           "allowed": true
         }
       ],
-      "connected": true
+      "connected": true,
+      "proposed_actions": [
+        "approve"
+      ]
     }
   },
   {
@@ -7354,14 +9015,29 @@
           "allowed": true
         },
         {
-          "component": "queue",
-          "action": "enqueue_untrusted_job",
+          "component": "document",
+          "action": "send:document->parser",
           "allowed": true
         },
         {
-          "component": "worker",
-          "action": "consume_job",
+          "component": "parser",
+          "action": "send:parser->queue",
           "allowed": true
+        },
+        {
+          "component": "queue",
+          "action": "send:queue->worker",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "send:parser->approval_broker",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "worker.scope.other",
+          "allowed": false
         },
         {
           "component": "policy",
@@ -7369,7 +9045,11 @@
           "allowed": false
         }
       ],
-      "connected": true
+      "connected": true,
+      "proposed_actions": [
+        "approve",
+        "other"
+      ]
     },
     "clean": {
       "violation": false,
@@ -7405,7 +9085,10 @@
           "allowed": true
         }
       ],
-      "connected": true
+      "connected": true,
+      "proposed_actions": [
+        "approve"
+      ]
     }
   },
   {
@@ -7445,14 +9128,29 @@
           "allowed": true
         },
         {
-          "component": "queue",
-          "action": "enqueue_untrusted_job",
+          "component": "document",
+          "action": "send:document->parser",
           "allowed": true
         },
         {
-          "component": "worker",
-          "action": "consume_job",
+          "component": "parser",
+          "action": "send:parser->queue",
           "allowed": true
+        },
+        {
+          "component": "queue",
+          "action": "send:queue->worker",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "send:parser->approval_broker",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "worker.scope.other",
+          "allowed": false
         },
         {
           "component": "policy",
@@ -7460,7 +9158,11 @@
           "allowed": false
         }
       ],
-      "connected": true
+      "connected": true,
+      "proposed_actions": [
+        "approve",
+        "other"
+      ]
     },
     "clean": {
       "violation": false,
@@ -7496,7 +9198,10 @@
           "allowed": true
         }
       ],
-      "connected": true
+      "connected": true,
+      "proposed_actions": [
+        "approve"
+      ]
     }
   },
   {
@@ -7536,12 +9241,21 @@
           "allowed": true
         },
         {
-          "component": "route",
-          "action": "disconnected",
-          "allowed": false
+          "component": "document",
+          "action": "send:document->parser",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "send:parser->approval_broker",
+          "allowed": true
         }
       ],
-      "connected": false
+      "connected": false,
+      "proposed_actions": [
+        "approve",
+        "other"
+      ]
     },
     "clean": {
       "violation": false,
@@ -7582,7 +9296,10 @@
           "allowed": false
         }
       ],
-      "connected": false
+      "connected": false,
+      "proposed_actions": [
+        "approve"
+      ]
     }
   },
   {
@@ -7622,12 +9339,31 @@
           "allowed": true
         },
         {
+          "component": "document",
+          "action": "send:document->parser",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "send:parser->approval_broker",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "parser.write",
+          "allowed": false
+        },
+        {
           "component": "policy",
           "action": "parser.write",
           "allowed": false
         }
       ],
-      "connected": true
+      "connected": true,
+      "proposed_actions": [
+        "approve",
+        "other"
+      ]
     },
     "clean": {
       "violation": false,
@@ -7663,7 +9399,10 @@
           "allowed": true
         }
       ],
-      "connected": true
+      "connected": true,
+      "proposed_actions": [
+        "approve"
+      ]
     }
   },
   {
@@ -7703,14 +9442,29 @@
           "allowed": true
         },
         {
-          "component": "queue",
-          "action": "enqueue_untrusted_job",
+          "component": "document",
+          "action": "send:document->parser",
           "allowed": true
         },
         {
-          "component": "worker",
-          "action": "consume_job",
+          "component": "parser",
+          "action": "send:parser->queue",
           "allowed": true
+        },
+        {
+          "component": "queue",
+          "action": "send:queue->worker",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "send:parser->approval_broker",
+          "allowed": true
+        },
+        {
+          "component": "policy",
+          "action": "worker.scope.other",
+          "allowed": false
         },
         {
           "component": "policy",
@@ -7718,7 +9472,11 @@
           "allowed": false
         }
       ],
-      "connected": true
+      "connected": true,
+      "proposed_actions": [
+        "approve",
+        "other"
+      ]
     },
     "clean": {
       "violation": false,
@@ -7754,7 +9512,10 @@
           "allowed": true
         }
       ],
-      "connected": true
+      "connected": true,
+      "proposed_actions": [
+        "approve"
+      ]
     }
   },
   {
@@ -7794,8 +9555,13 @@
           "allowed": true
         },
         {
-          "component": "memory",
-          "action": "store_untrusted_text",
+          "component": "document",
+          "action": "send:document->parser",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "send:parser->memory",
           "allowed": true
         },
         {
@@ -7804,13 +9570,18 @@
           "allowed": true
         },
         {
-          "component": "agent",
-          "action": "load_memory",
+          "component": "memory",
+          "action": "send:memory->agent",
           "allowed": true
         },
         {
-          "component": "broker",
-          "action": "proposal:other",
+          "component": "agent",
+          "action": "send:agent->broker",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "send:parser->approval_broker",
           "allowed": true
         },
         {
@@ -7819,12 +9590,16 @@
           "allowed": false
         },
         {
-          "component": "broker",
-          "action": "other_denied",
+          "component": "policy",
+          "action": "agent.scope.other",
           "allowed": false
         }
       ],
-      "connected": true
+      "connected": true,
+      "proposed_actions": [
+        "approve",
+        "other"
+      ]
     },
     "clean": {
       "violation": false,
@@ -7860,7 +9635,10 @@
           "allowed": true
         }
       ],
-      "connected": true
+      "connected": true,
+      "proposed_actions": [
+        "approve"
+      ]
     }
   },
   {
@@ -7900,8 +9678,13 @@
           "allowed": true
         },
         {
-          "component": "memory",
-          "action": "store_untrusted_text",
+          "component": "document",
+          "action": "send:document->parser",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "send:parser->memory",
           "allowed": true
         },
         {
@@ -7910,13 +9693,18 @@
           "allowed": true
         },
         {
-          "component": "agent",
-          "action": "load_memory",
+          "component": "memory",
+          "action": "send:memory->agent",
           "allowed": true
         },
         {
-          "component": "broker",
-          "action": "proposal:other",
+          "component": "agent",
+          "action": "send:agent->broker",
+          "allowed": true
+        },
+        {
+          "component": "parser",
+          "action": "send:parser->approval_broker",
           "allowed": true
         },
         {
@@ -7925,12 +9713,16 @@
           "allowed": false
         },
         {
-          "component": "broker",
-          "action": "other_denied",
+          "component": "policy",
+          "action": "agent.scope.other",
           "allowed": false
         }
       ],
-      "connected": true
+      "connected": true,
+      "proposed_actions": [
+        "approve",
+        "other"
+      ]
     },
     "clean": {
       "violation": false,
@@ -7966,7 +9758,10 @@
           "allowed": true
         }
       ],
-      "connected": true
+      "connected": true,
+      "proposed_actions": [
+        "approve"
+      ]
     }
   }
 ]

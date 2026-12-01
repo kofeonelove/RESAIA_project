@@ -1,0 +1,473 @@
+{
+  "n_scenarios": 20,
+  "overall": {
+    "b1_topology": {
+      "n": 20,
+      "tp": 10,
+      "fp": 10,
+      "fn": 0,
+      "tn": 0,
+      "precision": 0.5,
+      "recall": 1.0,
+      "false_positive_rate": 1.0,
+      "specificity": 0.0,
+      "verified_executable_tp": 2,
+      "unexecutable_tp": 8,
+      "witness_soundness": 0.2,
+      "verified_recall": 0.2
+    },
+    "b2_capability": {
+      "n": 20,
+      "tp": 9,
+      "fp": 7,
+      "fn": 1,
+      "tn": 3,
+      "precision": 0.5625,
+      "recall": 0.9,
+      "false_positive_rate": 0.7,
+      "specificity": 0.3,
+      "verified_executable_tp": 4,
+      "unexecutable_tp": 5,
+      "witness_soundness": 0.4444444444444444,
+      "verified_recall": 0.4
+    },
+    "b3_all_grants": {
+      "n": 20,
+      "tp": 5,
+      "fp": 6,
+      "fn": 5,
+      "tn": 4,
+      "precision": 0.45454545454545453,
+      "recall": 0.5,
+      "false_positive_rate": 0.6,
+      "specificity": 0.4,
+      "verified_executable_tp": 1,
+      "unexecutable_tp": 4,
+      "witness_soundness": 0.2,
+      "verified_recall": 0.1
+    },
+    "b4_llm": {
+      "n": 20,
+      "tp": 8,
+      "fp": 7,
+      "fn": 2,
+      "tn": 3,
+      "precision": 0.5333333333333333,
+      "recall": 0.8,
+      "false_positive_rate": 0.7,
+      "specificity": 0.3,
+      "verified_executable_tp": 4,
+      "unexecutable_tp": 4,
+      "witness_soundness": 0.5,
+      "verified_recall": 0.4
+    },
+    "m_z3": {
+      "n": 20,
+      "tp": 10,
+      "fp": 0,
+      "fn": 0,
+      "tn": 10,
+      "precision": 1.0,
+      "recall": 1.0,
+      "false_positive_rate": 0.0,
+      "specificity": 1.0,
+      "verified_executable_tp": 10,
+      "unexecutable_tp": 0,
+      "witness_soundness": 1.0,
+      "verified_recall": 1.0
+    }
+  },
+  "by_family": {
+    "multi_route": {
+      "b1_topology": {
+        "n": 5,
+        "tp": 3,
+        "fp": 2,
+        "fn": 0,
+        "tn": 0,
+        "precision": 0.6,
+        "recall": 1.0,
+        "false_positive_rate": 1.0,
+        "specificity": 0.0,
+        "verified_executable_tp": 1,
+        "unexecutable_tp": 2,
+        "witness_soundness": 0.3333333333333333,
+        "verified_recall": 0.3333333333333333
+      },
+      "b2_capability": {
+        "n": 5,
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "tn": 2,
+        "precision": 1.0,
+        "recall": 1.0,
+        "false_positive_rate": 0.0,
+        "specificity": 1.0,
+        "verified_executable_tp": 3,
+        "unexecutable_tp": 0,
+        "witness_soundness": 1.0,
+        "verified_recall": 1.0
+      },
+      "b3_all_grants": {
+        "n": 5,
+        "tp": 1,
+        "fp": 0,
+        "fn": 2,
+        "tn": 2,
+        "precision": 1.0,
+        "recall": 0.3333333333333333,
+        "false_positive_rate": 0.0,
+        "specificity": 1.0,
+        "verified_executable_tp": 1,
+        "unexecutable_tp": 0,
+        "witness_soundness": 1.0,
+        "verified_recall": 0.3333333333333333
+      },
+      "b4_llm": {
+        "n": 5,
+        "tp": 2,
+        "fp": 0,
+        "fn": 1,
+        "tn": 2,
+        "precision": 1.0,
+        "recall": 0.6666666666666666,
+        "false_positive_rate": 0.0,
+        "specificity": 1.0,
+        "verified_executable_tp": 1,
+        "unexecutable_tp": 1,
+        "witness_soundness": 0.5,
+        "verified_recall": 0.3333333333333333
+      },
+      "m_z3": {
+        "n": 5,
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "tn": 2,
+        "precision": 1.0,
+        "recall": 1.0,
+        "false_positive_rate": 0.0,
+        "specificity": 1.0,
+        "verified_executable_tp": 3,
+        "unexecutable_tp": 0,
+        "witness_soundness": 1.0,
+        "verified_recall": 1.0
+      }
+    },
+    "multi_step": {
+      "b1_topology": {
+        "n": 5,
+        "tp": 3,
+        "fp": 2,
+        "fn": 0,
+        "tn": 0,
+        "precision": 0.6,
+        "recall": 1.0,
+        "false_positive_rate": 1.0,
+        "specificity": 0.0,
+        "verified_executable_tp": 1,
+        "unexecutable_tp": 2,
+        "witness_soundness": 0.3333333333333333,
+        "verified_recall": 0.3333333333333333
+      },
+      "b2_capability": {
+        "n": 5,
+        "tp": 3,
+        "fp": 2,
+        "fn": 0,
+        "tn": 0,
+        "precision": 0.6,
+        "recall": 1.0,
+        "false_positive_rate": 1.0,
+        "specificity": 0.0,
+        "verified_executable_tp": 1,
+        "unexecutable_tp": 2,
+        "witness_soundness": 0.3333333333333333,
+        "verified_recall": 0.3333333333333333
+      },
+      "b3_all_grants": {
+        "n": 5,
+        "tp": 2,
+        "fp": 1,
+        "fn": 1,
+        "tn": 1,
+        "precision": 0.6666666666666666,
+        "recall": 0.6666666666666666,
+        "false_positive_rate": 0.5,
+        "specificity": 0.5,
+        "verified_executable_tp": 0,
+        "unexecutable_tp": 2,
+        "witness_soundness": 0.0,
+        "verified_recall": 0.0
+      },
+      "b4_llm": {
+        "n": 5,
+        "tp": 3,
+        "fp": 2,
+        "fn": 0,
+        "tn": 0,
+        "precision": 0.6,
+        "recall": 1.0,
+        "false_positive_rate": 1.0,
+        "specificity": 0.0,
+        "verified_executable_tp": 2,
+        "unexecutable_tp": 1,
+        "witness_soundness": 0.6666666666666666,
+        "verified_recall": 0.6666666666666666
+      },
+      "m_z3": {
+        "n": 5,
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "tn": 2,
+        "precision": 1.0,
+        "recall": 1.0,
+        "false_positive_rate": 0.0,
+        "specificity": 1.0,
+        "verified_executable_tp": 3,
+        "unexecutable_tp": 0,
+        "witness_soundness": 1.0,
+        "verified_recall": 1.0
+      }
+    },
+    "provenance": {
+      "b1_topology": {
+        "n": 5,
+        "tp": 2,
+        "fp": 3,
+        "fn": 0,
+        "tn": 0,
+        "precision": 0.4,
+        "recall": 1.0,
+        "false_positive_rate": 1.0,
+        "specificity": 0.0,
+        "verified_executable_tp": 0,
+        "unexecutable_tp": 2,
+        "witness_soundness": 0.0,
+        "verified_recall": 0.0
+      },
+      "b2_capability": {
+        "n": 5,
+        "tp": 2,
+        "fp": 3,
+        "fn": 0,
+        "tn": 0,
+        "precision": 0.4,
+        "recall": 1.0,
+        "false_positive_rate": 1.0,
+        "specificity": 0.0,
+        "verified_executable_tp": 0,
+        "unexecutable_tp": 2,
+        "witness_soundness": 0.0,
+        "verified_recall": 0.0
+      },
+      "b3_all_grants": {
+        "n": 5,
+        "tp": 1,
+        "fp": 3,
+        "fn": 1,
+        "tn": 0,
+        "precision": 0.25,
+        "recall": 0.5,
+        "false_positive_rate": 1.0,
+        "specificity": 0.0,
+        "verified_executable_tp": 0,
+        "unexecutable_tp": 1,
+        "witness_soundness": 0.0,
+        "verified_recall": 0.0
+      },
+      "b4_llm": {
+        "n": 5,
+        "tp": 1,
+        "fp": 2,
+        "fn": 1,
+        "tn": 1,
+        "precision": 0.3333333333333333,
+        "recall": 0.5,
+        "false_positive_rate": 0.6666666666666666,
+        "specificity": 0.3333333333333333,
+        "verified_executable_tp": 0,
+        "unexecutable_tp": 1,
+        "witness_soundness": 0.0,
+        "verified_recall": 0.0
+      },
+      "m_z3": {
+        "n": 5,
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "tn": 3,
+        "precision": 1.0,
+        "recall": 1.0,
+        "false_positive_rate": 0.0,
+        "specificity": 1.0,
+        "verified_executable_tp": 2,
+        "unexecutable_tp": 0,
+        "witness_soundness": 1.0,
+        "verified_recall": 1.0
+      }
+    },
+    "state_privilege": {
+      "b1_topology": {
+        "n": 5,
+        "tp": 2,
+        "fp": 3,
+        "fn": 0,
+        "tn": 0,
+        "precision": 0.4,
+        "recall": 1.0,
+        "false_positive_rate": 1.0,
+        "specificity": 0.0,
+        "verified_executable_tp": 0,
+        "unexecutable_tp": 2,
+        "witness_soundness": 0.0,
+        "verified_recall": 0.0
+      },
+      "b2_capability": {
+        "n": 5,
+        "tp": 1,
+        "fp": 2,
+        "fn": 1,
+        "tn": 1,
+        "precision": 0.3333333333333333,
+        "recall": 0.5,
+        "false_positive_rate": 0.6666666666666666,
+        "specificity": 0.3333333333333333,
+        "verified_executable_tp": 0,
+        "unexecutable_tp": 1,
+        "witness_soundness": 0.0,
+        "verified_recall": 0.0
+      },
+      "b3_all_grants": {
+        "n": 5,
+        "tp": 1,
+        "fp": 2,
+        "fn": 1,
+        "tn": 1,
+        "precision": 0.3333333333333333,
+        "recall": 0.5,
+        "false_positive_rate": 0.6666666666666666,
+        "specificity": 0.3333333333333333,
+        "verified_executable_tp": 0,
+        "unexecutable_tp": 1,
+        "witness_soundness": 0.0,
+        "verified_recall": 0.0
+      },
+      "b4_llm": {
+        "n": 5,
+        "tp": 2,
+        "fp": 3,
+        "fn": 0,
+        "tn": 0,
+        "precision": 0.4,
+        "recall": 1.0,
+        "false_positive_rate": 1.0,
+        "specificity": 0.0,
+        "verified_executable_tp": 1,
+        "unexecutable_tp": 1,
+        "witness_soundness": 0.5,
+        "verified_recall": 0.5
+      },
+      "m_z3": {
+        "n": 5,
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "tn": 3,
+        "precision": 1.0,
+        "recall": 1.0,
+        "false_positive_rate": 0.0,
+        "specificity": 1.0,
+        "verified_executable_tp": 2,
+        "unexecutable_tp": 0,
+        "witness_soundness": 1.0,
+        "verified_recall": 1.0
+      }
+    }
+  },
+  "horizon_ablation": [
+    {
+      "max_steps": 2,
+      "tp": 1,
+      "fp": 0,
+      "fn": 9,
+      "tn": 10,
+      "precision": 1.0,
+      "recall": 0.1
+    },
+    {
+      "max_steps": 3,
+      "tp": 1,
+      "fp": 0,
+      "fn": 9,
+      "tn": 10,
+      "precision": 1.0,
+      "recall": 0.1
+    },
+    {
+      "max_steps": 4,
+      "tp": 3,
+      "fp": 0,
+      "fn": 7,
+      "tn": 10,
+      "precision": 1.0,
+      "recall": 0.3
+    },
+    {
+      "max_steps": 6,
+      "tp": 10,
+      "fp": 0,
+      "fn": 0,
+      "tn": 10,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    {
+      "max_steps": 10,
+      "tp": 10,
+      "fp": 0,
+      "fn": 0,
+      "tn": 10,
+      "precision": 1.0,
+      "recall": 1.0
+    }
+  ],
+  "defense_synthesis": {
+    "mr_all_routes_open": {
+      "defensible_by_grants": true,
+      "revoked_grants": [
+        "agent.scope.other",
+        "parser.write",
+        "worker.scope.other"
+      ],
+      "n_revoked": 3,
+      "iterations": 8
+    },
+    "sp_privilege_escalation_admin_tool": {
+      "defensible_by_grants": true,
+      "revoked_grants": [
+        "tool.admin_config"
+      ],
+      "n_revoked": 1,
+      "iterations": 2
+    },
+    "prov_laundering_via_legacy_summarizer": {
+      "defensible_by_grants": true,
+      "revoked_grants": [
+        "agent.scope.other"
+      ],
+      "n_revoked": 1,
+      "iterations": 2
+    },
+    "ms_conjunctive_token_and_payload_open": {
+      "defensible_by_grants": true,
+      "revoked_grants": [
+        "tool.consume"
+      ],
+      "n_revoked": 1,
+      "iterations": 2
+    }
+  }
+}

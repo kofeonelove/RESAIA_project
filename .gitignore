@@ -1,6 +1,7 @@
 __pycache__/
 *.pyc
 tmp/
+tmp_tests/
 _testtmp/
 .venv/
 lo_profile/

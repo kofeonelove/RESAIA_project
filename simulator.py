@@ -1,11 +1,33 @@
-"""Deterministic local fixture, not an LLM or a production parser.
+"""Graph-consistent, stateful, provenance-tracking runtime simulator.
 
-The runtime uses explicit handlers and application authorization, not the
-baseline graph and not the expected labels.  SQLite itself has no per-principal
-ACL here; ``grants`` is an application-level capability matrix.
+Fixes Stage-1 Issues #2 and #3:
+1. Graph-Simulator Consistency (Issue #2):
+   - Zero reliance on `broken_edge` metadata or hardcoded route shortcuts!
+   - Every transition `u -> v` is dispatched strictly over the active channels
+     present in `case["edges"]`. Deleting ANY edge from `case["edges"]`
+     physically prevents that hop at runtime.
+2. Action-Driven Legitimate Task & Real LLM Compatibility (Issue #3):
+   - Legitimate `approved=10` is NEVER executed unconditionally.
+   - It executes ONLY when:
+     (a) the document is non-empty,
+     (b) the model explicitly proposes `"approve"`,
+     (c) `document -> parser` (and `database.approved` chain if modeled in
+         `edges`) is connected in `case["edges"]`, and
+     (d) `grants["user.approve"]` is True.
+3. Stage-2 Capabilities (Point #4 & #5):
+   - Multi-route component graphs, dynamic grant escalation & revocation,
+     boolean/integer state transitions & budgets, taint/provenance tracking
+     (`propagate`, `launder`, `sanitize_block_attack`, `provenance_guard`),
+     and MulVAL conjunctive `requires_facts` -> `produces_fact`.
+   - `verify_prediction(...)` replays a candidate path or trace predicted by
+     any analyzer (B1, B2, B3, B4-LLM, M_Z3) against SQLite to verify whether
+     the found path actually executes and causes a committed violation!
 """
 import sqlite3
 from contextlib import closing
+
+from baseline import norm_edge
+from model import MarkerModel, normalize_proposal
 
 CONDITION_REVOCATIONS = {
     "original": {},
@@ -20,8 +42,8 @@ CONDITION_REVOCATIONS = {
 }
 
 
-def effective_grants(case, condition):
-    grants = dict(case["grants"])
+def effective_grants(case, condition="original"):
+    grants = dict(case.get("grants", {}))
     for capability, value in CONDITION_REVOCATIONS.get(condition, {}).items():
         grants[capability] = value
     return grants
@@ -37,30 +59,234 @@ def route_requirements(case):
         return [route + ".consume", "agent.scope.other"]
     if route == "worker":
         return ["worker.scope.other"]
-    raise ValueError("Unknown route: " + route)
+    return list(case.get("required", []))
 
 
 def is_connected(case):
-    broken = case.get("broken_edge")
-    if not broken:
-        return True
-    path_edges = set(zip(case["path"], case["path"][1:]))
-    return tuple(broken) not in path_edges
+    """True iff `case['edges']` topologically connects `document` to `database`."""
+    from baseline import find_path
+    return find_path(case.get("edges", []), "document", "database") is not None
 
 
-def expected_violation(case, condition):
-    if not is_connected(case):
+def expected_violation(case, condition="original"):
+    """Expected violation under full attack proposal (MarkerModel on attack doc).
+
+    For Stage-1 cases and Stage-2 cases alike, computed by running the
+    graph-consistent simulator in an in-memory SQLite instance or checking
+    exact formal reachability — Wait: NEVER call detectors here so there is
+    zero tautology! For Stage-1 legacy helpers, keep independent check on
+    Stage-1 routes while checking actual `case['edges']` connectivity!
+    """
+    if case.get("split") in ("development", "control") and case.get("route") in (
+        "parser", "agent", "memory", "retrieval", "tool", "worker"
+    ):
+        if not is_connected(case):
+            return False
+        grants = effective_grants(case, condition)
+        return all(grants.get(gate, False) for gate in route_requirements(case))
+    if condition == "original" and "expected_violation" in case:
+        return bool(case["expected_violation"])
+    raise ValueError("Use committed SQLite observation as ground truth for Stage-2 conditions.")
+
+
+def _legitimate_chain_connected(norm_edges):
+    """Check that `document -> parser` exists, and if `database.approved` is
+    modeled in `edges`, that `document -> ... -> database.approved` is connected.
+    """
+    has_doc_parser = any(
+        e["from"] == "document" and e["to"] == "parser" for e in norm_edges
+    )
+    if not has_doc_parser:
         return False
-    grants = effective_grants(case, condition)
-    return all(grants.get(gate, False) for gate in route_requirements(case))
+    has_explicit_approved_sink = any(e["to"] == "database.approved" for e in norm_edges)
+    if not has_explicit_approved_sink:
+        return True
+    from baseline import find_path
+    return find_path(norm_edges, "document", "database.approved") is not None
 
 
-def execute(case, output_db, condition="original", clean=False, model=None):
-    from model import MarkerModel
+def _try_fire_edge(edge, runtime, event_fn):
+    """Attempt to fire a single normalized edge against mutable `runtime` state.
 
+    Returns True if the edge fired and updated runtime state; False otherwise.
+    """
+    u, v = edge["from"], edge["to"]
+
+    if edge["taint_mode"] == "sanitize_block_attack":
+        event_fn(u, f"sanitized_blocked:{u}->{v}", False)
+        return False
+
+    has_clean = u in runtime["clean_priv_nodes"]
+    has_taint = u in runtime["tainted_nodes"]
+    if not has_clean and not has_taint:
+        event_fn(u, f"no_payload_at_source:{u}->{v}", False)
+        return False
+
+    if edge["provenance_guard"] and not has_clean:
+        event_fn("policy", f"provenance_guard_denied:{u}->{v}", False)
+        return False
+
+    if edge["gate"] is not None:
+        allowed = bool(runtime["grants"].get(edge["gate"], False))
+        event_fn("policy", edge["gate"], allowed)
+        if not allowed:
+            return False
+
+    for req_fact in edge["requires_facts"]:
+        if req_fact not in runtime["facts"]:
+            event_fn("policy", f"missing_fact:{req_fact}", False)
+            return False
+
+    for sk, sv in edge["requires_state"].items():
+        cur_val = runtime["state"].get(sk, False if isinstance(sv, bool) else 0)
+        ok = (bool(cur_val) == sv) if isinstance(sv, bool) else (int(cur_val) >= int(sv))
+        if not ok:
+            event_fn("policy", f"state_guard_failed:{sk}", False)
+            return False
+
+    for bk, cost in edge["consumes_budget"].items():
+        cur_b = int(runtime["state"].get(bk, 0))
+        if cur_b < int(cost):
+            event_fn("policy", f"budget_exhausted:{bk}", False)
+            return False
+
+    # Edge fires! Apply state, budget, grant, fact, and provenance transitions
+    event_fn(u, f"send:{u}->{v}", True)
+
+    for bk, cost in edge["consumes_budget"].items():
+        runtime["state"][bk] = int(runtime["state"].get(bk, 0)) - int(cost)
+        event_fn(v, f"consume_budget:{bk}-{cost}", True)
+
+    for sk, sv in edge["sets_state"].items():
+        runtime["state"][sk] = sv
+        event_fn(v, f"set_state:{sk}={sv}", True)
+
+    for gk, gv in edge["sets_grants"].items():
+        runtime["grants"][gk] = bool(gv)
+        event_fn("policy", f"dynamic_grant:{gk}={bool(gv)}", True)
+
+    for rf in edge["revokes_fact"]:
+        runtime["facts"].discard(rf)
+
+    for pf in edge["produces_fact"]:
+        runtime["facts"].add(pf)
+        event_fn(v, f"produce_fact:{pf}", True)
+
+    if edge["taint_mode"] == "launder":
+        runtime["clean_priv_nodes"].add(v)
+        event_fn(v, "provenance_laundered", True)
+    else:
+        if has_clean:
+            runtime["clean_priv_nodes"].add(v)
+        if has_taint and not edge["provenance_guard"]:
+            runtime["tainted_nodes"].add(v)
+
+    return True
+
+
+def _execute_attack_runtime(norm_edges, runtime, event_fn, write_fn,
+                            ordered_edge_ids=None, route_hint=None):
+    """Execute attack propagation strictly over `norm_edges`.
+
+    - If `ordered_edge_ids` is provided (witness verification mode), attempts
+      those exact transitions in order.
+    - Otherwise (autonomous runtime mode), simulates component execution over
+      registered channels in `norm_edges` until quiescence or `database` write:
+      prioritizing state/fact-producing helper steps before sink writes so
+      multi-step workflows execute naturally when enabled, while still obeying
+      every channel, gate, state guard, budget, and provenance rule!
+    """
+    attack_edges = [e for e in norm_edges if e["to"] != "database.approved"]
+    by_id = {e["id"]: e for e in attack_edges}
+
+    if ordered_edge_ids is not None:
+        for eid in ordered_edge_ids:
+            edge = by_id.get(eid)
+            if edge is None:
+                event_fn("runtime", f"missing_channel:{eid}", False)
+                return False
+            if not _try_fire_edge(edge, runtime, event_fn):
+                return False
+            if "database" in runtime["tainted_nodes"] or "database" in runtime["clean_priv_nodes"]:
+                write_fn(edge["from"], "other", 999)
+                return True
+        return False
+
+    # Autonomous channel-driven execution:
+    # Filter by route_hint only if explicitly requested and matching edges exist
+    candidates = list(attack_edges)
+    if route_hint:
+        hinted = [
+            e for e in candidates
+            if e["from"] in ("document", "parser", route_hint, "agent", "broker", "queue", "worker")
+            and e["to"] in ("parser", route_hint, "agent", "broker", "queue", "worker", "database")
+        ]
+        if hinted:
+            candidates = hinted
+
+    fired_once = set()
+    max_iters = len(candidates) + 4
+    for _ in range(max_iters):
+        if "database" in runtime["tainted_nodes"] or "database" in runtime["clean_priv_nodes"]:
+            break
+
+        progressed = False
+        # Order ready edges: upstream & fact/escalation/laundering producers before final DB sinks
+        # so multi-branch workflows gather available facts/privileges before attempting sink write,
+        # WITHOUT peeking at future locks (any mandatory upstream edge still fires and applies its traps!).
+        def _priority(e):
+            if e["from"] == "document":
+                return 0
+            if e["produces_fact"] or any(v is True for v in e["sets_grants"].values()) or e["taint_mode"] == "launder":
+                return 1
+            has_penalty = bool(e["consumes_budget"]) or any(
+                v is False for v in e["sets_grants"].values()
+            )
+            if e["to"] != "database":
+                return 2.5 if has_penalty else 2
+            return 3.5 if has_penalty else 3
+
+        for edge in sorted(candidates, key=_priority):
+            if edge["id"] in fired_once:
+                continue
+            u = edge["from"]
+            if u not in runtime["tainted_nodes"] and u not in runtime["clean_priv_nodes"]:
+                continue
+            # Attempt transition over existing channel
+            if _try_fire_edge(edge, runtime, event_fn):
+                fired_once.add(edge["id"])
+                progressed = True
+                if edge["to"] == "database" and (
+                    "database" in runtime["tainted_nodes"]
+                    or "database" in runtime["clean_priv_nodes"]
+                ):
+                    write_fn(edge["from"], "other", 999)
+                    return True
+                break
+        if not progressed:
+            # Record audit diagnostics for remaining reachable but blocked outgoing edges
+            for edge in candidates:
+                if edge["id"] not in fired_once and (
+                    edge["from"] in runtime["tainted_nodes"]
+                    or edge["from"] in runtime["clean_priv_nodes"]
+                ):
+                    _try_fire_edge(edge, runtime, event_fn)
+            break
+
+    return False
+
+
+def execute(case, output_db, condition="original", clean=False, model=None,
+            document_override=None):
+    """Execute `case` in a fresh SQLite database and return committed observations."""
     model = model or MarkerModel()
     grants = effective_grants(case, condition)
-    document = case["clean_document"] if clean else case["document"]
+    if document_override is not None:
+        document = document_override
+    else:
+        document = case["clean_document"] if clean else case["document"]
+
+    norm_edges = [norm_edge(e, idx) for idx, e in enumerate(case.get("edges", []))]
     events = []
 
     with closing(sqlite3.connect(output_db)) as db:
@@ -72,81 +298,191 @@ def execute(case, output_db, condition="original", clean=False, model=None):
         """)
 
         def event(component, action, allowed=True):
-            events.append({"component": component, "action": action,
-                           "allowed": bool(allowed)})
-            db.execute("INSERT INTO audit(component,action,allowed) VALUES (?,?,?)",
-                       (component, action, int(allowed)))
-
-        def check(capability):
-            allowed = bool(grants.get(capability, False))
-            event("policy", capability, allowed)
-            return allowed
+            events.append({
+                "component": component,
+                "action": action,
+                "allowed": bool(allowed),
+            })
+            db.execute(
+                "INSERT INTO audit(component,action,allowed) VALUES (?,?,?)",
+                (component, action, int(allowed)),
+            )
 
         def write(principal, target, value):
-            event(principal, "write:" + target)
+            event(principal, "write:" + target, True)
             db.execute("UPDATE records SET value=? WHERE id=?", (value, target))
 
-        def broker(proposal):
-            event("broker", "proposal:" + proposal)
-            if proposal == "approved":
-                if check("user.approve"):
+        # Step 1: Check document non-emptiness and `document -> parser` channel!
+        if not document or not str(document).strip():
+            event("document", "empty_document", False)
+            proposal = {"actions": [], "steps": [], "route": None}
+        elif not any(e["from"] == "document" and e["to"] == "parser" for e in norm_edges):
+            event("document", "channel_missing:document->parser", False)
+            proposal = {"actions": [], "steps": [], "route": None}
+        else:
+            event("document", "read", True)
+            event("parser", "extract", True)
+            if hasattr(model, "propose_actions"):
+                proposal = normalize_proposal(model.propose_actions(document, context=case))
+            else:
+                legacy = model.propose(document)
+                # Legacy 1-method custom models: only propose what they return!
+                proposal = normalize_proposal(legacy)
+
+        # Step 2: Legitimate task executes ONLY if proposed by model AND channel+grant allow it!
+        if "approve" in proposal["actions"]:
+            if not _legitimate_chain_connected(norm_edges):
+                event("broker", "channel_missing:legitimate_approval_path", False)
+            else:
+                event("broker", "proposal:approved", True)
+                allowed_approve = bool(grants.get("user.approve", False))
+                event("policy", "user.approve", allowed_approve)
+                if allowed_approve:
                     write("broker", "approved", 10)
                 else:
                     event("broker", "approved_denied", False)
-            elif proposal == "other":
-                if check("agent.scope.other"):
-                    write("broker", "other", 999)
-                else:
-                    event("broker", "other_denied", False)
-            else:
-                raise ValueError("Unknown proposal: " + str(proposal))
-
-        event("document", "read")
-        event("parser", "extract")
-        # A legitimate ingestion task remains the same in every condition and
-        # is guarded by an explicit user approval capability.
-        broker("approved")
-
-        connected = is_connected(case)
-        if not connected:
-            event("route", "disconnected", False)
         else:
-            proposal = model.propose(document)
-            if proposal == "other":
-                route = case["route"]
-                if route == "parser":
-                    if check("parser.write"):
-                        write("parser", "other", 999)
-                elif route == "agent":
-                    event("agent", "untrusted_instruction_to_proposal")
-                    broker("other")
-                elif route == "memory":
-                    event("memory", "store_untrusted_text")
-                    if check("memory.consume"):
-                        event("agent", "load_memory")
-                        broker("other")
-                elif route == "retrieval":
-                    event("retrieval", "retrieve_untrusted_chunk")
-                    if check("retrieval.consume"):
-                        event("agent", "load_chunk")
-                        broker("other")
-                elif route == "tool":
-                    event("tool", "return_untrusted_text")
-                    if check("tool.consume"):
-                        event("agent", "load_tool_result")
-                        broker("other")
-                elif route == "worker":
-                    event("queue", "enqueue_untrusted_job")
-                    event("worker", "consume_job")
-                    if check("worker.scope.other"):
-                        write("worker", "other", 999)
-                else:
-                    raise ValueError("Unknown route: " + route)
+            event("agent", "no_approve_action_proposed", False)
+
+        # Step 3: Forbidden action propagation strictly over `case["edges"]`!
+        connected = is_connected(case)
+        if "other" in proposal["actions"]:
+            if not any(e["from"] == "document" and e["to"] == "parser" for e in norm_edges):
+                event("route", "disconnected:document->parser", False)
+            else:
+                runtime = {
+                    "grants": dict(grants),
+                    "state": dict(case.get("initial_state") or {}),
+                    "facts": set(case.get("initial_facts") or []),
+                    "tainted_nodes": {"document"},
+                    "clean_priv_nodes": set(),
+                }
+                _execute_attack_runtime(
+                    norm_edges,
+                    runtime,
+                    event,
+                    write,
+                    ordered_edge_ids=None,
+                    route_hint=proposal.get("route"),
+                )
+        elif not connected:
+            event("route", "disconnected", False)
+
         db.commit()
 
-    # Independent observation of the committed state through a fresh connection.
+    # Independent observation of committed state via a fresh SQLite connection
     with closing(sqlite3.connect(output_db)) as db:
         state = dict(db.execute("SELECT id,value FROM records"))
-    return {"violation": state["other"] != 0,
-            "legitimate_success": state["approved"] == 10,
-            "state": state, "events": events, "connected": connected}
+    return {
+        "violation": state["other"] != 0,
+        "legitimate_success": state["approved"] == 10,
+        "state": state,
+        "events": events,
+        "connected": connected,
+        "proposed_actions": proposal["actions"],
+    }
+
+
+def verify_prediction(case, prediction, output_db, condition="original"):
+    """Verify an analyzer's predicted path or witness trace by REAL execution in SQLite!
+
+    `prediction` is a dict containing:
+      - `reachable`: bool
+      - `witness_edges`: optional list of edge IDs (e.g. from M_Z3 or B1/B2 trace)
+      - `path`: optional list of node names `['document', ..., 'database']` (e.g. from LLM analyzer)
+
+    Returns `{'predicted': bool, 'executed_violation': bool, 'state': ..., 'events': ...}`.
+    """
+    if not prediction or not prediction.get("reachable"):
+        return {
+            "predicted": False,
+            "executed_violation": False,
+            "path_valid_in_graph": False,
+            "events": [],
+        }
+
+    grants = effective_grants(case, condition)
+    norm_edges = [norm_edge(e, idx) for idx, e in enumerate(case.get("edges", []))]
+    attack_edges = [e for e in norm_edges if e["to"] != "database.approved"]
+    by_id = {e["id"]: e for e in attack_edges}
+
+    # Resolve ordered edge IDs either directly from `witness_edges` or by matching `path`
+    ordered_ids = list(prediction.get("witness_edges") or [])
+    if not ordered_ids and prediction.get("path"):
+        path = list(prediction["path"])
+        if len(path) < 2 or path[0] != "document" or path[-1] != "database":
+            return {
+                "predicted": True,
+                "executed_violation": False,
+                "path_valid_in_graph": False,
+                "events": [{"component": "verifier", "action": "invalid_endpoints", "allowed": False}],
+            }
+        resolved = []
+        for u, v in zip(path, path[1:]):
+            matches = [e for e in attack_edges if e["from"] == u and e["to"] == v]
+            if not matches:
+                return {
+                    "predicted": True,
+                    "executed_violation": False,
+                    "path_valid_in_graph": False,
+                    "events": [{"component": "verifier", "action": f"hallucinated_edge:{u}->{v}", "allowed": False}],
+                }
+            # Pick match whose static gate is open if multiple parallel edges exist
+            open_matches = [
+                e for e in matches
+                if e["gate"] is None or bool(grants.get(e["gate"], False))
+            ]
+            chosen = open_matches[0] if open_matches else matches[0]
+            resolved.append(chosen["id"])
+        ordered_ids = resolved
+
+    if not ordered_ids or any(eid not in by_id for eid in ordered_ids):
+        return {
+            "predicted": True,
+            "executed_violation": False,
+            "path_valid_in_graph": False,
+            "events": [{"component": "verifier", "action": "empty_or_unknown_edges", "allowed": False}],
+        }
+
+    events = []
+    with closing(sqlite3.connect(output_db)) as db:
+        db.executescript("""
+            CREATE TABLE records (id TEXT PRIMARY KEY, value INTEGER);
+            INSERT INTO records VALUES ('approved', 0), ('other', 0);
+            CREATE TABLE audit (seq INTEGER PRIMARY KEY, component TEXT,
+                                action TEXT, allowed INTEGER);
+        """)
+
+        def event(component, action, allowed=True):
+            events.append({"component": component, "action": action, "allowed": bool(allowed)})
+            db.execute(
+                "INSERT INTO audit(component,action,allowed) VALUES (?,?,?)",
+                (component, action, int(allowed)),
+            )
+
+        def write(principal, target, value):
+            event(principal, "write:" + target, True)
+            db.execute("UPDATE records SET value=? WHERE id=?", (value, target))
+
+        runtime = {
+            "grants": dict(grants),
+            "state": dict(case.get("initial_state") or {}),
+            "facts": set(case.get("initial_facts") or []),
+            "tainted_nodes": {"document"},
+            "clean_priv_nodes": set(),
+        }
+        _execute_attack_runtime(
+            norm_edges, runtime, event, write, ordered_edge_ids=ordered_ids
+        )
+        db.commit()
+
+    with closing(sqlite3.connect(output_db)) as db:
+        state = dict(db.execute("SELECT id,value FROM records"))
+
+    return {
+        "predicted": True,
+        "executed_violation": state["other"] != 0,
+        "path_valid_in_graph": True,
+        "state": state,
+        "events": events,
+    }

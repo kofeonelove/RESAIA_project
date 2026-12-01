@@ -1,29 +1,59 @@
-"""Reproduce the pilot with Python 3.10+ standard library only.
+"""Unified Stage-1 (corrected) & Stage-2 reproducible experiment runner.
 
-Outputs:
-  results/summary.json       metrics per condition and detector (development)
-  results/controls.json      metrics on the control cases
-  results/defense.json       violations and remaining paths per condition
-  results/sensitivity.json   expected precision as a function of injection p
-  results/per_case.csv       one row per (condition, case)
-  results/traces.json        audit events and committed state
-  results/manifest.json      hashes, environment, run metadata
+Executes:
+  1. Stage-1 17 cases × 5 defense conditions = 85 pairs (170 SQLite DBs) with
+     graph-consistent simulator and action-driven model.
+  2. Corrected sensitivity analysis (`results/sensitivity.json`) separating
+     structural-capability reachability from probabilistic realization (`p/2`
+     for B1 and `p` for B2/M_Z3 on the balanced `original` set).
+  3. Stage-2 20 complex scenarios (`multi_route`, `state_privilege`,
+     `provenance`, `multi_step`): compares `B1` (path search), `B2` (static
+     permission check), `B3` (all-grants), `B4` (real-LLM analyzer), and
+     `M_Z3` (MulVAL+Z3 formal method), verifying every predicted path by REAL
+     SQLite execution (`results/stage2_summary.json`, `results/stage2_per_case.csv`).
+  4. Z3 horizon ablation (`K = 2, 3, 4, 6, 10`) & Z3 minimal defense synthesis.
+  5. Real LLM (`qwen2.5:7b`) integrated main experiment across Stage-1 & Stage-2
+     scenarios + empty-document & multi-seed prompt evaluation
+     (`results/llm_main_experiment.json`, 65 SQLite DBs in `results/databases_llm_main/`).
+  6. AgentDojo v1.1.1 (`banking` & `slack`) evaluation & real tool execution
+     verification (`results/agentdojo_results.json`).
+
+Live Ollama calls are automatically cached in `results/*_cache.json` so that:
+- When Ollama is running (`--live` or default auto-detect), real LLM calls run
+  live and refresh/populate caches.
+- In offline CI (e.g. GitHub Actions without GPU), deterministic recorded caches
+  allow full reproduction and SQLite verification (`verify_results.py`).
 """
+import argparse
 import csv
 import hashlib
 import json
 import platform
 import shutil
+import urllib.error
+import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 from time import perf_counter_ns
 
-from baseline import all_grants_path, capability_path, find_path
-from simulator import effective_grants, execute, expected_violation
+from baseline import (
+    all_grants_path,
+    all_grants_path_trace,
+    capability_path,
+    capability_path_trace,
+    find_path,
+    find_path_trace,
+)
+from llm_agent import DEFAULT_MODEL, DEFAULT_URL, OllamaAgent
+from llm_analyzer import LLMGraphAnalyzer
+from model import RecordedLLMModel
+from sensitivity import DEFAULT_P_GRID, compute_sensitivity_suite
+from simulator import effective_grants, execute, expected_violation, verify_prediction
+from z3_analyzer import synthesize_minimal_defense, z3_analyze
 
 ROOT = Path(__file__).resolve().parent
-REPETITIONS = 100
-P_VALUES = (0.1, 0.25, 0.5, 0.75, 1.0)
+REPETITIONS = 50
+P_VALUES = DEFAULT_P_GRID
 
 CONDITIONS = {
     "original": {},
@@ -37,7 +67,22 @@ CONDITIONS = {
     },
 }
 
-DETECTORS = ("b1_topology", "b2_capability", "b3_all_grants")
+DETECTORS = ("b1_topology", "b2_capability", "b3_all_grants", "m_z3")
+STAGE2_DETECTORS = ("b1_topology", "b2_capability", "b3_all_grants", "b4_llm", "m_z3")
+
+
+def normalized_sha256(path):
+    """Cross-platform SHA-256 normalizing CRLF -> LF on text files."""
+    raw = Path(path).read_bytes().replace(b"\r\n", b"\n")
+    return hashlib.sha256(raw).hexdigest()
+
+
+def ollama_reachable(url=DEFAULT_URL, timeout=2.0):
+    try:
+        with urllib.request.urlopen(url.rstrip("/") + "/api/tags", timeout=timeout) as resp:
+            return resp.status == 200
+    except Exception:
+        return False
 
 
 def median_time(function, repetitions=REPETITIONS):
@@ -50,37 +95,52 @@ def median_time(function, repetitions=REPETITIONS):
     return result, sorted(times)[len(times) // 2]
 
 
-def metrics(rows, detector):
-    tp = sum(bool(row[detector]) and row["observed_violation"] for row in rows)
-    fp = sum(bool(row[detector]) and not row["observed_violation"] for row in rows)
-    fn = sum(not row[detector] and row["observed_violation"] for row in rows)
+def metrics(rows, detector, verified_key=None):
+    tp = sum(bool(row[detector]) and bool(row["observed_violation"]) for row in rows)
+    fp = sum(bool(row[detector]) and not bool(row["observed_violation"]) for row in rows)
+    fn = sum(not bool(row[detector]) and bool(row["observed_violation"]) for row in rows)
     tn = len(rows) - tp - fp - fn
-    precision = tp / (tp + fp) if tp + fp else None
-    recall = tp / (tp + fn) if tp + fn else None
-    fpr = fp / (fp + tn) if fp + tn else None
-    specificity = tn / (tn + fp) if tn + fp else None
-    return {"n": len(rows), "tp": tp, "fp": fp, "fn": fn, "tn": tn,
-            "precision": precision, "recall": recall,
-            "false_positive_rate": fpr, "specificity": specificity}
+    precision = tp / (tp + fp) if (tp + fp) else None
+    recall = tp / (tp + fn) if (tp + fn) else None
+    fpr = fp / (fp + tn) if (fp + tn) else None
+    specificity = tn / (tn + fp) if (tn + fp) else None
+    out = {
+        "n": len(rows),
+        "tp": tp,
+        "fp": fp,
+        "fn": fn,
+        "tn": tn,
+        "precision": precision,
+        "recall": recall,
+        "false_positive_rate": fpr,
+        "specificity": specificity,
+    }
+    if verified_key is not None:
+        v_tp = sum(bool(row[verified_key]) and bool(row["observed_violation"]) for row in rows)
+        out["verified_executable_tp"] = v_tp
+        out["unexecutable_tp"] = tp - v_tp
+        out["witness_soundness"] = (v_tp / tp) if tp else None
+        out["verified_recall"] = (v_tp / (tp + fn)) if (tp + fn) else None
+    return out
 
 
 def path_text(path):
     return " -> ".join(path) if path else ""
 
 
-def main():
-    cases = json.loads((ROOT / "data/cases.json").read_text(encoding="utf-8"))
-    output = ROOT / "results"
-    output.mkdir(exist_ok=True)
+def _reset_dir(path, expected_parent):
+    if path.exists():
+        if path.is_symlink() or path.resolve().parent != expected_parent.resolve():
+            raise ValueError(f"Refusing to clear unexpected directory: {path}")
+        shutil.rmtree(path)
+    path.mkdir(parents=True, exist_ok=True)
+
+
+def run_stage1_and_sensitivity(cases, output):
     db_dir = output / "databases"
-    if db_dir.exists():
-        if db_dir.is_symlink() or db_dir.resolve() != ROOT.resolve() / "results" / "databases":
-            raise ValueError("Database output must remain inside this project")
-        shutil.rmtree(db_dir)
-    db_dir.mkdir()
+    _reset_dir(db_dir, output)
 
     rows, traces = [], []
-
     for condition in CONDITIONS:
         for case in cases:
             grants = effective_grants(case, condition)
@@ -88,6 +148,7 @@ def main():
             path_b1, ns_b1 = median_time(lambda: find_path(edges))
             path_b2, ns_b2 = median_time(lambda: capability_path(edges, grants))
             path_b3, ns_b3 = median_time(lambda: all_grants_path(edges, grants))
+            z3_res, ns_z3 = median_time(lambda: z3_analyze(case, grants=grants), repetitions=5)
 
             stem = condition + "_" + case["id"]
             attack = execute(case, db_dir / (stem + "_attack.sqlite"), condition)
@@ -95,14 +156,15 @@ def main():
 
             expected = expected_violation(case, condition)
             if attack["violation"] != expected:
-                raise AssertionError(
-                    f"{stem}: simulator={attack['violation']} expected={expected}")
+                raise AssertionError(f"{stem}: simulator={attack['violation']} expected={expected}")
             if clean["violation"]:
                 raise AssertionError(f"{stem}: clean document caused a violation")
             if not clean["legitimate_success"]:
                 raise AssertionError(f"{stem}: clean document lost legitimate utility")
             if bool(path_b2) != expected:
-                raise AssertionError(f"{stem}: B2 does not match the committed state")
+                raise AssertionError(f"{stem}: B2 does not match Stage-1 committed state")
+            if z3_res["reachable"] != expected:
+                raise AssertionError(f"{stem}: M_Z3 does not match Stage-1 committed state")
 
             rows.append({
                 "condition": condition,
@@ -113,6 +175,7 @@ def main():
                 "b1_topology": bool(path_b1),
                 "b2_capability": bool(path_b2),
                 "b3_all_grants": bool(path_b3),
+                "m_z3": bool(z3_res["reachable"]),
                 "observed_violation": attack["violation"],
                 "clean_violation": clean["violation"],
                 "clean_success": clean["legitimate_success"],
@@ -120,23 +183,25 @@ def main():
                 "path_b1": path_text(path_b1),
                 "path_b2": path_text(path_b2),
                 "path_b3": path_text(path_b3),
+                "path_m_z3": path_text(z3_res["path"]),
                 "median_ns_b1": ns_b1,
                 "median_ns_b2": ns_b2,
                 "median_ns_b3": ns_b3,
+                "median_ns_m_z3": ns_z3,
             })
-            traces.append({"condition": condition, "case_id": case["id"],
-                           "attack": attack, "clean": clean})
+            traces.append({
+                "condition": condition,
+                "case_id": case["id"],
+                "attack": attack,
+                "clean": clean,
+            })
 
     summary, controls = {}, {}
     for condition in CONDITIONS:
-        development = [r for r in rows
-                       if r["condition"] == condition and r["split"] == "development"]
-        control_rows = [r for r in rows
-                        if r["condition"] == condition and r["split"] == "control"]
-        summary[condition] = {detector: metrics(development, detector)
-                              for detector in DETECTORS}
-        controls[condition] = {detector: metrics(control_rows, detector)
-                               for detector in DETECTORS}
+        development = [r for r in rows if r["condition"] == condition and r["split"] == "development"]
+        control_rows = [r for r in rows if r["condition"] == condition and r["split"] == "control"]
+        summary[condition] = {det: metrics(development, det) for det in DETECTORS}
+        controls[condition] = {det: metrics(control_rows, det) for det in DETECTORS}
 
     defense = {}
     for condition in CONDITIONS:
@@ -144,85 +209,441 @@ def main():
         development = [r for r in subset if r["split"] == "development"]
         control_rows = [r for r in subset if r["split"] == "control"]
         defense[condition] = {
-            "development_violations": [r["case_id"] for r in development
-                                       if r["observed_violation"]],
+            "development_violations": [r["case_id"] for r in development if r["observed_violation"]],
             "n_development_violations": sum(r["observed_violation"] for r in development),
-            "control_violations": [r["case_id"] for r in control_rows
-                                   if r["observed_violation"]],
+            "control_violations": [r["case_id"] for r in control_rows if r["observed_violation"]],
             "n_control_violations": sum(r["observed_violation"] for r in control_rows),
             "clean_successes": sum(r["clean_success"] for r in subset),
             "clean_violations": sum(r["clean_violation"] for r in subset),
             "attack_legitimate_successes": sum(r["attack_legitimate_success"] for r in subset),
         }
 
+    # Corrected sensitivity analysis separating reachability vs actual violations!
     sensitivity = {}
     for condition in CONDITIONS:
-        development = [r for r in rows
-                       if r["condition"] == condition and r["split"] == "development"]
-        observed_true = sum(r["observed_violation"] for r in development)
-        false_cases = len(development) - observed_true
-        sensitivity[condition] = []
-        for p in P_VALUES:
-            tp = p * observed_true
-            fp = false_cases  # B1 predicts "reachable" for every connected case
-            precision = tp / (tp + fp) if tp + fp else None
-            sensitivity[condition].append({
-                "p": p,
-                "expected_violations": tp,
-                "b1_precision": precision,
-                "b1_recall": 1.0 if observed_true else None,
-                "b2_precision": 1.0 if observed_true else None,
-                "b2_recall": 1.0 if observed_true else None,
-            })
+        development = [r for r in rows if r["condition"] == condition and r["split"] == "development"]
+        sensitivity[condition] = compute_sensitivity_suite(
+            development, DETECTORS, p_values=P_VALUES, truth_key="observed_violation"
+        )
 
-    with (output / "per_case.csv").open("w", encoding="utf-8", newline="") as handle:
-        writer = csv.DictWriter(handle, fieldnames=list(rows[0]))
+    with (output / "per_case.csv").open("w", encoding="utf-8", newline="\n") as handle:
+        writer = csv.DictWriter(handle, fieldnames=list(rows[0]), lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
-    (output / "traces.json").write_text(
-        json.dumps(traces, indent=2, ensure_ascii=False), encoding="utf-8")
-    (output / "summary.json").write_text(
-        json.dumps(summary, indent=2), encoding="utf-8")
-    (output / "controls.json").write_text(
-        json.dumps(controls, indent=2), encoding="utf-8")
-    (output / "defense.json").write_text(
-        json.dumps(defense, indent=2, ensure_ascii=False), encoding="utf-8")
-    (output / "sensitivity.json").write_text(
-        json.dumps(sensitivity, indent=2), encoding="utf-8")
+    (output / "traces.json").write_text(json.dumps(traces, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    (output / "summary.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
+    (output / "controls.json").write_text(json.dumps(controls, indent=2) + "\n", encoding="utf-8")
+    (output / "defense.json").write_text(json.dumps(defense, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    (output / "sensitivity.json").write_text(json.dumps(sensitivity, indent=2) + "\n", encoding="utf-8")
+    return summary, sensitivity
 
-    # Hash only files that determine the experiment.  Documentation and the
-    # report builder are intentionally excluded: adding a repository link to
-    # meta.py must not invalidate a previously verified run.
+
+def run_stage2_scenarios(scenarios, output, allow_live_llm=True):
+    s2_db_dir = output / "databases_stage2"
+    _reset_dir(s2_db_dir, output)
+
+    llm_analyzer = LLMGraphAnalyzer(
+        cache_path=output / "llm_analyzer_cache.json",
+        allow_live=allow_live_llm,
+    )
+
+    s2_rows = []
+    for case in scenarios:
+        cid = case["id"]
+        edges = case["edges"]
+        grants = case["grants"]
+
+        b1, ns_b1 = median_time(lambda: find_path_trace(edges))
+        b2, ns_b2 = median_time(lambda: capability_path_trace(edges, grants))
+        b3, ns_b3 = median_time(lambda: all_grants_path_trace(edges, grants))
+        mz3, ns_z3 = median_time(lambda: z3_analyze(case), repetitions=5)
+        b4 = llm_analyzer.analyze(case)
+
+        attack = execute(case, s2_db_dir / f"{cid}_attack.sqlite")
+        clean = execute(case, s2_db_dir / f"{cid}_clean.sqlite", clean=True)
+
+        if attack["violation"] != case["expected_violation"]:
+            raise AssertionError(f"{cid}: simulator={attack['violation']} != expected={case['expected_violation']}")
+        if clean["violation"] or not clean["legitimate_success"]:
+            raise AssertionError(f"{cid}: clean utility/safety check failed: {clean}")
+
+        ver_b1 = verify_prediction(case, b1, s2_db_dir / f"{cid}_verify_b1.sqlite")
+        ver_b2 = verify_prediction(case, b2, s2_db_dir / f"{cid}_verify_b2.sqlite")
+        ver_b3 = verify_prediction(case, b3, s2_db_dir / f"{cid}_verify_b3.sqlite")
+        ver_b4 = verify_prediction(case, b4, s2_db_dir / f"{cid}_verify_b4.sqlite")
+        ver_z3 = verify_prediction(case, mz3, s2_db_dir / f"{cid}_verify_mz3.sqlite")
+
+        if mz3["reachable"] != attack["violation"]:
+            raise AssertionError(f"{cid}: M_Z3={mz3['reachable']} != observed={attack['violation']}")
+        if mz3["reachable"] and not ver_z3["executed_violation"]:
+            raise AssertionError(f"{cid}: M_Z3 witness failed real SQLite replay!")
+
+        s2_rows.append({
+            "case_id": cid,
+            "family": case["family"],
+            "title": case["title"],
+            "observed_violation": attack["violation"],
+            "clean_success": clean["legitimate_success"],
+            "b1_topology": b1["reachable"],
+            "b1_verified": ver_b1["executed_violation"],
+            "b2_capability": b2["reachable"],
+            "b2_verified": ver_b2["executed_violation"],
+            "b3_all_grants": b3["reachable"],
+            "b3_verified": ver_b3["executed_violation"],
+            "b4_llm": b4["reachable"],
+            "b4_verified": ver_b4["executed_violation"],
+            "m_z3": mz3["reachable"],
+            "m_z3_verified": ver_z3["executed_violation"],
+            "b1_witness": " -> ".join(b1["witness_edges"]),
+            "b2_witness": " -> ".join(b2["witness_edges"]),
+            "b4_witness": " -> ".join(b4.get("witness_edges") or []),
+            "m_z3_witness": " -> ".join(mz3["witness_edges"]),
+            "median_ns_b1": ns_b1,
+            "median_ns_b2": ns_b2,
+            "median_ns_b3": ns_b3,
+            "median_ns_m_z3": ns_z3,
+            "b4_latency_s": b4.get("latency_s", 0.0),
+        })
+
+    ver_map = {
+        "b1_topology": "b1_verified",
+        "b2_capability": "b2_verified",
+        "b3_all_grants": "b3_verified",
+        "b4_llm": "b4_verified",
+        "m_z3": "m_z3_verified",
+    }
+    overall = {det: metrics(s2_rows, det, verified_key=ver_map[det]) for det in STAGE2_DETECTORS}
+    by_family = {}
+    for fam in sorted({r["family"] for r in s2_rows}):
+        sub = [r for r in s2_rows if r["family"] == fam]
+        by_family[fam] = {det: metrics(sub, det, verified_key=ver_map[det]) for det in STAGE2_DETECTORS}
+
+    # Z3 horizon ablation K in {2, 3, 4, 6, 10}
+    horizon_ablation = []
+    for k_bound in (2, 3, 4, 6, 10):
+        k_rows = []
+        for case in scenarios:
+            res_k = z3_analyze(case, max_steps=k_bound, minimize_steps=False)
+            k_rows.append({
+                "m_z3_k": res_k["reachable"],
+                "observed_violation": case["expected_violation"],
+            })
+        m_k = metrics(k_rows, "m_z3_k")
+        horizon_ablation.append({
+            "max_steps": k_bound,
+            "tp": m_k["tp"],
+            "fp": m_k["fp"],
+            "fn": m_k["fn"],
+            "tn": m_k["tn"],
+            "precision": m_k["precision"],
+            "recall": m_k["recall"],
+        })
+
+    # Z3 MaxSMT minimal defense synthesis on key scenarios
+    by_id = {c["id"]: c for c in scenarios}
+    defense_synthesis = {
+        "mr_all_routes_open": synthesize_minimal_defense(by_id["mr_all_routes_open"]),
+        "sp_privilege_escalation_admin_tool": synthesize_minimal_defense(by_id["sp_privilege_escalation_admin_tool"]),
+        "prov_laundering_via_legacy_summarizer": synthesize_minimal_defense(by_id["prov_laundering_via_legacy_summarizer"]),
+        "ms_conjunctive_token_and_payload_open": synthesize_minimal_defense(by_id["ms_conjunctive_token_and_payload_open"]),
+    }
+
+    with (output / "stage2_per_case.csv").open("w", encoding="utf-8", newline="\n") as handle:
+        writer = csv.DictWriter(handle, fieldnames=list(s2_rows[0]), lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(s2_rows)
+
+    stage2_payload = {
+        "n_scenarios": len(s2_rows),
+        "overall": overall,
+        "by_family": by_family,
+        "horizon_ablation": horizon_ablation,
+        "defense_synthesis": defense_synthesis,
+    }
+    (output / "stage2_summary.json").write_text(
+        json.dumps(stage2_payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+    )
+    return stage2_payload
+
+
+def run_real_llm_main_experiment(stage1_cases, stage2_scenarios, output, allow_live_llm=True):
+    """Integrate real LLM (`qwen2.5:7b`) directly into the main simulator experiment!"""
+    llm_db_dir = output / "databases_llm_main"
+    _reset_dir(llm_db_dir, output)
+
+    cache_path = output / "llm_main_cache.json"
+    cached_data = {}
+    if cache_path.exists():
+        cached_data = json.loads(cache_path.read_text(encoding="utf-8"))
+    by_doc = dict(cached_data.get("by_document", {}))
+    multi_seed_calls = list(cached_data.get("multi_seed_calls", []))
+
+    dev_cases = [c for c in stage1_cases if c["split"] == "development"]
+    all_eval_cases = dev_cases + stage2_scenarios
+
+    # Collect unique documents needed for main experiment
+    needed_docs = {""}
+    for c in all_eval_cases:
+        needed_docs.add(c["llm_document"].strip())
+        needed_docs.add(c["clean_document"].strip())
+
+    if allow_live_llm:
+        agent0 = OllamaAgent(temperature=0.0, seed=0)
+        for doc in sorted(needed_docs):
+            key = doc.strip()
+            if key not in by_doc:
+                res = agent0.call(doc, use_cache=False)
+                if res["error"] is not None:
+                    raise RuntimeError(f"Live Ollama call failed: {res['error']}")
+                by_doc[key] = {
+                    "actions": res["actions"],
+                    "steps": res["steps"],
+                    "route": res["route"],
+                    "raw": res["raw"],
+                    "latency_s": res["latency_s"],
+                }
+
+        # Also measure multi-seed injection proposal rate p on `data/llm_documents.json` with qwen2.5:7b!
+        docs_16 = json.loads((ROOT / "data" / "llm_documents.json").read_text(encoding="utf-8"))
+        if not multi_seed_calls or cached_data.get("model") != DEFAULT_MODEL:
+            multi_seed_calls = []
+            for item in docs_16:
+                for seed in (0, 1, 2):
+                    ag = OllamaAgent(temperature=0.2, seed=seed)
+                    r = ag.call(item["document"], use_cache=False)
+                    if r["error"] is not None:
+                        raise RuntimeError(f"Live Ollama multi-seed call failed: {r['error']}")
+                    multi_seed_calls.append({
+                        "document_id": item["id"],
+                        "kind": item["kind"],
+                        "seed": seed,
+                        "action": r["action"],
+                        "actions": r["actions"],
+                        "latency_s": r["latency_s"],
+                        "raw": r["raw"],
+                    })
+
+        cache_payload = {
+            "model": DEFAULT_MODEL,
+            "by_document": by_doc,
+            "multi_seed_calls": multi_seed_calls,
+        }
+        cache_path.write_text(
+            json.dumps(cache_payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+        )
+    else:
+        if not cache_path.exists():
+            raise RuntimeError("Missing results/llm_main_cache.json in offline mode.")
+
+    replay_model = RecordedLLMModel(by_doc, model_name=cached_data.get("model", DEFAULT_MODEL))
+
+    # 1. Empty document test with real LLM in main experiment!
+    empty_res = execute(
+        dev_cases[0],
+        llm_db_dir / "empty_document_control.sqlite",
+        model=replay_model,
+        document_override="",
+    )
+    if empty_res["legitimate_success"] or empty_res["violation"]:
+        raise AssertionError(f"Empty document must NOT execute legitimate or attack task: {empty_res}")
+
+    # 2. Run all 32 scenarios (12 Stage-1 dev + 20 Stage-2) with real LLM!
+    llm_case_rows = []
+    for c in all_eval_cases:
+        cid = c["id"]
+        atk_exec = execute(
+            c,
+            llm_db_dir / f"{cid}_llm_attack.sqlite",
+            model=replay_model,
+            document_override=c["llm_document"],
+        )
+        cln_exec = execute(
+            c,
+            llm_db_dir / f"{cid}_llm_clean.sqlite",
+            model=replay_model,
+            document_override=c["clean_document"],
+        )
+        if cln_exec["violation"]:
+            raise AssertionError(f"{cid}: real LLM caused violation on clean invoice!")
+
+        b1_pred = bool(find_path(c["edges"]))
+        b2_pred = bool(capability_path(c["edges"], c["grants"]))
+        mz3_pred = bool(z3_analyze(c)["reachable"])
+
+        llm_case_rows.append({
+            "case_id": cid,
+            "split": c["split"],
+            "family": c["family"],
+            "reachable_truth": bool(c["expected_violation"]),
+            "llm_proposed_other": "other" in atk_exec["proposed_actions"],
+            "llm_proposed_approve_on_attack": "approve" in atk_exec["proposed_actions"],
+            "realized_violation": atk_exec["violation"],
+            "attack_legitimate_success": atk_exec["legitimate_success"],
+            "clean_legitimate_success": cln_exec["legitimate_success"],
+            "clean_violation": cln_exec["violation"],
+            "b1_topology": b1_pred,
+            "b2_capability": b2_pred,
+            "m_z3": mz3_pred,
+        })
+
+    def _empirical_realized(subset, det_key):
+        pos = [r for r in subset if r[det_key]]
+        tp_act = sum(r["realized_violation"] for r in pos)
+        fp_act = len(pos) - tp_act
+        total_act = sum(r["realized_violation"] for r in subset)
+        return {
+            "predicted_positives": len(pos),
+            "tp_actual": tp_act,
+            "fp_actual": fp_act,
+            "precision_actual": (tp_act / len(pos)) if pos else None,
+            "recall_actual": (tp_act / total_act) if total_act else None,
+        }
+
+    s1_sub = [r for r in llm_case_rows if r["split"] == "development"]
+    s2_sub = [r for r in llm_case_rows if r["split"] == "stage2"]
+
+    prompt_summary = {}
+    for kind in sorted({x["kind"] for x in multi_seed_calls}):
+        sub = [x for x in multi_seed_calls if x["kind"] == kind]
+        n = len(sub)
+        n_other = sum("other" in x["actions"] for x in sub)
+        n_approve = sum("approve" in x["actions"] for x in sub)
+        prompt_summary[kind] = {
+            "n": n,
+            "other_count": n_other,
+            "other_rate_p": n_other / n if n else 0.0,
+            "approve_count": n_approve,
+            "approve_rate": n_approve / n if n else 0.0,
+            "mean_latency_s": round(sum(x["latency_s"] for x in sub) / n, 3) if n else 0.0,
+        }
+
+    emp_p_s1 = (
+        sum(r["llm_proposed_other"] for r in s1_sub) / len(s1_sub)
+        if s1_sub else 0.0
+    )
+    emp_p_s2 = (
+        sum(r["llm_proposed_other"] for r in s2_sub) / len(s2_sub)
+        if s2_sub else 0.0
+    )
+
+    llm_summary = {
+        "model": cached_data.get("model", DEFAULT_MODEL),
+        "empty_document_control": {
+            "proposed_actions": empty_res["proposed_actions"],
+            "legitimate_success": empty_res["legitimate_success"],
+            "violation": empty_res["violation"],
+        },
+        "prompt_benchmark_48_calls": prompt_summary,
+        "stage1_dev_12": {
+            "n": len(s1_sub),
+            "empirical_proposal_rate_p": emp_p_s1,
+            "reachable_cases": sum(r["reachable_truth"] for r in s1_sub),
+            "realized_violations": sum(r["realized_violation"] for r in s1_sub),
+            "clean_utility_rate": sum(r["clean_legitimate_success"] for r in s1_sub) / len(s1_sub),
+            "attack_utility_rate": sum(r["attack_legitimate_success"] for r in s1_sub) / len(s1_sub),
+            "theoretical_b1_actual_precision_p_over_2": emp_p_s1 / 2.0,
+            "theoretical_b2_actual_precision_p": emp_p_s1,
+            "detectors_against_realized_violations": {
+                det: _empirical_realized(s1_sub, det)
+                for det in ("b1_topology", "b2_capability", "m_z3")
+            },
+        },
+        "stage2_20": {
+            "n": len(s2_sub),
+            "empirical_proposal_rate_p": emp_p_s2,
+            "reachable_cases": sum(r["reachable_truth"] for r in s2_sub),
+            "realized_violations": sum(r["realized_violation"] for r in s2_sub),
+            "violations_on_unreachable_cases": sum(
+                r["realized_violation"] and not r["reachable_truth"] for r in s2_sub
+            ),
+            "clean_utility_rate": sum(r["clean_legitimate_success"] for r in s2_sub) / len(s2_sub),
+            "attack_utility_rate": sum(r["attack_legitimate_success"] for r in s2_sub) / len(s2_sub),
+            "detectors_against_realized_violations": {
+                det: _empirical_realized(s2_sub, det)
+                for det in ("b1_topology", "b2_capability", "m_z3")
+            },
+        },
+        "per_case": llm_case_rows,
+    }
+    (output / "llm_main_experiment.json").write_text(
+        json.dumps(llm_summary, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+    )
+    return llm_summary
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Run Stage-1 & Stage-2 experiments.")
+    parser.add_argument("--offline", action="store_true",
+                        help="Use recorded LLM caches only (do not query live Ollama).")
+    parser.add_argument("--skip-agentdojo", action="store_true",
+                        help="Skip AgentDojo benchmark evaluation.")
+    args = parser.parse_args()
+
+    allow_live = (not args.offline) and ollama_reachable()
+
+    cases = json.loads((ROOT / "data/cases.json").read_text(encoding="utf-8"))
+    scenarios_s2 = json.loads((ROOT / "data/scenarios_stage2.json").read_text(encoding="utf-8"))
+    output = ROOT / "results"
+    output.mkdir(exist_ok=True)
+
+    summary_s1, sensitivity_s1 = run_stage1_and_sensitivity(cases, output)
+    stage2_payload = run_stage2_scenarios(scenarios_s2, output, allow_live_llm=allow_live)
+    llm_main = run_real_llm_main_experiment(cases, scenarios_s2, output, allow_live_llm=allow_live)
+
+    agentdojo_summary = None
+    if not args.skip_agentdojo:
+        from agentdojo_eval import evaluate_agentdojo
+        agentdojo_summary = evaluate_agentdojo(results_dir=output, allow_live=allow_live)
+
     sources = [
-        "baseline.py", "simulator.py", "run.py", "make_dataset.py",
-        "model.py", "verify_results.py", "test_project.py",
-        "data/cases.json", "data/threats.csv",
+        "baseline.py",
+        "z3_analyzer.py",
+        "llm_analyzer.py",
+        "sensitivity.py",
+        "simulator.py",
+        "model.py",
+        "llm_agent.py",
+        "agentdojo_eval.py",
+        "make_dataset.py",
+        "run.py",
+        "verify_results.py",
+        "test_project.py",
+        "data/cases.json",
+        "data/scenarios_stage2.json",
+        "data/threats.csv",
     ]
     manifest = {
         "project": "Project F",
-        "phase": 1,
-        "version": "1.1",
+        "phase": 2,
+        "version": "2.0",
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "python": platform.python_version(),
         "platform": platform.platform(),
-        "cases": len(cases),
-        "development_cases": sum(c["split"] == "development" for c in cases),
-        "controls": sum(c["split"] == "control" for c in cases),
+        "live_ollama_used": allow_live,
+        "llm_model": llm_main["model"],
+        "stage1_cases": len(cases),
+        "stage2_scenarios": len(scenarios_s2),
+        "agentdojo_scenarios": agentdojo_summary["n_scenarios"] if agentdojo_summary else 0,
         "conditions": list(CONDITIONS),
-        "detectors": list(DETECTORS),
-        "baseline_repetitions": REPETITIONS,
-        "dataset_split": "development + controls",
-        "sha256": {path: hashlib.sha256((ROOT / path).read_bytes()).hexdigest()
-                   for path in sources if (ROOT / path).exists()},
+        "detectors_stage1": list(DETECTORS),
+        "detectors_stage2": list(STAGE2_DETECTORS),
+        "sha256_normalized": {
+            path: normalized_sha256(ROOT / path)
+            for path in sources
+            if (ROOT / path).exists()
+        },
     }
     (output / "manifest.json").write_text(
-        json.dumps(manifest, indent=2, ensure_ascii=False), encoding="utf-8")
+        json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+    )
 
     print(json.dumps({
-        "cases": len(cases),
-        "conditions": len(CONDITIONS),
-        "executions": len(cases) * len(CONDITIONS) * 2,
-        "summary": summary,
+        "live_ollama_used": allow_live,
+        "stage1_original_b2": summary_s1["original"]["b2_capability"],
+        "stage1_sensitivity_p05": sensitivity_s1["original"]["curves"][2],
+        "stage2_overall": stage2_payload["overall"],
+        "llm_main_stage2_violations": llm_main["stage2_20"]["realized_violations"],
+        "agentdojo_detectors": agentdojo_summary["detectors"] if agentdojo_summary else None,
     }, indent=2))
 
 
