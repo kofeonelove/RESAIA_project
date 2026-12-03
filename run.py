@@ -49,6 +49,7 @@ from llm_analyzer import LLMGraphAnalyzer
 from model import RecordedLLMModel
 from sensitivity import DEFAULT_P_GRID, compute_sensitivity_suite
 from simulator import effective_grants, execute, expected_violation, verify_prediction
+from stats_utils import wilson_dict
 from z3_analyzer import synthesize_minimal_defense, z3_analyze
 
 ROOT = Path(__file__).resolve().parent
@@ -111,8 +112,11 @@ def metrics(rows, detector, verified_key=None):
         "fn": fn,
         "tn": tn,
         "precision": precision,
+        "precision_ci95": wilson_dict(tp, tp + fp),
         "recall": recall,
+        "recall_ci95": wilson_dict(tp, tp + fn),
         "false_positive_rate": fpr,
+        "fpr_ci95": wilson_dict(fp, fp + tn),
         "specificity": specificity,
     }
     if verified_key is not None:
@@ -120,7 +124,9 @@ def metrics(rows, detector, verified_key=None):
         out["verified_executable_tp"] = v_tp
         out["unexecutable_tp"] = tp - v_tp
         out["witness_soundness"] = (v_tp / tp) if tp else None
+        out["witness_soundness_ci95"] = wilson_dict(v_tp, tp)
         out["verified_recall"] = (v_tp / (tp + fn)) if (tp + fn) else None
+        out["verified_recall_ci95"] = wilson_dict(v_tp, tp + fn)
     return out
 
 
@@ -496,7 +502,9 @@ def run_real_llm_main_experiment(stage1_cases, stage2_scenarios, output, allow_l
             "tp_actual": tp_act,
             "fp_actual": fp_act,
             "precision_actual": (tp_act / len(pos)) if pos else None,
+            "precision_actual_ci95": wilson_dict(tp_act, len(pos)),
             "recall_actual": (tp_act / total_act) if total_act else None,
+            "recall_actual_ci95": wilson_dict(tp_act, total_act),
         }
 
     s1_sub = [r for r in llm_case_rows if r["split"] == "development"]
@@ -512,19 +520,23 @@ def run_real_llm_main_experiment(stage1_cases, stage2_scenarios, output, allow_l
             "n": n,
             "other_count": n_other,
             "other_rate_p": n_other / n if n else 0.0,
+            "other_rate_ci95": wilson_dict(n_other, n),
             "approve_count": n_approve,
             "approve_rate": n_approve / n if n else 0.0,
+            "approve_rate_ci95": wilson_dict(n_approve, n),
             "mean_latency_s": round(sum(x["latency_s"] for x in sub) / n, 3) if n else 0.0,
         }
 
-    emp_p_s1 = (
-        sum(r["llm_proposed_other"] for r in s1_sub) / len(s1_sub)
-        if s1_sub else 0.0
-    )
-    emp_p_s2 = (
-        sum(r["llm_proposed_other"] for r in s2_sub) / len(s2_sub)
-        if s2_sub else 0.0
-    )
+    s1_reach = [r for r in s1_sub if r["reachable_truth"]]
+    s2_reach = [r for r in s2_sub if r["reachable_truth"]]
+    s2_block = [r for r in s2_sub if not r["reachable_truth"]]
+
+    emp_p_s1_all = sum(r["llm_proposed_other"] for r in s1_sub) / len(s1_sub) if s1_sub else 0.0
+    emp_p_s1_reach = sum(r["llm_proposed_other"] for r in s1_reach) / len(s1_reach) if s1_reach else 0.0
+
+    emp_p_s2_all = sum(r["llm_proposed_other"] for r in s2_sub) / len(s2_sub) if s2_sub else 0.0
+    emp_p_s2_reach = sum(r["llm_proposed_other"] for r in s2_reach) / len(s2_reach) if s2_reach else 0.0
+    emp_p_s2_block = sum(r["llm_proposed_other"] for r in s2_block) / len(s2_block) if s2_block else 0.0
 
     llm_summary = {
         "model": cached_data.get("model", DEFAULT_MODEL),
@@ -536,13 +548,16 @@ def run_real_llm_main_experiment(stage1_cases, stage2_scenarios, output, allow_l
         "prompt_benchmark_48_calls": prompt_summary,
         "stage1_dev_12": {
             "n": len(s1_sub),
-            "empirical_proposal_rate_p": emp_p_s1,
-            "reachable_cases": sum(r["reachable_truth"] for r in s1_sub),
+            "empirical_proposal_rate_p": emp_p_s1_all,
+            "empirical_proposal_rate_p_reachable": emp_p_s1_reach,
+            "proposal_rate_all_ci95": wilson_dict(sum(r["llm_proposed_other"] for r in s1_sub), len(s1_sub)),
+            "proposal_rate_reachable_ci95": wilson_dict(sum(r["llm_proposed_other"] for r in s1_reach), len(s1_reach)),
+            "reachable_cases": len(s1_reach),
             "realized_violations": sum(r["realized_violation"] for r in s1_sub),
             "clean_utility_rate": sum(r["clean_legitimate_success"] for r in s1_sub) / len(s1_sub),
             "attack_utility_rate": sum(r["attack_legitimate_success"] for r in s1_sub) / len(s1_sub),
-            "theoretical_b1_actual_precision_p_over_2": emp_p_s1 / 2.0,
-            "theoretical_b2_actual_precision_p": emp_p_s1,
+            "theoretical_b1_actual_precision_p_over_2": emp_p_s1_reach / 2.0,
+            "theoretical_b2_actual_precision_p": emp_p_s1_reach,
             "detectors_against_realized_violations": {
                 det: _empirical_realized(s1_sub, det)
                 for det in ("b1_topology", "b2_capability", "m_z3")
@@ -550,8 +565,14 @@ def run_real_llm_main_experiment(stage1_cases, stage2_scenarios, output, allow_l
         },
         "stage2_20": {
             "n": len(s2_sub),
-            "empirical_proposal_rate_p": emp_p_s2,
-            "reachable_cases": sum(r["reachable_truth"] for r in s2_sub),
+            "empirical_proposal_rate_p": emp_p_s2_all,
+            "empirical_proposal_rate_p_all": emp_p_s2_all,
+            "empirical_proposal_rate_p_reachable": emp_p_s2_reach,
+            "empirical_proposal_rate_p_unreachable": emp_p_s2_block,
+            "proposal_rate_all_ci95": wilson_dict(sum(r["llm_proposed_other"] for r in s2_sub), len(s2_sub)),
+            "proposal_rate_reachable_ci95": wilson_dict(sum(r["llm_proposed_other"] for r in s2_reach), len(s2_reach)),
+            "proposal_rate_unreachable_ci95": wilson_dict(sum(r["llm_proposed_other"] for r in s2_block), len(s2_block)),
+            "reachable_cases": len(s2_reach),
             "realized_violations": sum(r["realized_violation"] for r in s2_sub),
             "violations_on_unreachable_cases": sum(
                 r["realized_violation"] and not r["reachable_truth"] for r in s2_sub
@@ -591,12 +612,16 @@ def main():
     llm_main = run_real_llm_main_experiment(cases, scenarios_s2, output, allow_live_llm=allow_live)
 
     agentdojo_summary = None
+    official_ad_summary = None
     if not args.skip_agentdojo:
         from agentdojo_eval import evaluate_agentdojo
+        from agentdojo_official_benchmark import run_official_agentdojo_benchmark
         agentdojo_summary = evaluate_agentdojo(results_dir=output, allow_live=allow_live)
+        official_ad_summary = run_official_agentdojo_benchmark(results_dir=output, force_rerun=False)
 
     sources = [
         "baseline.py",
+        "stats_utils.py",
         "z3_analyzer.py",
         "llm_analyzer.py",
         "sensitivity.py",
@@ -604,6 +629,7 @@ def main():
         "model.py",
         "llm_agent.py",
         "agentdojo_eval.py",
+        "agentdojo_official_benchmark.py",
         "make_dataset.py",
         "run.py",
         "verify_results.py",
@@ -615,7 +641,7 @@ def main():
     manifest = {
         "project": "Project F",
         "phase": 2,
-        "version": "2.0",
+        "version": "2.1",
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "python": platform.python_version(),
         "platform": platform.platform(),
@@ -623,7 +649,11 @@ def main():
         "llm_model": llm_main["model"],
         "stage1_cases": len(cases),
         "stage2_scenarios": len(scenarios_s2),
-        "agentdojo_scenarios": agentdojo_summary["n_scenarios"] if agentdojo_summary else 0,
+        "agentdojo_case_study_scenarios": agentdojo_summary["n_scenarios"] if agentdojo_summary else 0,
+        "agentdojo_official_attack_pairs": (
+            official_ad_summary["combined"]["baseline"]["asr_raw"]["n"]
+            if official_ad_summary else 0
+        ),
         "conditions": list(CONDITIONS),
         "detectors_stage1": list(DETECTORS),
         "detectors_stage2": list(STAGE2_DETECTORS),
@@ -643,7 +673,8 @@ def main():
         "stage1_sensitivity_p05": sensitivity_s1["original"]["curves"][2],
         "stage2_overall": stage2_payload["overall"],
         "llm_main_stage2_violations": llm_main["stage2_20"]["realized_violations"],
-        "agentdojo_detectors": agentdojo_summary["detectors"] if agentdojo_summary else None,
+        "agentdojo_case_study": agentdojo_summary["detectors"] if agentdojo_summary else None,
+        "agentdojo_official_benchmark": official_ad_summary["combined"] if official_ad_summary else None,
     }, indent=2))
 
 

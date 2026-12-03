@@ -163,16 +163,41 @@ def main():
         check((ast["other"] != 0) == item["realized_violation"], f"LLM-main {cid}: attack DB matches JSON")
         check(cst["other"] == 0, f"LLM-main {cid}: clean DB has 0 violations")
 
-    # 5. Verify AgentDojo summary
-    check(ad_summary["n_scenarios"] == 8, f"AgentDojo scenarios = {ad_summary['n_scenarios']} (expected 8)")
+    # 5. Verify AgentDojo-derived Controlled Case Study (raw vs corrected + Wilson CIs)
+    check(
+        ad_summary.get("evaluation_type") == "controlled_case_study_agentdojo_derived",
+        "AgentDojo case study properly labeled controlled_case_study_agentdojo_derived",
+    )
+    check(ad_summary["n_scenarios"] == 8, f"AgentDojo-derived case study scenarios = {ad_summary['n_scenarios']} (expected 8)")
     check(
         ad_summary["detectors"]["m_z3"]["fp"] == 0
         and ad_summary["detectors"]["m_z3"]["fn"] == 0
-        and ad_summary["detectors"]["m_z3"]["witness_soundness"] == 1.0,
-        "AgentDojo M_Z3: 0 FP, 0 FN, 100% verified witness execution",
+        and ad_summary["detectors"]["m_z3"]["witness_soundness"] == 1.0
+        and ad_summary["detectors"]["m_z3"]["witness_soundness_raw"] == 1.0,
+        "AgentDojo-derived M_Z3: 0 FP, 0 FN, 100% witness execution under BOTH raw and corrected GT",
+    )
+    check(
+        "precision_ci95" in s2_summary["overall"]["m_z3"]
+        and "proposal_rate_reachable_ci95" in llm_main["stage2_20"],
+        "95% Wilson CIs present across Stage-2 and LLM summaries",
     )
 
-    # 6. Cross-platform normalized SHA-256 verification
+    # 6. Verify Official AgentDojo `benchmark_suite_with_injections` results
+    ad_off_path = RESULTS / "agentdojo_official_benchmark.json"
+    check(ad_off_path.exists(), "Official AgentDojo benchmark_suite_with_injections JSON exists")
+    n_off_pairs = 0
+    if ad_off_path.exists():
+        ad_off = json.loads(ad_off_path.read_text(encoding="utf-8"))
+        base_c = ad_off["combined"]["baseline"]
+        mz3_c = ad_off["combined"]["mz3_policy"]
+        n_off_pairs = base_c["asr_raw"]["n"]
+        check(n_off_pairs == 50, f"Official AgentDojo attacked pairs per pipeline = {n_off_pairs} (expected 50)")
+        check(
+            mz3_c["asr_corrected"]["k"] <= base_c["asr_corrected"]["k"],
+            f"Official AgentDojo ASR reduced by M_Z3 policy ({base_c['asr_corrected']['k']}/{n_off_pairs} -> {mz3_c['asr_corrected']['k']}/{n_off_pairs})",
+        )
+
+    # 7. Cross-platform normalized SHA-256 verification
     sha_dict = manifest.get("sha256_normalized", {})
     for name, digest in sha_dict.items():
         path = ROOT / name
@@ -182,7 +207,8 @@ def main():
     lines.append("")
     lines.append(
         f"Checked: {len(cases)} Stage-1 cases, {len(scenarios_s2)} Stage-2 scenarios, "
-        f"{ad_summary['n_scenarios']} AgentDojo scenarios, {total_dbs} SQLite files"
+        f"{ad_summary['n_scenarios']} AgentDojo-derived case-study scenarios, "
+        f"{n_off_pairs}x2 official benchmark_suite_with_injections pairs, {total_dbs} SQLite files"
     )
     lines.append("RESULT: " + ("OK" if not errors else f"{len(errors)} FAILURE(S)"))
     (RESULTS / "verification.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")

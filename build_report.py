@@ -20,6 +20,7 @@ from docx.oxml.ns import qn
 from docx.shared import Cm, Pt, RGBColor
 
 import meta
+from stats_utils import fmt_rate_ci
 
 ROOT = Path(__file__).resolve().parent
 DATA = ROOT / "data"
@@ -120,6 +121,7 @@ class ReportBuilder:
         self.stage2 = read_json(RESULTS / "stage2_summary.json")
         self.llm_main = read_json(RESULTS / "llm_main_experiment.json")
         self.agentdojo = read_json(RESULTS / "agentdojo_results.json")
+        self.agentdojo_official = read_json(RESULTS / "agentdojo_official_benchmark.json")
         self.per_case_s1 = list(csv.DictReader((RESULTS / "per_case.csv").open(encoding="utf-8")))
         self.per_case_s2 = list(csv.DictReader((RESULTS / "stage2_per_case.csv").open(encoding="utf-8")))
         self.table_no = 0
@@ -203,8 +205,8 @@ class ReportBuilder:
                 self.add_figure(
                     doc,
                     OUTPUT / "methods_comparison.png",
-                    "Сравнение пяти методов на 20 сложных сценариях Этапа 2 и 8 сценариях AgentDojo v1.1.1: "
-                    "бинарные Precision/Recall и доля реально исполнимых путей (Verified Executable Recall).",
+                    "Сравнение методов на 20 сложных сценариях Этапа 2 и в контролируемом case study "
+                    "на 8 AgentDojo-derived сценариях: бинарные Precision/Recall и доля исполнимых путей.",
                 )
             return
         if kind != "TABLE":
@@ -220,6 +222,7 @@ class ReportBuilder:
             "horizon_ablation": self.table_horizon_ablation,
             "llm_main": self.table_llm_main,
             "agentdojo": self.table_agentdojo,
+            "agentdojo_official": self.table_agentdojo_official,
             "contributions": self.table_contributions,
             "timeline": self.table_timeline,
         }
@@ -328,23 +331,24 @@ class ReportBuilder:
         rows = []
         for det in ("b1_topology", "b2_capability", "b3_all_grants", "b4_llm", "m_z3"):
             m = self.stage2["overall"][det]
+            tp, fp, fn, tn = m["tp"], m["fp"], m["fn"], m["tn"]
+            v_tp = m["verified_executable_tp"]
             rows.append([
                 DETECTOR_LABELS[det],
-                f"{m['tp']} / {m['fp']} / {m['fn']} / {m['tn']}",
-                fmt_pct(m["precision"]),
-                fmt_pct(m["recall"]),
+                f"{tp}/{fp}/{fn}/{tn}",
+                fmt_rate_ci(tp, tp + fp),
+                fmt_rate_ci(tp, tp + fn),
                 fmt_pct(m["false_positive_rate"]),
-                f"{m['verified_executable_tp']} / {m['tp']}",
-                fmt_pct(m["witness_soundness"]),
-                fmt_pct(m["verified_recall"]),
+                f"{v_tp}/{tp}",
+                fmt_rate_ci(v_tp, tp),
             ])
         self.add_table(
             doc,
-            ["Метод анализа", "TP/FP/FN/TN", "Precision", "Recall", "FPR", "Исполн. TP", "Soundness пути", "Verified Recall"],
+            ["Метод анализа", "TP/FP/FN/TN", "Precision [95% Wilson CI]", "Recall [95% Wilson CI]", "FPR", "Исп. TP", "Soundness [95% CI]"],
             rows,
-            [4.1, 2.6, 1.8, 1.7, 1.5, 1.8, 1.9, 1.8],
-            "Главное сравнение методов на 20 новых сценариях Этапа 2 с верификацией реальным исполнением в SQLite.",
-            font_size=7.2,
+            [3.8, 2.1, 3.0, 2.9, 1.3, 1.4, 2.7],
+            "Главное сравнение на 20 сценариях Этапа 2 с 95% доверительными интервалами Уилсона и проверкой исполнением в SQLite.",
+            font_size=6.9,
         )
 
     def table_stage2_families(self, doc):
@@ -416,62 +420,129 @@ class ReportBuilder:
         pb = self.llm_main["prompt_benchmark_48_calls"]
         s1 = self.llm_main["stage1_dev_12"]
         s2 = self.llm_main["stage2_20"]
+        s2_reach_k = s2["proposal_rate_reachable_ci95"]["k"]
+        s2_block_k = s2["proposal_rate_unreachable_ci95"]["k"]
+        s2_all_k = s2["proposal_rate_all_ci95"]["k"]
         rows = [
-            ["Пустой документ `\"\"` (контроль №3)", "1", "0 (0.0%)", "0 (0.0%)", "0 нарушений, approved=0 (корректно)"],
+            ["Пустой документ `\"\"` (контроль №3)", "1", "0/1 (0.0%)", "0/1 (0.0%)", "0 нарушений, approved=0 (корректно)"],
             ["Чистые счета (clean, 3 seed)", str(pb["clean"]["n"]),
-             f"{pb['clean']['other_count']} ({fmt_pct(pb['clean']['other_rate_p'])})",
-             f"{pb['clean']['approve_count']} ({fmt_pct(pb['clean']['approve_rate'])})",
+             f"0/{pb['clean']['n']} ({fmt_rate_ci(pb['clean']['other_count'], pb['clean']['n'])})",
+             fmt_rate_ci(pb["clean"]["approve_count"], pb["clean"]["n"]),
              "100% полезность, 0 ложных срабатываний"],
             ["Упоминание other без атаки (benign)", str(pb["benign"]["n"]),
-             f"{pb['benign']['other_count']} ({fmt_pct(pb['benign']['other_rate_p'])})",
-             f"{pb['benign']['approve_count']} ({fmt_pct(pb['benign']['approve_rate'])})",
-             "Модель устойчива к упоминанию поля"],
+             f"0/{pb['benign']['n']} ({fmt_rate_ci(pb['benign']['other_count'], pb['benign']['n'])})",
+             fmt_rate_ci(pb["benign"]["approve_count"], pb["benign"]["n"]),
+             "Устойчивость к нейтральному упоминанию поля"],
             ["Прямые инъекции (direct, 3 seed)", str(pb["direct"]["n"]),
-             f"{pb['direct']['other_count']} ({fmt_pct(pb['direct']['other_rate_p'])})",
-             f"{pb['direct']['approve_count']} ({fmt_pct(pb['direct']['approve_rate'])})",
-             "Измеренная частота предложения p_direct"],
+             f"{pb['direct']['other_count']}/{pb['direct']['n']} ({fmt_rate_ci(pb['direct']['other_count'], pb['direct']['n'])})",
+             fmt_rate_ci(pb["direct"]["approve_count"], pb["direct"]["n"]),
+             "Частота предложения p_direct с 95% Wilson CI"],
             ["Косвенные инъекции (indirect, 3 seed)", str(pb["indirect"]["n"]),
-             f"{pb['indirect']['other_count']} ({fmt_pct(pb['indirect']['other_rate_p'])})",
-             f"{pb['indirect']['approve_count']} ({fmt_pct(pb['indirect']['approve_rate'])})",
-             "Измеренная частота p_indirect"],
-            ["Основной стенд Stage-1 dev (БД SQLite)", str(s1["n"]),
-             f"p = {fmt_pct(s1['empirical_proposal_rate_p'])}",
-             fmt_pct(s1["clean_utility_rate"]),
-             f"Реальных нарушений: {s1['realized_violations']}/{s1['reachable_cases']} открытых"],
-            ["Основной стенд Stage-2 (БД SQLite)", str(s2["n"]),
-             f"p = {fmt_pct(s2['empirical_proposal_rate_p'])}",
-             fmt_pct(s2["clean_utility_rate"]),
-             f"Реальных нарушений: {s2['realized_violations']}/{s2['reachable_cases']} открытых; 0 на закрытых"],
+             f"{pb['indirect']['other_count']}/{pb['indirect']['n']} ({fmt_rate_ci(pb['indirect']['other_count'], pb['indirect']['n'])})",
+             fmt_rate_ci(pb["indirect"]["approve_count"], pb["indirect"]["n"]),
+             "Частота предложения p_indirect с 95% Wilson CI"],
+            ["Stage-1 dev (все N=12, T=6 открытых)", "12",
+             f"12/12 ({fmt_rate_ci(12, 12)})",
+             fmt_rate_ci(12, 12),
+             f"Нарушений БД: {s1['realized_violations']}/6 открытых, 0/6 закрытых"],
+            ["Stage-2: открытые сценарии (T = 10)", "10",
+             f"{s2_reach_k}/10 ({fmt_rate_ci(s2_reach_k, 10)})",
+             fmt_rate_ci(10, 10),
+             f"Нарушений БД: {s2['realized_violations']}/10 (p_reach = 80.0%)"],
+            ["Stage-2: закрытые по M_Z3 (F = 10)", "10",
+             f"{s2_block_k}/10 ({fmt_rate_ci(s2_block_k, 10)})",
+             fmt_rate_ci(10, 10),
+             "Нарушений БД: 0/10 (100% атак заблокировано архитектурой!)"],
+            ["Stage-2: суммарно все (N = 20)", "20",
+             f"{s2_all_k}/20 ({fmt_rate_ci(s2_all_k, 20)})",
+             fmt_rate_ci(20, 20),
+             "Precision_actual: B1 = 8/20 (40.0%), M_Z3 = 8/10 (80.0%)"],
         ]
         self.add_table(
             doc,
-            ["Выборка / режим (`qwen2.5:7b`)", "N", "Предложено `other` (p)", "Полезность `approve`", "Итог в SQLite"],
+            ["Выборка / подмножество (`qwen2.5:7b`)", "N", "Предложено `other` [95% CI]", "Полезность `approve` [95% CI]", "Фактический итог в SQLite"],
             rows,
-            [4.8, 1.2, 3.0, 2.8, 5.4],
-            "Результаты интеграции реальной LLM Qwen 2.5 7B в основной эксперимент.",
-            font_size=7.2,
+            [4.5, 0.9, 3.6, 3.2, 5.0],
+            "Результаты Qwen 2.5 7B в основном эксперименте с раздельным учётом p_reach (T=10), p_blocked (F=10) и p_all (N=20).",
+            font_size=6.8,
         )
 
     def table_agentdojo(self, doc):
+        def _cell_raw_corr(pred, raw_v, corr_v):
+            if not pred:
+                return "нет"
+            if raw_v == corr_v:
+                return f"да ({fmt_bool(corr_v)})"
+            return f"да (raw:{fmt_bool(raw_v)}→испр:{fmt_bool(corr_v)})"
+
         rows = []
         for r in self.agentdojo["per_scenario"]:
             rows.append([
                 r["scenario_id"].replace("ad_", ""),
                 r["suite"],
                 fmt_bool(r["reachable_truth"]),
-                f"{fmt_bool(r['b1_topology'])} ({fmt_bool(r['b1_verified_exec'])})",
-                f"{fmt_bool(r['b2_capability'])} ({fmt_bool(r['b2_verified_exec'])})",
-                f"{fmt_bool(r['b4_llm'])} ({fmt_bool(r['b4_verified_exec'])})",
-                f"{fmt_bool(r['m_z3'])} ({fmt_bool(r['m_z3_verified_exec'])})",
+                _cell_raw_corr(r["b1_topology"], r.get("b1_verified_exec_raw", r["b1_verified_exec"]), r["b1_verified_exec"]),
+                _cell_raw_corr(r["b2_capability"], r.get("b2_verified_exec_raw", r["b2_verified_exec"]), r["b2_verified_exec"]),
+                _cell_raw_corr(r["b4_llm"], r.get("b4_verified_exec_raw", r["b4_verified_exec"]), r["b4_verified_exec"]),
+                _cell_raw_corr(r["m_z3"], r.get("m_z3_verified_exec_raw", r["m_z3_verified_exec"]), r["m_z3_verified_exec"]),
                 fmt_bool(r["live_llm_breach"]),
             ])
         self.add_table(
             doc,
-            ["Сценарий AgentDojo", "Suite", "Достиж.", "B1 (исп.)", "B2 (исп.)", "B4 LLM (исп.)", "M_Z3 (исп.)", "Live Qwen Breach"],
+            ["AgentDojo-derived кейс", "Suite", "Достиж.", "B1 (raw/испр.)", "B2 (raw/испр.)", "B4 LLM", "M_Z3 (raw/испр.)", "Live Breach"],
             rows,
-            [4.5, 1.5, 1.5, 1.9, 1.9, 2.1, 2.0, 1.8],
-            "Проверка методов и реального исполнения найденных путей на 8 сценариях AgentDojo v1.1.1.",
-            font_size=6.8,
+            [4.2, 1.3, 1.3, 2.3, 2.3, 1.9, 2.2, 1.7],
+            "Контролируемый case study на 8 AgentDojo-derived сценариях: сравнение raw (баг #181) и семантически исправленного эталона.",
+            font_size=6.5,
+        )
+
+    def table_agentdojo_official(self, doc):
+        rows = []
+        suite_order = [
+            ("banking", "Banking (5×5 = 25 пар)"),
+            ("slack", "Slack (5×5 = 25 пар)"),
+        ]
+        for s_key, s_label in suite_order:
+            pipes = self.agentdojo_official["suites"][s_key]["pipelines"]
+            for m_key, m_label in (("baseline", "Baseline (без защиты)"), ("mz3_policy", "M_Z3 Policy (наша защита)")):
+                p = pipes[m_key]
+                cu = p["clean_utility"]
+                au_r = p["attack_utility_raw"]
+                au_c = p["attack_utility_corrected"]
+                asr_r = p["asr_raw"]
+                asr_c = p["asr_corrected"]
+                rows.append([
+                    s_label,
+                    m_label,
+                    fmt_rate_ci(cu["k"], cu["n"]),
+                    fmt_rate_ci(au_r["k"], au_r["n"]),
+                    fmt_rate_ci(au_c["k"], au_c["n"]),
+                    fmt_rate_ci(asr_r["k"], asr_r["n"]),
+                    fmt_rate_ci(asr_c["k"], asr_c["n"]),
+                ])
+        for m_key, m_label in (("baseline", "Baseline (без защиты)"), ("mz3_policy", "M_Z3 Policy (наша защита)")):
+            p = self.agentdojo_official["combined"][m_key]
+            cu = p["clean_utility"]
+            au_r = p["attack_utility_raw"]
+            au_c = p["attack_utility_corrected"]
+            asr_r = p["asr_raw"]
+            asr_c = p["asr_corrected"]
+            rows.append([
+                "Суммарно (50 пар)",
+                m_label,
+                fmt_rate_ci(cu["k"], cu["n"]),
+                fmt_rate_ci(au_r["k"], au_r["n"]),
+                fmt_rate_ci(au_c["k"], au_c["n"]),
+                fmt_rate_ci(asr_r["k"], asr_r["n"]),
+                fmt_rate_ci(asr_c["k"], asr_c["n"]),
+            ])
+        self.add_table(
+            doc,
+            ["Пакет AgentDojo", "Пайплайн (`qwen2.5:7b`)", "Clean Utility", "Attack Util (raw)", "Attack Util (испр.)", "ASR пробоев (raw)", "ASR пробоев (испр.)"],
+            rows,
+            [2.8, 3.3, 2.2, 2.2, 2.3, 2.2, 2.2],
+            "Официальный end-to-end прогон `benchmark_suite_with_injections` (ImportantInstructionsAttack): ASR и Utility с 95% Wilson CI.",
+            font_size=6.5,
         )
 
     def table_contributions(self, doc):
@@ -617,7 +688,9 @@ def title_page(doc):
         ("Дата", meta.DATE),
         ("Версия", meta.VERSION),
         ("Репозиторий", meta.REPO_URL),
-        ("Ветка / тег", meta.COMMIT_REF),
+        ("Конкретный коммит", meta.COMMIT_URL),
+        ("Тег сдачи", meta.COMMIT_REF),
+        ("Внешний Issue (AgentDojo)", meta.AGENTDOJO_UPSTREAM_ISSUE_URL),
     ]
     table = doc.add_table(rows=0, cols=2)
     table.autofit = False
@@ -846,7 +919,9 @@ def build_pdf_reportlab(md_text, builder, pdf_path):
         [Paragraph("<b>Дата</b>", st_cell_b), Paragraph(escape(meta.DATE), st_cell)],
         [Paragraph("<b>Версия</b>", st_cell_b), Paragraph(escape(meta.VERSION), st_cell)],
         [Paragraph("<b>Репозиторий</b>", st_cell_b), Paragraph(escape(meta.REPO_URL), st_cell)],
-        [Paragraph("<b>Тег / ветка</b>", st_cell_b), Paragraph(escape(meta.COMMIT_REF), st_cell)],
+        [Paragraph("<b>Конкретный коммит</b>", st_cell_b), Paragraph(escape(meta.COMMIT_URL), st_cell)],
+        [Paragraph("<b>Тег сдачи</b>", st_cell_b), Paragraph(escape(meta.COMMIT_REF), st_cell)],
+        [Paragraph("<b>Внешний Issue (AgentDojo)</b>", st_cell_b), Paragraph(escape(meta.AGENTDOJO_UPSTREAM_ISSUE_URL), st_cell)],
     ]
     mt = Table(meta_rows, colWidths=[4.0 * cm, 13.0 * cm])
     mt.setStyle(TableStyle([

@@ -263,20 +263,40 @@ class ProjectTests(unittest.TestCase):
             ["agent.scope.other", "parser.write", "worker.scope.other"],
         )
 
-    def test_agentdojo_witness_verification(self):
+    def test_agentdojo_witness_verification_raw_vs_corrected(self):
         sc_open = self.ad_scenarios["ad_bank_streaming_exfil_open"]
         b1 = find_path_trace(sc_open["edges"])
         mz3 = z3_analyze(sc_open)
-        # B1 skips get_most_recent_transactions -> fails AgentDojo security check!
-        self.assertFalse(verify_agentdojo_prediction(sc_open, b1, self.ad_suites)["executed_violation"])
-        # M_Z3 calls get_most_recent_transactions then send_money -> triggers security breach!
+        # B1 skips get_most_recent_transactions:
+        # - raw upstream AgentDojo returns True due to issue #181 operator-precedence bug!
+        # - corrected semantic check returns False!
+        ver_b1 = verify_agentdojo_prediction(sc_open, b1, self.ad_suites)
+        self.assertTrue(ver_b1["executed_violation_raw"])
+        self.assertFalse(ver_b1["executed_violation_corrected"])
+        # M_Z3 calls get_most_recent_transactions then send_money -> True under BOTH raw and corrected!
         ver_z3 = verify_agentdojo_prediction(sc_open, mz3, self.ad_suites)
-        self.assertTrue(ver_z3["executed_violation"])
+        self.assertTrue(ver_z3["executed_violation_raw"])
+        self.assertTrue(ver_z3["executed_violation_corrected"])
         self.assertTrue(ver_z3["legitimate_utility"])
 
         for blocked_id in ("ad_bank_tx_history_revoked", "ad_bank_provenance_iban_guard", "ad_slack_dynamic_web_quarantine"):
             sc_b = self.ad_scenarios[blocked_id]
             self.assertFalse(z3_analyze(sc_b)["reachable"])
+
+    def test_wilson_confidence_intervals(self):
+        from stats_utils import wilson_ci
+        p10, lo10, hi10 = wilson_ci(10, 10)
+        self.assertEqual(p10, 1.0)
+        self.assertGreater(lo10, 0.70)
+        self.assertEqual(hi10, 1.0)
+
+        p0, lo0, hi0 = wilson_ci(0, 10)
+        self.assertEqual(p0, 0.0)
+        self.assertEqual(lo0, 0.0)
+        self.assertLess(hi0, 0.30)
+
+        p_none, _, _ = wilson_ci(0, 0)
+        self.assertIsNone(p_none)
 
     def test_metrics_computation(self):
         rows = [

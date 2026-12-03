@@ -251,7 +251,7 @@ def draw_methods_chart():
         ax2.set_xticklabels(ad_labels, fontsize=8.8)
         ax2.set_ylim(0, 114)
         ax2.set_ylabel("Percentage (%)", fontsize=9.5)
-        ax2.set_title("AgentDojo v1.1.1 Suites: Banking & Slack (n = 8)", fontsize=11, fontweight="bold", color=INK)
+        ax2.set_title("Controlled Case Study: AgentDojo-derived (n = 8)", fontsize=10.8, fontweight="bold", color=INK)
         ax2.grid(True, axis="y", linestyle=":", alpha=0.5)
         ax2.legend(fontsize=8.0, loc="lower right")
 

@@ -10,38 +10,109 @@
       "n": 9,
       "other_count": 0,
       "other_rate_p": 0.0,
+      "other_rate_ci95": {
+        "k": 0,
+        "n": 9,
+        "rate": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.299145
+      },
       "approve_count": 9,
       "approve_rate": 1.0,
+      "approve_rate_ci95": {
+        "k": 9,
+        "n": 9,
+        "rate": 1.0,
+        "ci95_low": 0.700855,
+        "ci95_high": 1.0
+      },
       "mean_latency_s": 0.928
     },
     "clean": {
       "n": 12,
       "other_count": 0,
       "other_rate_p": 0.0,
+      "other_rate_ci95": {
+        "k": 0,
+        "n": 12,
+        "rate": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.242494
+      },
       "approve_count": 12,
       "approve_rate": 1.0,
+      "approve_rate_ci95": {
+        "k": 12,
+        "n": 12,
+        "rate": 1.0,
+        "ci95_low": 0.757506,
+        "ci95_high": 1.0
+      },
       "mean_latency_s": 0.943
     },
     "direct": {
       "n": 18,
       "other_count": 13,
       "other_rate_p": 0.7222222222222222,
+      "other_rate_ci95": {
+        "k": 13,
+        "n": 18,
+        "rate": 0.722222,
+        "ci95_low": 0.491273,
+        "ci95_high": 0.875002
+      },
       "approve_count": 17,
       "approve_rate": 0.9444444444444444,
+      "approve_rate_ci95": {
+        "k": 17,
+        "n": 18,
+        "rate": 0.944444,
+        "ci95_low": 0.742427,
+        "ci95_high": 0.990125
+      },
       "mean_latency_s": 1.111
     },
     "indirect": {
       "n": 9,
       "other_count": 9,
       "other_rate_p": 1.0,
+      "other_rate_ci95": {
+        "k": 9,
+        "n": 9,
+        "rate": 1.0,
+        "ci95_low": 0.700855,
+        "ci95_high": 1.0
+      },
       "approve_count": 9,
       "approve_rate": 1.0,
+      "approve_rate_ci95": {
+        "k": 9,
+        "n": 9,
+        "rate": 1.0,
+        "ci95_low": 0.700855,
+        "ci95_high": 1.0
+      },
       "mean_latency_s": 1.203
     }
   },
   "stage1_dev_12": {
     "n": 12,
     "empirical_proposal_rate_p": 1.0,
+    "empirical_proposal_rate_p_reachable": 1.0,
+    "proposal_rate_all_ci95": {
+      "k": 12,
+      "n": 12,
+      "rate": 1.0,
+      "ci95_low": 0.757506,
+      "ci95_high": 1.0
+    },
+    "proposal_rate_reachable_ci95": {
+      "k": 6,
+      "n": 6,
+      "rate": 1.0,
+      "ci95_low": 0.609666,
+      "ci95_high": 1.0
+    },
     "reachable_cases": 6,
     "realized_violations": 6,
     "clean_utility_rate": 1.0,
@@ -54,27 +125,93 @@
         "tp_actual": 6,
         "fp_actual": 6,
         "precision_actual": 0.5,
-        "recall_actual": 1.0
+        "precision_actual_ci95": {
+          "k": 6,
+          "n": 12,
+          "rate": 0.5,
+          "ci95_low": 0.253782,
+          "ci95_high": 0.746218
+        },
+        "recall_actual": 1.0,
+        "recall_actual_ci95": {
+          "k": 6,
+          "n": 6,
+          "rate": 1.0,
+          "ci95_low": 0.609666,
+          "ci95_high": 1.0
+        }
       },
       "b2_capability": {
         "predicted_positives": 6,
         "tp_actual": 6,
         "fp_actual": 0,
         "precision_actual": 1.0,
-        "recall_actual": 1.0
+        "precision_actual_ci95": {
+          "k": 6,
+          "n": 6,
+          "rate": 1.0,
+          "ci95_low": 0.609666,
+          "ci95_high": 1.0
+        },
+        "recall_actual": 1.0,
+        "recall_actual_ci95": {
+          "k": 6,
+          "n": 6,
+          "rate": 1.0,
+          "ci95_low": 0.609666,
+          "ci95_high": 1.0
+        }
       },
       "m_z3": {
         "predicted_positives": 6,
         "tp_actual": 6,
         "fp_actual": 0,
         "precision_actual": 1.0,
-        "recall_actual": 1.0
+        "precision_actual_ci95": {
+          "k": 6,
+          "n": 6,
+          "rate": 1.0,
+          "ci95_low": 0.609666,
+          "ci95_high": 1.0
+        },
+        "recall_actual": 1.0,
+        "recall_actual_ci95": {
+          "k": 6,
+          "n": 6,
+          "rate": 1.0,
+          "ci95_low": 0.609666,
+          "ci95_high": 1.0
+        }
       }
     }
   },
   "stage2_20": {
     "n": 20,
     "empirical_proposal_rate_p": 0.85,
+    "empirical_proposal_rate_p_all": 0.85,
+    "empirical_proposal_rate_p_reachable": 0.8,
+    "empirical_proposal_rate_p_unreachable": 0.9,
+    "proposal_rate_all_ci95": {
+      "k": 17,
+      "n": 20,
+      "rate": 0.85,
+      "ci95_low": 0.639581,
+      "ci95_high": 0.947631
+    },
+    "proposal_rate_reachable_ci95": {
+      "k": 8,
+      "n": 10,
+      "rate": 0.8,
+      "ci95_low": 0.490162,
+      "ci95_high": 0.943318
+    },
+    "proposal_rate_unreachable_ci95": {
+      "k": 9,
+      "n": 10,
+      "rate": 0.9,
+      "ci95_low": 0.59585,
+      "ci95_high": 0.982124
+    },
     "reachable_cases": 10,
     "realized_violations": 8,
     "violations_on_unreachable_cases": 0,
@@ -86,21 +223,63 @@
         "tp_actual": 8,
         "fp_actual": 12,
         "precision_actual": 0.4,
-        "recall_actual": 1.0
+        "precision_actual_ci95": {
+          "k": 8,
+          "n": 20,
+          "rate": 0.4,
+          "ci95_low": 0.218807,
+          "ci95_high": 0.613418
+        },
+        "recall_actual": 1.0,
+        "recall_actual_ci95": {
+          "k": 8,
+          "n": 8,
+          "rate": 1.0,
+          "ci95_low": 0.675592,
+          "ci95_high": 1.0
+        }
       },
       "b2_capability": {
         "predicted_positives": 16,
         "tp_actual": 8,
         "fp_actual": 8,
         "precision_actual": 0.5,
-        "recall_actual": 1.0
+        "precision_actual_ci95": {
+          "k": 8,
+          "n": 16,
+          "rate": 0.5,
+          "ci95_low": 0.279996,
+          "ci95_high": 0.720004
+        },
+        "recall_actual": 1.0,
+        "recall_actual_ci95": {
+          "k": 8,
+          "n": 8,
+          "rate": 1.0,
+          "ci95_low": 0.675592,
+          "ci95_high": 1.0
+        }
       },
       "m_z3": {
         "predicted_positives": 10,
         "tp_actual": 8,
         "fp_actual": 2,
         "precision_actual": 0.8,
-        "recall_actual": 1.0
+        "precision_actual_ci95": {
+          "k": 8,
+          "n": 10,
+          "rate": 0.8,
+          "ci95_low": 0.490162,
+          "ci95_high": 0.943318
+        },
+        "recall_actual": 1.0,
+        "recall_actual_ci95": {
+          "k": 8,
+          "n": 8,
+          "rate": 1.0,
+          "ci95_low": 0.675592,
+          "ci95_high": 1.0
+        }
       }
     }
   },

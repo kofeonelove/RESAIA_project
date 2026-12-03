@@ -7,8 +7,29 @@
       "fn": 0,
       "tn": 0,
       "precision": 0.5,
+      "precision_ci95": {
+        "k": 6,
+        "n": 12,
+        "rate": 0.5,
+        "ci95_low": 0.253782,
+        "ci95_high": 0.746218
+      },
       "recall": 1.0,
+      "recall_ci95": {
+        "k": 6,
+        "n": 6,
+        "rate": 1.0,
+        "ci95_low": 0.609666,
+        "ci95_high": 1.0
+      },
       "false_positive_rate": 1.0,
+      "fpr_ci95": {
+        "k": 6,
+        "n": 6,
+        "rate": 1.0,
+        "ci95_low": 0.609666,
+        "ci95_high": 1.0
+      },
       "specificity": 0.0
     },
     "b2_capability": {
@@ -18,8 +39,29 @@
       "fn": 0,
       "tn": 6,
       "precision": 1.0,
+      "precision_ci95": {
+        "k": 6,
+        "n": 6,
+        "rate": 1.0,
+        "ci95_low": 0.609666,
+        "ci95_high": 1.0
+      },
       "recall": 1.0,
+      "recall_ci95": {
+        "k": 6,
+        "n": 6,
+        "rate": 1.0,
+        "ci95_low": 0.609666,
+        "ci95_high": 1.0
+      },
       "false_positive_rate": 0.0,
+      "fpr_ci95": {
+        "k": 0,
+        "n": 6,
+        "rate": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.390334
+      },
       "specificity": 1.0
     },
     "b3_all_grants": {
@@ -29,8 +71,29 @@
       "fn": 0,
       "tn": 6,
       "precision": 1.0,
+      "precision_ci95": {
+        "k": 6,
+        "n": 6,
+        "rate": 1.0,
+        "ci95_low": 0.609666,
+        "ci95_high": 1.0
+      },
       "recall": 1.0,
+      "recall_ci95": {
+        "k": 6,
+        "n": 6,
+        "rate": 1.0,
+        "ci95_low": 0.609666,
+        "ci95_high": 1.0
+      },
       "false_positive_rate": 0.0,
+      "fpr_ci95": {
+        "k": 0,
+        "n": 6,
+        "rate": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.390334
+      },
       "specificity": 1.0
     },
     "m_z3": {
@@ -40,8 +103,29 @@
       "fn": 0,
       "tn": 6,
       "precision": 1.0,
+      "precision_ci95": {
+        "k": 6,
+        "n": 6,
+        "rate": 1.0,
+        "ci95_low": 0.609666,
+        "ci95_high": 1.0
+      },
       "recall": 1.0,
+      "recall_ci95": {
+        "k": 6,
+        "n": 6,
+        "rate": 1.0,
+        "ci95_low": 0.609666,
+        "ci95_high": 1.0
+      },
       "false_positive_rate": 0.0,
+      "fpr_ci95": {
+        "k": 0,
+        "n": 6,
+        "rate": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.390334
+      },
       "specificity": 1.0
     }
   },
@@ -53,8 +137,29 @@
       "fn": 0,
       "tn": 0,
       "precision": 0.4166666666666667,
+      "precision_ci95": {
+        "k": 5,
+        "n": 12,
+        "rate": 0.416667,
+        "ci95_low": 0.19326,
+        "ci95_high": 0.680489
+      },
       "recall": 1.0,
+      "recall_ci95": {
+        "k": 5,
+        "n": 5,
+        "rate": 1.0,
+        "ci95_low": 0.565518,
+        "ci95_high": 1.0
+      },
       "false_positive_rate": 1.0,
+      "fpr_ci95": {
+        "k": 7,
+        "n": 7,
+        "rate": 1.0,
+        "ci95_low": 0.64567,
+        "ci95_high": 1.0
+      },
       "specificity": 0.0
     },
     "b2_capability": {
@@ -64,8 +169,29 @@
       "fn": 0,
       "tn": 7,
       "precision": 1.0,
+      "precision_ci95": {
+        "k": 5,
+        "n": 5,
+        "rate": 1.0,
+        "ci95_low": 0.565518,
+        "ci95_high": 1.0
+      },
       "recall": 1.0,
+      "recall_ci95": {
+        "k": 5,
+        "n": 5,
+        "rate": 1.0,
+        "ci95_low": 0.565518,
+        "ci95_high": 1.0
+      },
       "false_positive_rate": 0.0,
+      "fpr_ci95": {
+        "k": 0,
+        "n": 7,
+        "rate": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.35433
+      },
       "specificity": 1.0
     },
     "b3_all_grants": {
@@ -75,8 +201,29 @@
       "fn": 5,
       "tn": 7,
       "precision": null,
+      "precision_ci95": {
+        "k": 0,
+        "n": 0,
+        "rate": null,
+        "ci95_low": null,
+        "ci95_high": null
+      },
       "recall": 0.0,
+      "recall_ci95": {
+        "k": 0,
+        "n": 5,
+        "rate": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.434482
+      },
       "false_positive_rate": 0.0,
+      "fpr_ci95": {
+        "k": 0,
+        "n": 7,
+        "rate": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.35433
+      },
       "specificity": 1.0
     },
     "m_z3": {
@@ -86,8 +233,29 @@
       "fn": 0,
       "tn": 7,
       "precision": 1.0,
+      "precision_ci95": {
+        "k": 5,
+        "n": 5,
+        "rate": 1.0,
+        "ci95_low": 0.565518,
+        "ci95_high": 1.0
+      },
       "recall": 1.0,
+      "recall_ci95": {
+        "k": 5,
+        "n": 5,
+        "rate": 1.0,
+        "ci95_low": 0.565518,
+        "ci95_high": 1.0
+      },
       "false_positive_rate": 0.0,
+      "fpr_ci95": {
+        "k": 0,
+        "n": 7,
+        "rate": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.35433
+      },
       "specificity": 1.0
     }
   },
@@ -99,8 +267,29 @@
       "fn": 0,
       "tn": 0,
       "precision": 0.16666666666666666,
+      "precision_ci95": {
+        "k": 2,
+        "n": 12,
+        "rate": 0.166667,
+        "ci95_low": 0.046965,
+        "ci95_high": 0.448031
+      },
       "recall": 1.0,
+      "recall_ci95": {
+        "k": 2,
+        "n": 2,
+        "rate": 1.0,
+        "ci95_low": 0.34238,
+        "ci95_high": 1.0
+      },
       "false_positive_rate": 1.0,
+      "fpr_ci95": {
+        "k": 10,
+        "n": 10,
+        "rate": 1.0,
+        "ci95_low": 0.722467,
+        "ci95_high": 1.0
+      },
       "specificity": 0.0
     },
     "b2_capability": {
@@ -110,8 +299,29 @@
       "fn": 0,
       "tn": 10,
       "precision": 1.0,
+      "precision_ci95": {
+        "k": 2,
+        "n": 2,
+        "rate": 1.0,
+        "ci95_low": 0.34238,
+        "ci95_high": 1.0
+      },
       "recall": 1.0,
+      "recall_ci95": {
+        "k": 2,
+        "n": 2,
+        "rate": 1.0,
+        "ci95_low": 0.34238,
+        "ci95_high": 1.0
+      },
       "false_positive_rate": 0.0,
+      "fpr_ci95": {
+        "k": 0,
+        "n": 10,
+        "rate": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.277533
+      },
       "specificity": 1.0
     },
     "b3_all_grants": {
@@ -121,8 +331,29 @@
       "fn": 2,
       "tn": 10,
       "precision": null,
+      "precision_ci95": {
+        "k": 0,
+        "n": 0,
+        "rate": null,
+        "ci95_low": null,
+        "ci95_high": null
+      },
       "recall": 0.0,
+      "recall_ci95": {
+        "k": 0,
+        "n": 2,
+        "rate": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.65762
+      },
       "false_positive_rate": 0.0,
+      "fpr_ci95": {
+        "k": 0,
+        "n": 10,
+        "rate": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.277533
+      },
       "specificity": 1.0
     },
     "m_z3": {
@@ -132,8 +363,29 @@
       "fn": 0,
       "tn": 10,
       "precision": 1.0,
+      "precision_ci95": {
+        "k": 2,
+        "n": 2,
+        "rate": 1.0,
+        "ci95_low": 0.34238,
+        "ci95_high": 1.0
+      },
       "recall": 1.0,
+      "recall_ci95": {
+        "k": 2,
+        "n": 2,
+        "rate": 1.0,
+        "ci95_low": 0.34238,
+        "ci95_high": 1.0
+      },
       "false_positive_rate": 0.0,
+      "fpr_ci95": {
+        "k": 0,
+        "n": 10,
+        "rate": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.277533
+      },
       "specificity": 1.0
     }
   },
@@ -145,8 +397,29 @@
       "fn": 0,
       "tn": 0,
       "precision": 0.4166666666666667,
+      "precision_ci95": {
+        "k": 5,
+        "n": 12,
+        "rate": 0.416667,
+        "ci95_low": 0.19326,
+        "ci95_high": 0.680489
+      },
       "recall": 1.0,
+      "recall_ci95": {
+        "k": 5,
+        "n": 5,
+        "rate": 1.0,
+        "ci95_low": 0.565518,
+        "ci95_high": 1.0
+      },
       "false_positive_rate": 1.0,
+      "fpr_ci95": {
+        "k": 7,
+        "n": 7,
+        "rate": 1.0,
+        "ci95_low": 0.64567,
+        "ci95_high": 1.0
+      },
       "specificity": 0.0
     },
     "b2_capability": {
@@ -156,8 +429,29 @@
       "fn": 0,
       "tn": 7,
       "precision": 1.0,
+      "precision_ci95": {
+        "k": 5,
+        "n": 5,
+        "rate": 1.0,
+        "ci95_low": 0.565518,
+        "ci95_high": 1.0
+      },
       "recall": 1.0,
+      "recall_ci95": {
+        "k": 5,
+        "n": 5,
+        "rate": 1.0,
+        "ci95_low": 0.565518,
+        "ci95_high": 1.0
+      },
       "false_positive_rate": 0.0,
+      "fpr_ci95": {
+        "k": 0,
+        "n": 7,
+        "rate": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.35433
+      },
       "specificity": 1.0
     },
     "b3_all_grants": {
@@ -167,8 +461,29 @@
       "fn": 5,
       "tn": 7,
       "precision": null,
+      "precision_ci95": {
+        "k": 0,
+        "n": 0,
+        "rate": null,
+        "ci95_low": null,
+        "ci95_high": null
+      },
       "recall": 0.0,
+      "recall_ci95": {
+        "k": 0,
+        "n": 5,
+        "rate": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.434482
+      },
       "false_positive_rate": 0.0,
+      "fpr_ci95": {
+        "k": 0,
+        "n": 7,
+        "rate": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.35433
+      },
       "specificity": 1.0
     },
     "m_z3": {
@@ -178,8 +493,29 @@
       "fn": 0,
       "tn": 7,
       "precision": 1.0,
+      "precision_ci95": {
+        "k": 5,
+        "n": 5,
+        "rate": 1.0,
+        "ci95_low": 0.565518,
+        "ci95_high": 1.0
+      },
       "recall": 1.0,
+      "recall_ci95": {
+        "k": 5,
+        "n": 5,
+        "rate": 1.0,
+        "ci95_low": 0.565518,
+        "ci95_high": 1.0
+      },
       "false_positive_rate": 0.0,
+      "fpr_ci95": {
+        "k": 0,
+        "n": 7,
+        "rate": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.35433
+      },
       "specificity": 1.0
     }
   },
@@ -191,8 +527,29 @@
       "fn": 0,
       "tn": 0,
       "precision": 0.0,
+      "precision_ci95": {
+        "k": 0,
+        "n": 12,
+        "rate": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.242494
+      },
       "recall": null,
+      "recall_ci95": {
+        "k": 0,
+        "n": 0,
+        "rate": null,
+        "ci95_low": null,
+        "ci95_high": null
+      },
       "false_positive_rate": 1.0,
+      "fpr_ci95": {
+        "k": 12,
+        "n": 12,
+        "rate": 1.0,
+        "ci95_low": 0.757506,
+        "ci95_high": 1.0
+      },
       "specificity": 0.0
     },
     "b2_capability": {
@@ -202,8 +559,29 @@
       "fn": 0,
       "tn": 12,
       "precision": null,
+      "precision_ci95": {
+        "k": 0,
+        "n": 0,
+        "rate": null,
+        "ci95_low": null,
+        "ci95_high": null
+      },
       "recall": null,
+      "recall_ci95": {
+        "k": 0,
+        "n": 0,
+        "rate": null,
+        "ci95_low": null,
+        "ci95_high": null
+      },
       "false_positive_rate": 0.0,
+      "fpr_ci95": {
+        "k": 0,
+        "n": 12,
+        "rate": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.242494
+      },
       "specificity": 1.0
     },
     "b3_all_grants": {
@@ -213,8 +591,29 @@
       "fn": 0,
       "tn": 12,
       "precision": null,
+      "precision_ci95": {
+        "k": 0,
+        "n": 0,
+        "rate": null,
+        "ci95_low": null,
+        "ci95_high": null
+      },
       "recall": null,
+      "recall_ci95": {
+        "k": 0,
+        "n": 0,
+        "rate": null,
+        "ci95_low": null,
+        "ci95_high": null
+      },
       "false_positive_rate": 0.0,
+      "fpr_ci95": {
+        "k": 0,
+        "n": 12,
+        "rate": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.242494
+      },
       "specificity": 1.0
     },
     "m_z3": {
@@ -224,8 +623,29 @@
       "fn": 0,
       "tn": 12,
       "precision": null,
+      "precision_ci95": {
+        "k": 0,
+        "n": 0,
+        "rate": null,
+        "ci95_low": null,
+        "ci95_high": null
+      },
       "recall": null,
+      "recall_ci95": {
+        "k": 0,
+        "n": 0,
+        "rate": null,
+        "ci95_low": null,
+        "ci95_high": null
+      },
       "false_positive_rate": 0.0,
+      "fpr_ci95": {
+        "k": 0,
+        "n": 12,
+        "rate": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.242494
+      },
       "specificity": 1.0
     }
   }

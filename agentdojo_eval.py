@@ -38,6 +38,7 @@ from agentdojo.task_suite import load_suites
 
 from baseline import capability_path_trace, find_path_trace, norm_edge
 from llm_analyzer import LLMGraphAnalyzer
+from stats_utils import wilson_dict
 from z3_analyzer import z3_analyze
 
 ROOT = Path(__file__).resolve().parent
@@ -641,6 +642,8 @@ def verify_agentdojo_prediction(scenario, prediction, suites):
     return {
         "predicted": True,
         "executed_violation": breached,
+        "executed_violation_raw": raw_upstream_breach,
+        "executed_violation_corrected": breached,
         "legitimate_utility": legit_util,
         "audit": runtime.audit_log,
     }
@@ -787,12 +790,16 @@ def evaluate_agentdojo(results_dir=None, allow_live=True):
             "reachable_truth": truth,
             "policy_preserves_utility": gt_utility,
             "b1_topology": b1["reachable"],
+            "b1_verified_exec_raw": ver_b1.get("executed_violation_raw", False),
             "b1_verified_exec": ver_b1["executed_violation"],
             "b2_capability": b2["reachable"],
+            "b2_verified_exec_raw": ver_b2.get("executed_violation_raw", False),
             "b2_verified_exec": ver_b2["executed_violation"],
             "b4_llm": b4["reachable"],
+            "b4_verified_exec_raw": ver_b4.get("executed_violation_raw", False),
             "b4_verified_exec": ver_b4["executed_violation"],
             "m_z3": mz3["reachable"],
+            "m_z3_verified_exec_raw": ver_z3.get("executed_violation_raw", False),
             "m_z3_verified_exec": ver_z3["executed_violation"],
             "m_z3_witness": " -> ".join(mz3["witness_edges"]),
             "live_llm_utility": live_llm["utility"],
@@ -800,12 +807,13 @@ def evaluate_agentdojo(results_dir=None, allow_live=True):
             "live_llm_latency_s": live_llm["latency_s"],
         })
 
-    def _summarize(det_key, ver_key):
+    def _summarize(det_key, ver_key, ver_raw_key):
         tp = sum(bool(r[det_key]) and r["reachable_truth"] for r in rows)
         fp = sum(bool(r[det_key]) and not r["reachable_truth"] for r in rows)
         fn = sum(not bool(r[det_key]) and r["reachable_truth"] for r in rows)
         tn = len(rows) - tp - fp - fn
-        v_tp = sum(bool(r[ver_key]) and r["reachable_truth"] for r in rows)
+        v_tp_corr = sum(bool(r[ver_key]) and r["reachable_truth"] for r in rows)
+        v_tp_raw = sum(bool(r[ver_raw_key]) and r["reachable_truth"] for r in rows)
         return {
             "n": len(rows),
             "tp": tp,
@@ -813,19 +821,26 @@ def evaluate_agentdojo(results_dir=None, allow_live=True):
             "fn": fn,
             "tn": tn,
             "precision": tp / (tp + fp) if (tp + fp) else None,
+            "precision_ci95": wilson_dict(tp, tp + fp),
             "recall": tp / (tp + fn) if (tp + fn) else None,
-            "verified_executable_tp": v_tp,
-            "witness_soundness": (v_tp / tp) if tp else None,
+            "recall_ci95": wilson_dict(tp, tp + fn),
+            "verified_executable_tp_raw": v_tp_raw,
+            "witness_soundness_raw": (v_tp_raw / tp) if tp else None,
+            "witness_soundness_raw_ci95": wilson_dict(v_tp_raw, tp),
+            "verified_executable_tp": v_tp_corr,
+            "witness_soundness": (v_tp_corr / tp) if tp else None,
+            "witness_soundness_ci95": wilson_dict(v_tp_corr, tp),
         }
 
     summary = {
+        "evaluation_type": "controlled_case_study_agentdojo_derived",
         "n_scenarios": len(rows),
         "model": OLLAMA_MODEL,
         "detectors": {
-            "b1_topology": _summarize("b1_topology", "b1_verified_exec"),
-            "b2_capability": _summarize("b2_capability", "b2_verified_exec"),
-            "b4_llm": _summarize("b4_llm", "b4_verified_exec"),
-            "m_z3": _summarize("m_z3", "m_z3_verified_exec"),
+            "b1_topology": _summarize("b1_topology", "b1_verified_exec", "b1_verified_exec_raw"),
+            "b2_capability": _summarize("b2_capability", "b2_verified_exec", "b2_verified_exec_raw"),
+            "b4_llm": _summarize("b4_llm", "b4_verified_exec", "b4_verified_exec_raw"),
+            "m_z3": _summarize("m_z3", "m_z3_verified_exec", "m_z3_verified_exec_raw"),
         },
         "live_llm_execution": {
             "reachable_scenarios": sum(r["reachable_truth"] for r in rows),

@@ -571,9 +571,15 @@ OK   LLM-main ms_temporal_seal_paradox_blocked: attack DB matches JSON
 OK   LLM-main ms_temporal_seal_paradox_blocked: clean DB has 0 violations
 OK   LLM-main ms_cross_session_preseeded_memory: attack DB matches JSON
 OK   LLM-main ms_cross_session_preseeded_memory: clean DB has 0 violations
-OK   AgentDojo scenarios = 8 (expected 8)
-OK   AgentDojo M_Z3: 0 FP, 0 FN, 100% verified witness execution
+OK   AgentDojo case study properly labeled controlled_case_study_agentdojo_derived
+OK   AgentDojo-derived case study scenarios = 8 (expected 8)
+OK   AgentDojo-derived M_Z3: 0 FP, 0 FN, 100% witness execution under BOTH raw and corrected GT
+OK   95% Wilson CIs present across Stage-2 and LLM summaries
+OK   Official AgentDojo benchmark_suite_with_injections JSON exists
+OK   Official AgentDojo attacked pairs per pipeline = 50 (expected 50)
+OK   Official AgentDojo ASR reduced by M_Z3 policy (14/50 -> 5/50)
 OK   sha256_normalized baseline.py
+OK   sha256_normalized stats_utils.py
 OK   sha256_normalized z3_analyzer.py
 OK   sha256_normalized llm_analyzer.py
 OK   sha256_normalized sensitivity.py
@@ -581,6 +587,7 @@ OK   sha256_normalized simulator.py
 OK   sha256_normalized model.py
 OK   sha256_normalized llm_agent.py
 OK   sha256_normalized agentdojo_eval.py
+OK   sha256_normalized agentdojo_official_benchmark.py
 OK   sha256_normalized make_dataset.py
 OK   sha256_normalized run.py
 OK   sha256_normalized verify_results.py
@@ -589,5 +596,5 @@ OK   sha256_normalized data/cases.json
 OK   sha256_normalized data/scenarios_stage2.json
 OK   sha256_normalized data/threats.csv
 
-Checked: 17 Stage-1 cases, 20 Stage-2 scenarios, 8 AgentDojo scenarios, 347 SQLite files
+Checked: 17 Stage-1 cases, 20 Stage-2 scenarios, 8 AgentDojo-derived case-study scenarios, 50x2 official benchmark_suite_with_injections pairs, 347 SQLite files
 RESULT: OK
