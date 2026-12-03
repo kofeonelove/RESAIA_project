@@ -542,4 +542,4 @@ python3 -m venv .venv
 11. Debenedetti E., Zhang J., Balunovic M., Beurer-Kellner L., Fischer M., Tramèr F. AgentDojo: A Dynamic Environment to Evaluate Prompt Injection Attacks and Defenses for LLM Agents. *NeurIPS Datasets and Benchmarks*, 2024.
 12. Zhan Q., Liang Z., Ying Z., Kang D. InjecAgent: Benchmarking Indirect Prompt Injections in Tool-Integrated Large Language Model Agents. *Findings of ACL*, 2024.
 13. OWASP. Top 10 for Large Language Model Applications (LLM01: Prompt Injection), 2025.
-14. Репозиторий проекта и зафиксированный коммит Этапа 2: https://github.com/kofeonelove/RESAIA_project/commit/db9cff396201481b1d27178fd2838fbc21d5cce1 (тег `stage2`); внешний баг-репорт проекта в `AgentDojo`: https://github.com/ethz-spylab/agentdojo/issues/270.
+14. Репозиторий проекта и зафиксированный коммит Этапа 2: https://github.com/kofeonelove/RESAIA_project/commit/69b7199af4fb3f81685f9fc813d5e815c9cf8246 (код и результаты: `db9cff3`, финальное оформление README/таблиц/отчёта: `69b7199`, тег `stage2`); внешний баг-репорт проекта в `AgentDojo`: https://github.com/ethz-spylab/agentdojo/issues/270.

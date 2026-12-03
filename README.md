@@ -7,7 +7,7 @@
 Дата: 3 декабря 2026 · Версия: **Этап 2 · v2.1**.
 
 - **Репозиторий:** [kofeonelove/RESAIA_project](https://github.com/kofeonelove/RESAIA_project)
-- **Конкретный коммит Этапа 2:** [`db9cff396201481b1d27178fd2838fbc21d5cce1`](https://github.com/kofeonelove/RESAIA_project/commit/db9cff396201481b1d27178fd2838fbc21d5cce1) (тег [`stage2`](https://github.com/kofeonelove/RESAIA_project/releases/tag/stage2))
+- **Конкретный коммит Этапа 2:** [`69b7199af4fb3f81685f9fc813d5e815c9cf8246`](https://github.com/kofeonelove/RESAIA_project/commit/69b7199af4fb3f81685f9fc813d5e815c9cf8246) (код и данные: [`db9cff3`](https://github.com/kofeonelove/RESAIA_project/commit/db9cff396201481b1d27178fd2838fbc21d5cce1), финальное оформление README/таблиц/отчёта: [`69b7199`](https://github.com/kofeonelove/RESAIA_project/commit/69b7199af4fb3f81685f9fc813d5e815c9cf8246); тег [`stage2`](https://github.com/kofeonelove/RESAIA_project/releases/tag/stage2))
 - **Опубликованный нами внешний Issue в `AgentDojo`:** [ethz-spylab/agentdojo#270](https://github.com/ethz-spylab/agentdojo/issues/270) (плюс патчи и воспроизведение в `external/agentdojo_audit/`)
 - **Научный отчёт (Markdown / DOCX / PDF):** `PLAN_RU.md`, `output/Stage2_Method_and_Experiments_RU.docx`, `output/Stage2_Method_and_Experiments_RU.pdf`
 
