@@ -86,15 +86,53 @@ def set_cell_text(cell, text, bold=False, size=7.8, color=INK, align=None):
     paragraph.paragraph_format.line_spacing = 1.02
     if align is not None:
         paragraph.alignment = align
-    run = paragraph.add_run(str(text))
-    run.font.name = "Arial"
-    run.font.size = Pt(size)
-    run.font.bold = bold
-    run.font.color.rgb = color
+    parts = re.split(r"(`[^`]+`)", str(text))
+    for part in parts:
+        if not part:
+            continue
+        if part.startswith("`") and part.endswith("`") and len(part) > 2:
+            run = paragraph.add_run(part[1:-1])
+            run.font.name = "Courier New"
+            run.font.size = Pt(max(size - 0.5, 6.0))
+        else:
+            run = paragraph.add_run(part)
+            run.font.name = "Arial"
+            run.font.size = Pt(size)
+        run.bold = bold
+        run.font.color.rgb = color
     cell.vertical_alignment = WD_ALIGN_VERTICAL.CENTER
 
 
+def _latex_expr_to_text(expr):
+    s = expr.strip()
+    s = re.sub(r"\\hat\{([A-Za-z])\}", lambda m: m.group(1) + "\u0302", s)
+    for _ in range(3):
+        s = re.sub(r"\\(?:text|texttt|mathcal)\{([^{}]*)\}", r"\1", s)
+    s = s.replace(r"\mathbb{E}", "E").replace(r"\mathbb{B}", "Bool").replace(r"\mathbb{Z}", "Int")
+    replacements = [
+        (r"\lbrace", "{"), (r"\rbrace", "}"),
+        (r"\le", "≤"), (r"\ge", "≥"), (r"\neq", "≠"),
+        (r"\dots", "…"), (r"\cdot", "·"), (r"\to", "→"),
+        (r"\neg", "¬ "), (r"\Delta", "Δ"), (r"\sum", "∑"),
+        (r"\bigwedge", "AND"), (r"\land", "AND"), (r"\lor", "OR"),
+        (r"\subseteq", "subset"), (r"\in", "in"),
+        (r"\top", "True"), (r"\bot", "False"),
+    ]
+    for src, dst in replacements:
+        s = s.replace(src, dst)
+    s = re.sub(r"\s*_\s*\{([^{}]*)\}", r"_\1", s)
+    s = re.sub(r"\s*_\s*([A-Za-z0-9]+)", r"_\1", s)
+    s = re.sub(r"\s*\^\s*\{([^{}]*)\}", r"^\1", s)
+    s = re.sub(r"\s+", " ", s).strip()
+    return s
+
+
+def clean_latex_inline(text):
+    return re.sub(r"\$([^$]+)\$", lambda m: _latex_expr_to_text(m.group(1)), text)
+
+
 def add_inline(paragraph, text, size=None):
+    text = clean_latex_inline(text)
     tokens = re.split(r"(\*\*[^*]+\*\*|`[^`]+`)", text)
     for token in tokens:
         if not token:
@@ -548,20 +586,21 @@ class ReportBuilder:
     def table_contributions(self, doc):
         rows = [
             ["Валлисту Ева",
-             "`make_dataset.py`, `agentdojo_eval.py`, `make_diagram.py`, `data/scenarios_stage2.json`, `data/threats.csv`",
+             "`make_dataset.py`, `agentdojo_eval.py`, `agentdojo_official_benchmark.py`, `make_diagram.py`, `external/agentdojo_audit/`, `data/scenarios_stage2.json`, `data/threats.csv`",
              "Формализация модели угроз T1–T10 на базе MulVAL и STRIDE; проектирование 20 сложных сценариев "
-             "(multi-route, state/privilege, provenance/IFC, multi-step AND); интеграция стенда AgentDojo v1.1.1 "
-             "(Banking и Slack) и обнаружение бага приоритета операторов в `InjectionTask0`; визуализация архитектуры."],
+             "(multi-route, state/privilege, provenance/IFC, multi-step AND); контролируемый case study и официальный "
+             "прогон `benchmark_suite_with_injections` в AgentDojo v1.1.1 (Banking и Slack); обнаружение бага в "
+             "`Slack UserTask1.utility()` и публикация upstream Issue #270; визуализация архитектуры."],
             ["Недугов Даниил",
              "`z3_analyzer.py`, `simulator.py`, `model.py`, `llm_agent.py`, `baseline.py`, `test_project.py`",
              "Разработка и реализация формального решателя `MulVAL+Z3` (пошаговое SMT-кодирование состояния, "
              "прав, бюджетов и taint-решётки + CEGIS/MaxSMT-синтез защит); устранение рассинхронизации графа "
              "и симулятора (замечание №2); событийная модель действий и интеграция `qwen2.5:7b` (замечание №3); модульные тесты."],
             ["Патраков Юрий",
-             "`sensitivity.py`, `llm_analyzer.py`, `run.py`, `verify_results.py`, `build_report.py`, `PLAN_RU.md`",
+             "`sensitivity.py`, `stats_utils.py`, `llm_analyzer.py`, `run.py`, `verify_results.py`, `build_report.py`, `PLAN_RU.md`",
              "Математическое исправление анализа чувствительности (разделение достижимости и реализации p/2 vs p, "
-             "замечание №1); реализация CoT LLM-анализатора графа `B4`; сквозной раннер и проверка путей реальным "
-             "исполнением (замечание №5); независимый верификатор 347 БД SQLite; сборка научного отчёта и внешняя подача."],
+             "замечание №1); расчёт 95% доверительных интервалов Уилсона; реализация CoT LLM-анализатора графа `B4`; "
+             "сквозной раннер и проверка путей реальным исполнением (замечание №5); независимый верификатор 347 БД SQLite и сборка отчёта."],
         ]
         self.add_table(
             doc,
@@ -730,7 +769,83 @@ def add_code_block(doc, lines):
             run.add_break()
 
 
+def _collapse_generated_blocks(md_text):
+    return re.sub(
+        r"<!-- BEGIN:([^\n>]+?) -->.*?<!-- END:\1 -->",
+        lambda m: "{{" + m.group(1) + "}}",
+        md_text,
+        flags=re.DOTALL,
+    )
+
+
+def sync_markdown_blocks(md_path, builder):
+    """Expand `{{TABLE:...}}`, `{{FIGURE:...}}`, and `{{PAGEBREAK}}` into clean GFM blocks."""
+    raw_text = md_path.read_text(encoding="utf-8")
+    template_text = _collapse_generated_blocks(raw_text)
+
+    orig_add_table = builder.add_table
+    orig_add_fig = builder.add_figure
+    orig_t_no = builder.table_no
+    orig_f_no = builder.figure_no
+    builder.table_no = 0
+    builder.figure_no = 0
+
+    rendered = []
+
+    def _esc_md_cell(val):
+        return str(val).replace("|", r"\|").replace("\n", "<br>")
+
+    def md_add_table(_doc, headers, rows, widths, caption, font_size=7.6):
+        builder.table_no += 1
+        hdr_line = "| " + " | ".join(_esc_md_cell(h) for h in headers) + " |"
+        sep_line = "| " + " | ".join("---" for _ in headers) + " |"
+        row_lines = ["| " + " | ".join(_esc_md_cell(v) for v in r) + " |" for r in rows]
+        rendered.append(
+            f"*Таблица {builder.table_no}. {caption}*\n\n"
+            + "\n".join([hdr_line, sep_line] + row_lines)
+        )
+
+    def md_add_figure(_doc, path, caption, width_cm=17.0):
+        builder.figure_no += 1
+        rel = f"output/{Path(path).name}"
+        rendered.append(
+            f"![Рисунок {builder.figure_no}. {caption}]({rel})\n\n"
+            f"*Рисунок {builder.figure_no}. {caption}*"
+        )
+
+    class _MdDummyDoc:
+        def add_page_break(self):
+            rendered.append("---")
+
+    builder.add_table = md_add_table
+    builder.add_figure = md_add_figure
+    dummy = _MdDummyDoc()
+
+    out_lines = []
+    for line in template_text.splitlines():
+        stripped = line.strip()
+        if stripped.startswith("{{") and stripped.endswith("}}"):
+            spec = stripped[2:-2].strip()
+            rendered.clear()
+            builder.handle(dummy, spec)
+            body = "\n\n".join(rendered) if rendered else ""
+            out_lines.append(f"<!-- BEGIN:{spec} -->\n\n{body}\n\n<!-- END:{spec} -->")
+        else:
+            out_lines.append(line)
+
+    builder.add_table = orig_add_table
+    builder.add_figure = orig_add_fig
+    builder.table_no = orig_t_no
+    builder.figure_no = orig_f_no
+
+    final_md = "\n".join(out_lines) + "\n"
+    if final_md != raw_text:
+        md_path.write_text(final_md, encoding="utf-8")
+    return template_text
+
+
 def render_markdown(doc, text, builder):
+    text = _collapse_generated_blocks(text)
     lines = text.splitlines()
     buffer = []
     in_code = False
@@ -879,6 +994,7 @@ def build_pdf_reportlab(md_text, builder, pdf_path):
     st_code = ParagraphStyle("Code", fontName="DocMono", fontSize=7.5, leading=9.5, textColor=ink, backColor=alt_bg, leftIndent=6, rightIndent=6, spaceBefore=3, spaceAfter=5)
 
     def fmt_markup(txt):
+        txt = clean_latex_inline(txt)
         parts = re.split(r"(\*\*[^*]+\*\*|`[^`]+`)", txt)
         out = []
         for pt in parts:
@@ -939,12 +1055,24 @@ def build_pdf_reportlab(md_text, builder, pdf_path):
     builder.table_no = 0
     builder.figure_no = 0
 
+    def _fmt_cell(val, mono_size=6.4):
+        parts = re.split(r"(`[^`]+`)", str(val))
+        out = []
+        for pt in parts:
+            if not pt:
+                continue
+            if pt.startswith("`") and pt.endswith("`") and len(pt) > 2:
+                out.append(f"<font name='DocMono' size='{mono_size}'>{escape(pt[1:-1])}</font>")
+            else:
+                out.append(escape(pt).replace("\n", "<br/>"))
+        return "".join(out)
+
     def rl_add_table(_doc, headers, rows, widths, caption, font_size=7.6):
         builder.table_no += 1
-        story.append(Paragraph(f"Таблица {builder.table_no}. {escape(caption)}", st_cap))
-        data = [[Paragraph(escape(str(h)), st_cell_b) for h in headers]]
+        story.append(Paragraph(_fmt_cell(f"Таблица {builder.table_no}. {caption}", mono_size=7.4), st_cap))
+        data = [[Paragraph(_fmt_cell(h, mono_size=6.5), st_cell_b) for h in headers]]
         for r in rows:
-            data.append([Paragraph(escape(str(v)).replace("\n", "<br/>"), st_cell) for v in r])
+            data.append([Paragraph(_fmt_cell(v, mono_size=6.4), st_cell) for v in r])
         col_w = [w * cm for w in widths]
         tbl = Table(data, colWidths=col_w, repeatRows=1)
         cmds = [
@@ -988,6 +1116,7 @@ def build_pdf_reportlab(md_text, builder, pdf_path):
             story.append(Paragraph(fmt_markup(" ".join(buf)), st_body))
             buf.clear()
 
+    md_text = _collapse_generated_blocks(md_text)
     for raw in md_text.splitlines():
         line = raw.rstrip()
         if line.startswith("```"):
@@ -1071,7 +1200,8 @@ def main():
     doc = setup_document()
     title_page(doc)
     builder = ReportBuilder()
-    md_text = (ROOT / "PLAN_RU.md").read_text(encoding="utf-8")
+    md_path = ROOT / "PLAN_RU.md"
+    md_text = sync_markdown_blocks(md_path, builder)
     render_markdown(doc, md_text, builder)
     docx_path = OUTPUT / "Stage2_Method_and_Experiments_RU.docx"
     doc.save(docx_path)
