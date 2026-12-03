@@ -527,6 +527,26 @@ python3 -m venv .venv
 
 <!-- END:TABLE:timeline -->
 
+### 8.3. Внешний исследовательский вклад и план подачи
+
+В соответствии с требованиями курса (регистрация и публикация собственного репозитория сами по себе не считаются внешним вкладом) команда сочетает **уже опубликованный внешний вклад** в промышленный open-source бенчмарк с подачей исследовательской работы на профильный международный хакатон **Apart Research** (`https://apartresearch.com/sprints`), стартующий **4 декабря 2026 года**:
+
+<!-- BEGIN:TABLE:external_submission -->
+
+*Таблица 14. План внешней исследовательской подачи, статус участия, сроки, подтверждённый вклад и запасные варианты.*
+
+| Площадка / канал | Статус участия | Что именно отправляем / подтверждение | Сроки |
+| --- | --- | --- | --- |
+| Основная площадка · Apart Research: Threat Intelligence & Threat Modelling Hackathon (apartresearch.com/sprints) | Готовимся к старту (открывается 4 декабря 2026) | Исследовательский отчёт (research write-up) и воспроизводимый бенчмарк по верифицируемому моделированию угроз для ИИ-агентов: сравнение `MulVAL+Z3` против CoT LLM-анализа угроз (`B4`) с проверкой исполнимости путей и защитой в `AgentDojo`. | 4–6 декабря 2026 (отправка работы до 6 декабря; ссылка-подтверждение — к Этапу 3, 8 декабря) |
+| Уже поданный внешний вклад · `ethz-spylab/agentdojo` (NeurIPS 2024) | Опубликован Issue #270; готовится Pull Request с патчем и тестами | Подтверждённый внешний баг-репорт https://github.com/ethz-spylab/agentdojo/issues/270 (новый двусторонний дефект `Slack UserTask1.utility()` + репродьюсер и патч в `external/agentdojo_audit/`); далее — отправка PR с исправлением и unit-тестами. | Issue #270 опубликован 3 декабря 2026; PR с фиксом — до 8 декабря 2026 |
+| Запасной вариант 1 · Pull Request в `ethz-spylab/agentdojo` + Zenodo DOI | Запасной (патч и скрипт воспроизведения уже готовы в репозитории) | Полноценный Pull Request в `ethz-spylab/agentdojo` (исправление `Slack UserTask1.utility()` + регрессионный тест) и публикация препринта с открытым артефактом и DOI на Zenodo. | До 8–10 декабря 2026 (к сдаче Этапов 3–4) |
+| Запасной вариант 2 · Apart Research: Agent Attribution Hackathon (apartresearch.com/sprints) | Запасной (следующий спринт площадки) | Отправка расширенной работы по разграничению действий агента, происхождению данных (IFC/provenance) и формальной верификации политик. | 11–13 декабря 2026 (подтверждение подачи до финального срока) |
+
+<!-- END:TABLE:external_submission -->
+
+- **Подтверждение уже выполненного внешнего вклада:** публичный Issue `ethz-spylab/agentdojo#270` (**https://github.com/ethz-spylab/agentdojo/issues/270**) с воспроизводимым дефектом функции оценки `Slack UserTask1.utility()`, а также готовый патч и скрипт воспроизведения в `external/agentdojo_audit/`.
+- **Подтверждение подачи на Apart Research (к Этапу 3, до 8 декабря):** после отправки итогового research write-up на **Threat Intelligence & Threat Modelling Hackathon (4–6 декабря 2026)** в отчёт Этапа 3 и README будет добавлена публичная ссылка на опубликованную работу на `apartresearch.com` (и/или открытый Pull Request в `ethz-spylab/agentdojo`).
+
 ## 9. Источники
 
 1. Phillips C., Swiler L. P. A Graph-Based System for Network-Vulnerability Analysis. *Proceedings of the New Security Paradigms Workshop (NSPW)*, ACM, 1998, pp. 71–79.

@@ -85,6 +85,12 @@ python3 -m venv .venv
 
 ---
 
+## Внешний исследовательский вклад и план подачи
+
+- **Уже опубликованный внешний вклад (подтверждение):** публичный баг-репорт [ethz-spylab/agentdojo#270](https://github.com/ethz-spylab/agentdojo/issues/270) (новый двусторонний дефект `Slack UserTask1.utility()` + репродьюсер и патч в `external/agentdojo_audit/`).
+- **Основная площадка (старт 4 декабря 2026):** **Apart Research — Threat Intelligence & Threat Modelling Hackathon** ([apartresearch.com/sprints](https://apartresearch.com/sprints), **4–6 декабря 2026**, онлайн). Статус: подготовка к старту 4 декабря; планируем отправить research write-up и воспроизводимый бенчмарк по формальному моделированию угроз ИИ-агентов (`MulVAL+Z3` против LLM-анализа угроз `B4` и защиты в `AgentDojo`) до дедлайна **6 декабря 2026** (подтверждение подачи — к Этапу 3, 8 декабря).
+- **Запасные варианты:** (1) отправка полноценного **Pull Request** с фиксом и unit-тестами для Issue `#270` в `ethz-spylab/agentdojo` + публикация препринта с DOI на Zenodo (до **8–10 декабря**); (2) следующий спринт **Apart Research — Agent Attribution Hackathon** (**11–13 декабря 2026**).
+
 ## Конкретный вклад участников
 
 - **Валлисту Ева** — формализация модели угроз T1–T10 (STRIDE + MulVAL), разработка 20 сложных сценариев Этапа 2 (`make_dataset.py`, `data/scenarios_stage2.json`), контролируемый case study и официальный бенчмарк `AgentDojo` (`agentdojo_eval.py`, `agentdojo_official_benchmark.py`, внешний Issue [#270](https://github.com/ethz-spylab/agentdojo/issues/270)), визуализация (`make_diagram.py`).

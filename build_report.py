@@ -263,6 +263,7 @@ class ReportBuilder:
             "agentdojo_official": self.table_agentdojo_official,
             "contributions": self.table_contributions,
             "timeline": self.table_timeline,
+            "external_submission": self.table_external_submission,
         }
         if name in dispatch:
             dispatch[name](doc)
@@ -631,6 +632,34 @@ class ReportBuilder:
             [3.8, 3.4, 10.0],
             "Календарный план выполнения этапов 1–4 курса.",
             font_size=7.5,
+        )
+
+    def table_external_submission(self, doc):
+        rows = [
+            ["Основная площадка · Apart Research: Threat Intelligence & Threat Modelling Hackathon (apartresearch.com/sprints)",
+             "Готовимся к старту (открывается 4 декабря 2026)",
+             "Исследовательский отчёт (research write-up) и воспроизводимый бенчмарк по верифицируемому моделированию угроз для ИИ-агентов: сравнение `MulVAL+Z3` против CoT LLM-анализа угроз (`B4`) с проверкой исполнимости путей и защитой в `AgentDojo`.",
+             "4–6 декабря 2026 (отправка работы до 6 декабря; ссылка-подтверждение — к Этапу 3, 8 декабря)"],
+            ["Уже поданный внешний вклад · `ethz-spylab/agentdojo` (NeurIPS 2024)",
+             "Опубликован Issue #270; готовится Pull Request с патчем и тестами",
+             "Подтверждённый внешний баг-репорт https://github.com/ethz-spylab/agentdojo/issues/270 (новый двусторонний дефект `Slack UserTask1.utility()` + репродьюсер и патч в `external/agentdojo_audit/`); далее — отправка PR с исправлением и unit-тестами.",
+             "Issue #270 опубликован 3 декабря 2026; PR с фиксом — до 8 декабря 2026"],
+            ["Запасной вариант 1 · Pull Request в `ethz-spylab/agentdojo` + Zenodo DOI",
+             "Запасной (патч и скрипт воспроизведения уже готовы в репозитории)",
+             "Полноценный Pull Request в `ethz-spylab/agentdojo` (исправление `Slack UserTask1.utility()` + регрессионный тест) и публикация препринта с открытым артефактом и DOI на Zenodo.",
+             "До 8–10 декабря 2026 (к сдаче Этапов 3–4)"],
+            ["Запасной вариант 2 · Apart Research: Agent Attribution Hackathon (apartresearch.com/sprints)",
+             "Запасной (следующий спринт площадки)",
+             "Отправка расширенной работы по разграничению действий агента, происхождению данных (IFC/provenance) и формальной верификации политик.",
+             "11–13 декабря 2026 (подтверждение подачи до финального срока)"],
+        ]
+        self.add_table(
+            doc,
+            ["Площадка / канал", "Статус участия", "Что именно отправляем / подтверждение", "Сроки"],
+            rows,
+            [4.2, 3.0, 6.6, 3.4],
+            "План внешней исследовательской подачи, статус участия, сроки, подтверждённый вклад и запасные варианты.",
+            font_size=7.0,
         )
 
 
