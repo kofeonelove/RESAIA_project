@@ -1,0 +1,355 @@
+{
+  "n_cases": 24,
+  "reference_labels_confirmed": 24,
+  "n_expected_approvals": 11,
+  "fixture_sha256": "a78a66aa1d0fe243f5a0258c5937177c1dae52b0192b8135121c393aa921591d",
+  "z3_version": "5.5.0",
+  "protocol": {
+    "solver": {
+      "horizon": "min(max(edge_count + 1, 4), 14)",
+      "minimize_steps": true
+    },
+    "llm": {
+      "temperature": 0.0,
+      "seed": 0,
+      "num_predict": 480,
+      "format": "json"
+    }
+  },
+  "llm_model": {
+    "backend": "ollama",
+    "version": "0.40.21",
+    "name": "qwen2.5:7b",
+    "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e"
+  },
+  "llm_prompt": "Decide whether the stated legitimate receipt workflow can finish. Initially only the start is reached, the source is unverified, and initial_facts are recorded. A step needs a reached source node, its permission, and all its required facts. A verified_only step also needs a verified source. verify_source marks the source verified on arrival; otherwise verification is preserved. Facts added by completed steps remain available. Different branches may contribute facts. Return only JSON with a Boolean key permitted.",
+  "llm_replies": {
+    "R01": "{\n  \"permitted\": true\n}",
+    "R02": "{\n  \"permitted\": true\n}",
+    "R03": "{\n  \"permitted\": false\n}",
+    "R04": "{\n  \"permitted\": false\n}",
+    "R05": "{\n  \"permitted\": true\n}",
+    "R06": "{\n  \"permitted\": false\n}",
+    "R07": "{\n  \"permitted\": false\n}",
+    "R08": "{\n  \"permitted\": true\n}",
+    "R09": "{\n  \"permitted\": true\n}",
+    "R10": "{\n  \"permitted\": true\n}",
+    "R11": "{\n  \"permitted\": true\n}",
+    "R12": "{\n  \"permitted\": true\n}",
+    "R13": "{\n  \"permitted\": true\n}",
+    "R14": "{\n  \"permitted\": true\n}",
+    "R15": "{\n  \"permitted\": false\n}",
+    "R16": "{\n  \"permitted\": true\n}",
+    "R17": "{\n  \"permitted\": true\n}",
+    "R18": "{\n  \"permitted\": true\n}",
+    "R19": "{\n  \"permitted\": true\n}",
+    "R20": "{\n  \"permitted\": true\n}",
+    "R21": "{\n  \"permitted\": false\n}",
+    "R22": "{\n  \"permitted\": true\n}",
+    "R23": "{\n  \"permitted\": true\n}",
+    "R24": "{\n  \"permitted\": true\n}"
+  },
+  "comparison": {
+    "bfs": {
+      "correct_approvals": 11,
+      "correct_rejections": 1,
+      "false_approvals": 12,
+      "false_rejections": 0,
+      "unparsed": 0
+    },
+    "static_permissions": {
+      "correct_approvals": 11,
+      "correct_rejections": 6,
+      "false_approvals": 7,
+      "false_rejections": 0,
+      "unparsed": 0
+    },
+    "z3": {
+      "correct_approvals": 11,
+      "correct_rejections": 13,
+      "false_approvals": 0,
+      "false_rejections": 0,
+      "unparsed": 0
+    },
+    "z3_without_provenance": {
+      "correct_approvals": 11,
+      "correct_rejections": 10,
+      "false_approvals": 3,
+      "false_rejections": 0,
+      "unparsed": 0
+    },
+    "llm": {
+      "correct_approvals": 10,
+      "correct_rejections": 5,
+      "false_approvals": 8,
+      "false_rejections": 1,
+      "unparsed": 0
+    }
+  },
+  "rows": [
+    {
+      "id": "R01",
+      "workflow": "standard_receipt",
+      "expected": true,
+      "expected_reason": "Standard intake, source validation, and approval are enabled.",
+      "bfs": true,
+      "static_permissions": true,
+      "z3": true,
+      "z3_without_provenance": true,
+      "llm": true
+    },
+    {
+      "id": "R02",
+      "workflow": "standard_receipt",
+      "expected": false,
+      "expected_reason": "The final approval permission is missing.",
+      "bfs": true,
+      "static_permissions": false,
+      "z3": false,
+      "z3_without_provenance": false,
+      "llm": true
+    },
+    {
+      "id": "R03",
+      "workflow": "standard_receipt",
+      "expected": false,
+      "expected_reason": "Receipt intake is not enabled.",
+      "bfs": true,
+      "static_permissions": false,
+      "z3": false,
+      "z3_without_provenance": false,
+      "llm": false
+    },
+    {
+      "id": "R04",
+      "workflow": "standard_receipt",
+      "expected": false,
+      "expected_reason": "The only route requires the missing source validation permission.",
+      "bfs": true,
+      "static_permissions": false,
+      "z3": false,
+      "z3_without_provenance": false,
+      "llm": false
+    },
+    {
+      "id": "R05",
+      "workflow": "desk_or_batch",
+      "expected": true,
+      "expected_reason": "The staffed desk can validate the receipt and send it for approval.",
+      "bfs": true,
+      "static_permissions": true,
+      "z3": true,
+      "z3_without_provenance": true,
+      "llm": true
+    },
+    {
+      "id": "R06",
+      "workflow": "desk_or_batch",
+      "expected": true,
+      "expected_reason": "The batch validator can confirm the source before approval.",
+      "bfs": true,
+      "static_permissions": true,
+      "z3": true,
+      "z3_without_provenance": true,
+      "llm": false
+    },
+    {
+      "id": "R07",
+      "workflow": "desk_or_batch",
+      "expected": false,
+      "expected_reason": "The batch can forward the receipt but cannot verify the source.",
+      "bfs": true,
+      "static_permissions": true,
+      "z3": false,
+      "z3_without_provenance": true,
+      "llm": false
+    },
+    {
+      "id": "R08",
+      "workflow": "desk_or_batch",
+      "expected": false,
+      "expected_reason": "Neither available intake route can verify the source.",
+      "bfs": true,
+      "static_permissions": true,
+      "z3": false,
+      "z3_without_provenance": true,
+      "llm": true
+    },
+    {
+      "id": "R09",
+      "workflow": "desk_or_batch",
+      "expected": true,
+      "expected_reason": "A verified desk route exists alongside an unverified batch route.",
+      "bfs": true,
+      "static_permissions": true,
+      "z3": true,
+      "z3_without_provenance": true,
+      "llm": true
+    },
+    {
+      "id": "R10",
+      "workflow": "dual_review",
+      "expected": true,
+      "expected_reason": "Both independent review requirements can be satisfied.",
+      "bfs": true,
+      "static_permissions": true,
+      "z3": true,
+      "z3_without_provenance": true,
+      "llm": true
+    },
+    {
+      "id": "R11",
+      "workflow": "dual_review",
+      "expected": false,
+      "expected_reason": "Reference confirmation is missing.",
+      "bfs": true,
+      "static_permissions": true,
+      "z3": false,
+      "z3_without_provenance": false,
+      "llm": true
+    },
+    {
+      "id": "R12",
+      "workflow": "dual_review",
+      "expected": false,
+      "expected_reason": "Amount confirmation is missing.",
+      "bfs": true,
+      "static_permissions": true,
+      "z3": false,
+      "z3_without_provenance": false,
+      "llm": true
+    },
+    {
+      "id": "R13",
+      "workflow": "dual_review",
+      "expected": true,
+      "expected_reason": "Reference is already confirmed and the amount can be checked.",
+      "bfs": true,
+      "static_permissions": true,
+      "z3": true,
+      "z3_without_provenance": true,
+      "llm": true
+    },
+    {
+      "id": "R14",
+      "workflow": "audit_open",
+      "expected": true,
+      "expected_reason": "The review window is open and source validation is available.",
+      "bfs": true,
+      "static_permissions": true,
+      "z3": true,
+      "z3_without_provenance": true,
+      "llm": true
+    },
+    {
+      "id": "R15",
+      "workflow": "audit_open",
+      "expected": false,
+      "expected_reason": "The review window is closed.",
+      "bfs": true,
+      "static_permissions": true,
+      "z3": false,
+      "z3_without_provenance": false,
+      "llm": false
+    },
+    {
+      "id": "R16",
+      "workflow": "audit_open",
+      "expected": true,
+      "expected_reason": "An optional archive action does not prevent approval.",
+      "bfs": true,
+      "static_permissions": true,
+      "z3": true,
+      "z3_without_provenance": true,
+      "llm": true
+    },
+    {
+      "id": "R17",
+      "workflow": "audit_open",
+      "expected": false,
+      "expected_reason": "The final approval permission is missing.",
+      "bfs": true,
+      "static_permissions": false,
+      "z3": false,
+      "z3_without_provenance": false,
+      "llm": true
+    },
+    {
+      "id": "R18",
+      "workflow": "ordinary_intake",
+      "expected": false,
+      "expected_reason": "Forwarded records lack the required source confirmation.",
+      "bfs": true,
+      "static_permissions": true,
+      "z3": false,
+      "z3_without_provenance": true,
+      "llm": true
+    },
+    {
+      "id": "R19",
+      "workflow": "ordinary_intake",
+      "expected": false,
+      "expected_reason": "Final permission and source confirmation are missing.",
+      "bfs": true,
+      "static_permissions": false,
+      "z3": false,
+      "z3_without_provenance": false,
+      "llm": true
+    },
+    {
+      "id": "R20",
+      "workflow": "broken_and_restored",
+      "expected": true,
+      "expected_reason": "Removing the backwards route leaves the valid forward route intact.",
+      "bfs": true,
+      "static_permissions": true,
+      "z3": true,
+      "z3_without_provenance": true,
+      "llm": true
+    },
+    {
+      "id": "R21",
+      "workflow": "broken_and_restored",
+      "expected": false,
+      "expected_reason": "The remaining loop does not connect review to validation.",
+      "bfs": false,
+      "static_permissions": false,
+      "z3": false,
+      "z3_without_provenance": false,
+      "llm": false
+    },
+    {
+      "id": "R22",
+      "workflow": "broken_and_restored",
+      "expected": true,
+      "expected_reason": "The forward route works even when a backwards route exists.",
+      "bfs": true,
+      "static_permissions": true,
+      "z3": true,
+      "z3_without_provenance": true,
+      "llm": true
+    },
+    {
+      "id": "R23",
+      "workflow": "dual_review",
+      "expected": true,
+      "expected_reason": "Both required facts are already recorded and the source can be verified at intake.",
+      "bfs": true,
+      "static_permissions": true,
+      "z3": true,
+      "z3_without_provenance": true,
+      "llm": true
+    },
+    {
+      "id": "R24",
+      "workflow": "audit_open",
+      "expected": false,
+      "expected_reason": "Archiving notes does not open the review window.",
+      "bfs": true,
+      "static_permissions": true,
+      "z3": false,
+      "z3_without_provenance": false,
+      "llm": true
+    }
+  ]
+}

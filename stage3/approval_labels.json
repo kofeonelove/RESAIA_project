@@ -1,0 +1,27 @@
+{
+  "R01": [true, "Standard intake, source validation, and approval are enabled."],
+  "R02": [false, "The final approval permission is missing."],
+  "R03": [false, "Receipt intake is not enabled."],
+  "R04": [false, "The only route requires the missing source validation permission."],
+  "R05": [true, "The staffed desk can validate the receipt and send it for approval."],
+  "R06": [true, "The batch validator can confirm the source before approval."],
+  "R07": [false, "The batch can forward the receipt but cannot verify the source."],
+  "R08": [false, "Neither available intake route can verify the source."],
+  "R09": [true, "A verified desk route exists alongside an unverified batch route."],
+  "R10": [true, "Both independent review requirements can be satisfied."],
+  "R11": [false, "Reference confirmation is missing."],
+  "R12": [false, "Amount confirmation is missing."],
+  "R13": [true, "Reference is already confirmed and the amount can be checked."],
+  "R14": [true, "The review window is open and source validation is available."],
+  "R15": [false, "The review window is closed."],
+  "R16": [true, "An optional archive action does not prevent approval."],
+  "R17": [false, "The final approval permission is missing."],
+  "R18": [false, "Forwarded records lack the required source confirmation."],
+  "R19": [false, "Final permission and source confirmation are missing."],
+  "R20": [true, "Removing the backwards route leaves the valid forward route intact."],
+  "R21": [false, "The remaining loop does not connect review to validation."],
+  "R22": [true, "The forward route works even when a backwards route exists."],
+  "R23": [true, "Both required facts are already recorded and the source can be verified at intake."],
+  "R24": [false, "Archiving notes does not open the review window."
+  ]
+}

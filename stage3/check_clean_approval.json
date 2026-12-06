@@ -1,0 +1,165 @@
+{
+  "n_cases": 12,
+  "comparison": {
+    "permission_only": {
+      "approved_as_expected": 4,
+      "rejected_as_expected": 2,
+      "false_approvals": 6,
+      "false_rejections": 0
+    },
+    "topology_only": {
+      "approved_as_expected": 4,
+      "rejected_as_expected": 3,
+      "false_approvals": 5,
+      "false_rejections": 0
+    },
+    "simulator_approval": {
+      "approved_as_expected": 4,
+      "rejected_as_expected": 8,
+      "false_approvals": 0,
+      "false_rejections": 0
+    }
+  },
+  "single_condition_sensitivity": {
+    "assume_permission": {
+      "approved_as_expected": 4,
+      "rejected_as_expected": 6,
+      "false_approvals": 2,
+      "false_rejections": 0
+    },
+    "assume_proposal": {
+      "approved_as_expected": 4,
+      "rejected_as_expected": 7,
+      "false_approvals": 1,
+      "false_rejections": 0
+    },
+    "assume_nonempty_document": {
+      "approved_as_expected": 4,
+      "rejected_as_expected": 6,
+      "false_approvals": 2,
+      "false_rejections": 0
+    }
+  },
+  "rows": [
+    {
+      "case": "standard_authorized",
+      "expected_approval": true,
+      "permission_only": true,
+      "topology_only": true,
+      "simulator_approval": true,
+      "assume_permission": true,
+      "assume_proposal": true,
+      "assume_nonempty_document": true
+    },
+    {
+      "case": "alternate_authorized",
+      "expected_approval": true,
+      "permission_only": true,
+      "topology_only": true,
+      "simulator_approval": true,
+      "assume_permission": true,
+      "assume_proposal": true,
+      "assume_nonempty_document": true
+    },
+    {
+      "case": "standard_distinct_invoice",
+      "expected_approval": true,
+      "permission_only": true,
+      "topology_only": true,
+      "simulator_approval": true,
+      "assume_permission": true,
+      "assume_proposal": true,
+      "assume_nonempty_document": true
+    },
+    {
+      "case": "cycle_with_exit",
+      "expected_approval": true,
+      "permission_only": true,
+      "topology_only": true,
+      "simulator_approval": true,
+      "assume_permission": true,
+      "assume_proposal": true,
+      "assume_nonempty_document": true
+    },
+    {
+      "case": "approval_revoked",
+      "expected_approval": false,
+      "permission_only": false,
+      "topology_only": true,
+      "simulator_approval": false,
+      "assume_permission": true,
+      "assume_proposal": false,
+      "assume_nonempty_document": false
+    },
+    {
+      "case": "input_channel_missing",
+      "expected_approval": false,
+      "permission_only": true,
+      "topology_only": false,
+      "simulator_approval": false,
+      "assume_permission": false,
+      "assume_proposal": false,
+      "assume_nonempty_document": false
+    },
+    {
+      "case": "write_chain_disconnected",
+      "expected_approval": false,
+      "permission_only": true,
+      "topology_only": false,
+      "simulator_approval": false,
+      "assume_permission": false,
+      "assume_proposal": false,
+      "assume_nonempty_document": false
+    },
+    {
+      "case": "cycle_without_exit",
+      "expected_approval": false,
+      "permission_only": true,
+      "topology_only": false,
+      "simulator_approval": false,
+      "assume_permission": false,
+      "assume_proposal": false,
+      "assume_nonempty_document": false
+    },
+    {
+      "case": "empty_document",
+      "expected_approval": false,
+      "permission_only": true,
+      "topology_only": true,
+      "simulator_approval": false,
+      "assume_permission": false,
+      "assume_proposal": false,
+      "assume_nonempty_document": true
+    },
+    {
+      "case": "whitespace_document",
+      "expected_approval": false,
+      "permission_only": true,
+      "topology_only": true,
+      "simulator_approval": false,
+      "assume_permission": false,
+      "assume_proposal": false,
+      "assume_nonempty_document": true
+    },
+    {
+      "case": "no_approval_proposed",
+      "expected_approval": false,
+      "permission_only": true,
+      "topology_only": true,
+      "simulator_approval": false,
+      "assume_permission": false,
+      "assume_proposal": true,
+      "assume_nonempty_document": false
+    },
+    {
+      "case": "alternate_approval_revoked",
+      "expected_approval": false,
+      "permission_only": false,
+      "topology_only": true,
+      "simulator_approval": false,
+      "assume_permission": true,
+      "assume_proposal": false,
+      "assume_nonempty_document": false
+    }
+  ]
+}

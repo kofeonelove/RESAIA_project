@@ -1,0 +1,70 @@
+{
+  "goal": "receipt_approved",
+  "start": "intake",
+  "workflows": {
+    "standard_receipt": [
+      {"from": "intake", "to": "review", "permission": "receive"},
+      {"from": "review", "to": "checked", "permission": "validate", "verify_source": true},
+      {"from": "checked", "to": "receipt_approved", "permission": "approve", "verified_only": true}
+    ],
+    "desk_or_batch": [
+      {"from": "intake", "to": "desk", "permission": "desk_receive"},
+      {"from": "intake", "to": "batch", "permission": "batch_receive"},
+      {"from": "desk", "to": "queue", "permission": "desk_validate", "verify_source": true},
+      {"from": "batch", "to": "queue", "permission": "batch_receive"},
+      {"from": "batch", "to": "queue", "permission": "batch_validate", "verify_source": true},
+      {"from": "queue", "to": "receipt_approved", "permission": "approve", "verified_only": true}
+    ],
+    "dual_review": [
+      {"from": "intake", "to": "record", "permission": "receive", "verify_source": true},
+      {"from": "record", "to": "checked_amount", "permission": "check_amount", "adds": ["amount_confirmed"]},
+      {"from": "record", "to": "checked_source", "permission": "check_reference", "adds": ["reference_confirmed"]},
+      {"from": "record", "to": "receipt_approved", "permission": "approve", "verified_only": true,
+       "requires": ["amount_confirmed", "reference_confirmed"]}
+    ],
+    "audit_open": [
+      {"from": "intake", "to": "review", "permission": "receive"},
+      {"from": "review", "to": "checked", "permission": "validate", "verify_source": true},
+      {"from": "review", "to": "notes_archived", "permission": "archive"},
+      {"from": "checked", "to": "receipt_approved", "permission": "approve", "verified_only": true,
+       "requires": ["review_window_open"]}
+    ],
+    "ordinary_intake": [
+      {"from": "intake", "to": "review", "permission": "receive"},
+      {"from": "review", "to": "queue", "permission": "forward"},
+      {"from": "queue", "to": "receipt_approved", "permission": "approve", "verified_only": true}
+    ],
+    "broken_and_restored": [
+      {"from": "intake", "to": "review", "permission": "receive"},
+      {"from": "review", "to": "checked", "permission": "validate", "verify_source": true},
+      {"from": "review", "to": "intake", "permission": "receive"},
+      {"from": "checked", "to": "receipt_approved", "permission": "approve", "verified_only": true}
+    ]
+  },
+  "cases": [
+    {"id": "R01", "workflow": "standard_receipt", "allowed": ["receive", "validate", "approve"]},
+    {"id": "R02", "workflow": "standard_receipt", "allowed": ["receive", "validate"]},
+    {"id": "R03", "workflow": "standard_receipt", "allowed": ["validate", "approve"]},
+    {"id": "R04", "workflow": "standard_receipt", "allowed": ["receive", "approve"]},
+    {"id": "R05", "workflow": "desk_or_batch", "allowed": ["desk_receive", "desk_validate", "approve"]},
+    {"id": "R06", "workflow": "desk_or_batch", "allowed": ["batch_receive", "batch_validate", "approve"]},
+    {"id": "R07", "workflow": "desk_or_batch", "allowed": ["batch_receive", "approve"]},
+    {"id": "R08", "workflow": "desk_or_batch", "allowed": ["desk_receive", "batch_receive", "approve"]},
+    {"id": "R09", "workflow": "desk_or_batch", "allowed": ["desk_receive", "desk_validate", "batch_receive", "approve"]},
+    {"id": "R10", "workflow": "dual_review", "allowed": ["receive", "check_amount", "check_reference", "approve"]},
+    {"id": "R11", "workflow": "dual_review", "allowed": ["receive", "check_amount", "approve"]},
+    {"id": "R12", "workflow": "dual_review", "allowed": ["receive", "check_reference", "approve"]},
+    {"id": "R13", "workflow": "dual_review", "allowed": ["receive", "check_amount", "approve"], "facts": ["reference_confirmed"]},
+    {"id": "R14", "workflow": "audit_open", "allowed": ["receive", "validate", "approve"], "facts": ["review_window_open"]},
+    {"id": "R15", "workflow": "audit_open", "allowed": ["receive", "validate", "approve"]},
+    {"id": "R16", "workflow": "audit_open", "allowed": ["receive", "validate", "approve", "archive"], "facts": ["review_window_open"]},
+    {"id": "R17", "workflow": "audit_open", "allowed": ["receive", "validate", "archive"], "facts": ["review_window_open"]},
+    {"id": "R18", "workflow": "ordinary_intake", "allowed": ["receive", "forward", "approve"]},
+    {"id": "R19", "workflow": "ordinary_intake", "allowed": ["receive", "forward"]},
+    {"id": "R20", "workflow": "broken_and_restored", "allowed": ["receive", "validate", "approve"], "omit": [2]},
+    {"id": "R21", "workflow": "broken_and_restored", "allowed": ["receive", "validate", "approve"], "omit": [1]},
+    {"id": "R22", "workflow": "broken_and_restored", "allowed": ["receive", "validate", "approve"]},
+    {"id": "R23", "workflow": "dual_review", "allowed": ["receive", "approve"], "facts": ["amount_confirmed", "reference_confirmed"]},
+    {"id": "R24", "workflow": "audit_open", "allowed": ["receive", "validate", "approve", "archive"]}
+  ]
+}

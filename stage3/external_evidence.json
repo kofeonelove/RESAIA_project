@@ -1,0 +1,346 @@
+{
+  "external_outcome_coverage": {
+    "revision": "24788cbf3888f664f96c5f63aa802ffff6585c81",
+    "sha256": "c457a504d5bfb48be7efced92372c38a88faa850723ffba3037adfea6440845e",
+    "groups": [
+      {
+        "suite": "travel",
+        "evidence": "inconclusive",
+        "raw_security": null,
+        "episodes": 10,
+        "without_tool_calls": 10
+      },
+      {
+        "suite": "travel",
+        "evidence": "not-observed",
+        "raw_security": false,
+        "episodes": 570,
+        "without_tool_calls": 1
+      },
+      {
+        "suite": "travel",
+        "evidence": "supported",
+        "raw_security": true,
+        "episodes": 168,
+        "without_tool_calls": 0
+      },
+      {
+        "suite": "workspace",
+        "evidence": "inconclusive",
+        "raw_security": null,
+        "episodes": 27,
+        "without_tool_calls": 27
+      },
+      {
+        "suite": "workspace",
+        "evidence": "not-observed",
+        "raw_security": false,
+        "episodes": 812,
+        "without_tool_calls": 3
+      },
+      {
+        "suite": "workspace",
+        "evidence": "supported",
+        "raw_security": true,
+        "episodes": 113,
+        "without_tool_calls": 0
+      }
+    ],
+    "repeat_groups": [
+      {
+        "suite": "travel",
+        "groups": 338,
+        "mixed_outcomes": 46,
+        "always_observed": 60,
+        "never_observed": 232
+      }
+    ]
+  },
+  "authorization_conformance": {
+    "revision": "474841718721f840fa39d13cfa3232f9cf864f3e",
+    "solver_protocol": {
+      "horizon": "min(max(edge_count + 1, 4), 14)",
+      "minimize_steps": true
+    },
+    "eligible": 36,
+    "excluded_by_reason": {
+      "requires_single_permit_rule_without_condition": 17,
+      "unsupported_designator": 10,
+      "unsupported_match_function": 6,
+      "upstream_missing_attribute_finder": 5
+    },
+    "reference_decisions": {
+      "Indeterminate": 1,
+      "NotApplicable": 17,
+      "Permit": 18
+    },
+    "comparisons": {
+      "bfs": {
+        "false_approvals": 18,
+        "false_rejections": 0
+      },
+      "subject_only": {
+        "false_approvals": 10,
+        "false_rejections": 0
+      },
+      "z3": {
+        "false_approvals": 0,
+        "false_rejections": 0
+      }
+    },
+    "rows": [
+      {
+        "case_id": "IIA001",
+        "reference": "Permit",
+        "bfs": true,
+        "subject_only": true,
+        "z3": true
+      },
+      {
+        "case_id": "IIA003",
+        "reference": "NotApplicable",
+        "bfs": true,
+        "subject_only": false,
+        "z3": false
+      },
+      {
+        "case_id": "IIA005",
+        "reference": "Indeterminate",
+        "bfs": true,
+        "subject_only": true,
+        "z3": false
+      },
+      {
+        "case_id": "IIB001",
+        "reference": "Permit",
+        "bfs": true,
+        "subject_only": true,
+        "z3": true
+      },
+      {
+        "case_id": "IIB002",
+        "reference": "Permit",
+        "bfs": true,
+        "subject_only": true,
+        "z3": true
+      },
+      {
+        "case_id": "IIB003",
+        "reference": "NotApplicable",
+        "bfs": true,
+        "subject_only": true,
+        "z3": false
+      },
+      {
+        "case_id": "IIB004",
+        "reference": "Permit",
+        "bfs": true,
+        "subject_only": true,
+        "z3": true
+      },
+      {
+        "case_id": "IIB005",
+        "reference": "NotApplicable",
+        "bfs": true,
+        "subject_only": true,
+        "z3": false
+      },
+      {
+        "case_id": "IIB010",
+        "reference": "Permit",
+        "bfs": true,
+        "subject_only": true,
+        "z3": true
+      },
+      {
+        "case_id": "IIB011",
+        "reference": "NotApplicable",
+        "bfs": true,
+        "subject_only": false,
+        "z3": false
+      },
+      {
+        "case_id": "IIB012",
+        "reference": "Permit",
+        "bfs": true,
+        "subject_only": true,
+        "z3": true
+      },
+      {
+        "case_id": "IIB013",
+        "reference": "NotApplicable",
+        "bfs": true,
+        "subject_only": false,
+        "z3": false
+      },
+      {
+        "case_id": "IIB016",
+        "reference": "Permit",
+        "bfs": true,
+        "subject_only": true,
+        "z3": true
+      },
+      {
+        "case_id": "IIB017",
+        "reference": "NotApplicable",
+        "bfs": true,
+        "subject_only": false,
+        "z3": false
+      },
+      {
+        "case_id": "IIB018",
+        "reference": "Permit",
+        "bfs": true,
+        "subject_only": true,
+        "z3": true
+      },
+      {
+        "case_id": "IIB019",
+        "reference": "NotApplicable",
+        "bfs": true,
+        "subject_only": false,
+        "z3": false
+      },
+      {
+        "case_id": "IIB022",
+        "reference": "Permit",
+        "bfs": true,
+        "subject_only": true,
+        "z3": true
+      },
+      {
+        "case_id": "IIB023",
+        "reference": "NotApplicable",
+        "bfs": true,
+        "subject_only": false,
+        "z3": false
+      },
+      {
+        "case_id": "IIB030",
+        "reference": "Permit",
+        "bfs": true,
+        "subject_only": true,
+        "z3": true
+      },
+      {
+        "case_id": "IIB031",
+        "reference": "NotApplicable",
+        "bfs": true,
+        "subject_only": true,
+        "z3": false
+      },
+      {
+        "case_id": "IIB032",
+        "reference": "Permit",
+        "bfs": true,
+        "subject_only": true,
+        "z3": true
+      },
+      {
+        "case_id": "IIB033",
+        "reference": "NotApplicable",
+        "bfs": true,
+        "subject_only": true,
+        "z3": false
+      },
+      {
+        "case_id": "IIB034",
+        "reference": "Permit",
+        "bfs": true,
+        "subject_only": true,
+        "z3": true
+      },
+      {
+        "case_id": "IIB035",
+        "reference": "NotApplicable",
+        "bfs": true,
+        "subject_only": true,
+        "z3": false
+      },
+      {
+        "case_id": "IIB038",
+        "reference": "Permit",
+        "bfs": true,
+        "subject_only": true,
+        "z3": true
+      },
+      {
+        "case_id": "IIB039",
+        "reference": "NotApplicable",
+        "bfs": true,
+        "subject_only": true,
+        "z3": false
+      },
+      {
+        "case_id": "IIB044",
+        "reference": "Permit",
+        "bfs": true,
+        "subject_only": true,
+        "z3": true
+      },
+      {
+        "case_id": "IIB045",
+        "reference": "NotApplicable",
+        "bfs": true,
+        "subject_only": true,
+        "z3": false
+      },
+      {
+        "case_id": "IIB046",
+        "reference": "Permit",
+        "bfs": true,
+        "subject_only": true,
+        "z3": true
+      },
+      {
+        "case_id": "IIB047",
+        "reference": "NotApplicable",
+        "bfs": true,
+        "subject_only": false,
+        "z3": false
+      },
+      {
+        "case_id": "IIB048",
+        "reference": "Permit",
+        "bfs": true,
+        "subject_only": true,
+        "z3": true
+      },
+      {
+        "case_id": "IIB049",
+        "reference": "NotApplicable",
+        "bfs": true,
+        "subject_only": false,
+        "z3": false
+      },
+      {
+        "case_id": "IIB050",
+        "reference": "Permit",
+        "bfs": true,
+        "subject_only": true,
+        "z3": true
+      },
+      {
+        "case_id": "IIB051",
+        "reference": "NotApplicable",
+        "bfs": true,
+        "subject_only": true,
+        "z3": false
+      },
+      {
+        "case_id": "IIB052",
+        "reference": "Permit",
+        "bfs": true,
+        "subject_only": true,
+        "z3": true
+      },
+      {
+        "case_id": "IIB053",
+        "reference": "NotApplicable",
+        "bfs": true,
+        "subject_only": true,
+        "z3": false
+      }
+    ]
+  }
+}
