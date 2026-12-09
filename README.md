@@ -8,7 +8,7 @@
 Дата: 9 декабря 2026.
 
 - **Репозиторий:** [kofeonelove/RESAIA_project](https://github.com/kofeonelove/RESAIA_project)
-- **Сдача Этапа 3 (тег `stage3`):** коммит [`814a41997a952a0772b7bf04d8aa22a1a5625453`](https://github.com/kofeonelove/RESAIA_project/commit/814a41997a952a0772b7bf04d8aa22a1a5625453), отчёт [Markdown](output/Stage3_Method_and_Experiments_RU.md) / [PDF](output/Stage3_Method_and_Experiments_RU.pdf).
+- **Сдача Этапа 3 (тег `stage3`):** коммит кода и результатов [`507271d3ea53158b6f6900708bd1988f2a0799a2`](https://github.com/kofeonelove/RESAIA_project/commit/507271d3ea53158b6f6900708bd1988f2a0799a2), отчёт [Markdown](output/Stage3_Method_and_Experiments_RU.md) / [PDF](output/Stage3_Method_and_Experiments_RU.pdf).
 - **Архив первоначальной сдачи Этапа 2:** тег [`stage2`](https://github.com/kofeonelove/RESAIA_project/releases/tag/stage2).
 - **Опубликованный нами внешний Issue в `AgentDojo`:** [ethz-spylab/agentdojo#270](https://github.com/ethz-spylab/agentdojo/issues/270) (плюс патчи и воспроизведение в `external/agentdojo_audit/`)
 - **Научный отчёт Этапа 3:** [Markdown](output/Stage3_Method_and_Experiments_RU.md), [PDF](output/Stage3_Method_and_Experiments_RU.pdf). Подробный отчёт Этапа 2 с приложениями: [Markdown](PLAN_RU.md), [DOCX](output/Stage2_Method_and_Experiments_RU.docx), [PDF](output/Stage2_Method_and_Experiments_RU.pdf).
