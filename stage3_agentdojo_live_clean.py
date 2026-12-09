@@ -3,6 +3,7 @@
 import json
 from importlib.metadata import version
 from pathlib import Path
+from tempfile import NamedTemporaryFile
 from time import perf_counter
 from urllib.request import urlopen
 
@@ -83,7 +84,18 @@ def main():
                 "wall_s": perf_counter() - start, "solver_or_logic_us": executor.decision_us,
                 "policy_denials": executor.denials, "other_tool_errors": executor.tool_errors,
             })
-            OUT.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
+    pending = None
+    try:
+        with NamedTemporaryFile(
+            dir=OUT.parent, prefix=f".{OUT.name}.", mode="w", encoding="utf-8", delete=False
+        ) as handle:
+            pending = Path(handle.name)
+            json.dump(result, handle, indent=2)
+            handle.write("\n")
+        pending.replace(OUT)
+    finally:
+        if pending is not None:
+            pending.unlink(missing_ok=True)
     print(OUT)
 
 
