@@ -1,17 +1,17 @@
 # RESAIA · Project F
 
-## Этап 2 · v2.2
+## Этап 3 · v3.0
 
-**Формальная проверка авторизации в агентных системах обработки документов.** Второй этап сравнивает Z3 и BFS по полному состоянию на единых правилах, отделяет ограниченную проверку от полной и учитывает законные задачи при выборе защит. На 24 моделях решения совпали. В параллельной модели с 16 проверками Z3 выиграл по времени, BFS использовал меньше памяти.
+**Формальная проверка авторизации в агентных системах обработки документов.** На 24 новых сценариях Z3 и BFS по полному состоянию совпали (24/24), поиск связности дал 12/24. Z3 быстрее только на параллельной модели с 16 проверками; BFS использует меньше памяти. Минимальный отзыв прав не гарантирует полезность: в двух из четырёх профилей пришлось отозвать больше прав, в одном ограничения несовместимы.
 
 Команда: **Валлисту Ева, Недугов Даниил, Патраков Юрий**.  
 Дата: 9 декабря 2026.
 
 - **Репозиторий:** [kofeonelove/RESAIA_project](https://github.com/kofeonelove/RESAIA_project)
-- **Сдача Этапа 3 (тег `stage3`):** коммит кода и результатов [`894e8c10b4c44a2e655d6a398c4e31d0fb918da7`](https://github.com/kofeonelove/RESAIA_project/commit/894e8c10b4c44a2e655d6a398c4e31d0fb918da7), отчёт [Markdown](output/Stage3_Method_and_Experiments_RU.md) / [PDF](output/Stage3_Method_and_Experiments_RU.pdf).
+- **Сдача Этапа 3 (тег `stage3`):** коммит [`814a41997a952a0772b7bf04d8aa22a1a5625453`](https://github.com/kofeonelove/RESAIA_project/commit/814a41997a952a0772b7bf04d8aa22a1a5625453), отчёт [Markdown](output/Stage3_Method_and_Experiments_RU.md) / [PDF](output/Stage3_Method_and_Experiments_RU.pdf).
 - **Архив первоначальной сдачи Этапа 2:** тег [`stage2`](https://github.com/kofeonelove/RESAIA_project/releases/tag/stage2).
 - **Опубликованный нами внешний Issue в `AgentDojo`:** [ethz-spylab/agentdojo#270](https://github.com/ethz-spylab/agentdojo/issues/270) (плюс патчи и воспроизведение в `external/agentdojo_audit/`)
-- **Научный отчёт:** [Markdown](PLAN_RU.md), [DOCX](output/Stage2_Method_and_Experiments_RU.docx), [PDF](output/Stage2_Method_and_Experiments_RU.pdf).
+- **Научный отчёт Этапа 3:** [Markdown](output/Stage3_Method_and_Experiments_RU.md), [PDF](output/Stage3_Method_and_Experiments_RU.pdf). Подробный отчёт Этапа 2 с приложениями: [Markdown](PLAN_RU.md), [DOCX](output/Stage2_Method_and_Experiments_RU.docx), [PDF](output/Stage2_Method_and_Experiments_RU.pdf).
 - **Формальное сравнение:** [исходные замеры](results/stage2_formal_comparison.json). Для повторения выполните `python -m authorization_benchmark --out results/stage2_formal_comparison_reproduced.json` с `z3-solver==5.5.0.0`.
 - **Пошаговая сверка штатной записи:** `python -m approval_trace_audit`. Модель и симулятор совпали на 188 переходах в 56 прогонах, включая контроль удаления последнего ребра обязательного маршрута. [Протоколы проверки](results/stage2_approval_trace_audit.json).
 - **Штатные задачи AgentDojo:** `python -m agentdojo_clean_comparison` с `agentdojo==0.1.35`. Три режима исполняют фиксированные эталонные вызовы. [Результаты и разбор архивных меток](results/stage2_agentdojo_clean_comparison.json).
@@ -68,7 +68,7 @@
 
 ## Этап 3. Новая выборка и аудит журналов
 
-На 24 сценариях штатного согласования Z3 совпал с ожидаемыми решениями во всех случаях. Без учёта происхождения данных возникло три ошибочных одобрения. В таблице этапа 3 BFS проверяет связность графа. Эти же 24 сценария повторно использованы для сравнения с BFS по полному состоянию в [отчёте этапа 2](PLAN_RU.md). Отрицательный ответ Z3 на этапе 3 относится к заданному горизонту.
+На 24 сценариях штатного согласования Z3 совпал с ожидаемыми решениями во всех случаях, BFS по полному состоянию — тоже 24/24; поиск связности дал 12/24. Без учёта происхождения данных возникло три ошибочных одобрения. В таблице этапа 3 теперь есть обе строки BFS; подробные замеры времени и памяти — в [отчёте этапа 2](PLAN_RU.md). Отрицательный ответ Z3 на этапе 3 относится к заданному горизонту.
 
 Прогон `qwen2.5:7b` через Ollama с параметрами этапа 2 (`seed=0`, `temperature=0`, `num_predict=480`) дал 15 верных решений из 24, восемь ошибочных одобрений и один ошибочный отказ. Неопределённые ответы Z3 сохраняются отдельно. На 36 эталонах XACML прямой логический предикат и Z3 дали одинаковые решения и совпали с эталоном во всех случаях. Исходные ответы Qwen и результаты внешней проверки сохранены в [results/](results/).
 
@@ -111,7 +111,7 @@ python3 -m venv .venv
 ## Внешний исследовательский вклад и план подачи
 
 - **Уже опубликованный внешний вклад (подтверждение):** публичный баг-репорт [ethz-spylab/agentdojo#270](https://github.com/ethz-spylab/agentdojo/issues/270) (новый двусторонний дефект `Slack UserTask1.utility()` + репродьюсер и патч в `external/agentdojo_audit/`).
-- **Основная площадка — Apart Research.** Англоязычный PDF подготовлен. Подтверждение участия и отправки пока не зафиксировано. Срок подачи — 6 декабря, 23:59 AoE. После отправки приложить подтверждение к сдаче в Moodle. [Threat Intelligence & Threat Modelling Hackathon](https://apartresearch.com/sprints/threat-intelligence-threat-modelling-2026).
+- **Основная площадка — Apart Research.** Англоязычный PDF подготовлен, но **на 9 декабря подтверждения отправки нет**: в основную сдачу этапа 3 работа не приложена. Срок подачи — 6 декабря, 23:59 AoE. Нужно либо явно указать статус «не подано» и приложить fallback, либо после отправки добавить квитанцию/ссылку. [Threat Intelligence & Threat Modelling Hackathon](https://apartresearch.com/sprints/threat-intelligence-threat-modelling-2026).
 - **Запасной вариант.** Подать исправление метрики AgentDojo с регрессионным тестом до 11 декабря. Спринт Agent Attribution 11–13 декабря можно использовать после согласования срока с преподавателем. [Agent Attribution Hackathon](https://apartresearch.com/sprints/agent-attribution-2026).
 
 ## Вклад участников

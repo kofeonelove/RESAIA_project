@@ -1040,7 +1040,7 @@ def find_soffice():
     return None
 
 
-def build_pdf_reportlab(md_text, builder, pdf_path, footer_label=None, doc_title=None):
+def build_pdf_reportlab(md_text, builder, pdf_path, footer_label=None, doc_title=None, compact=False):
     """Direct Cyrillic vector PDF builder via ReportLab when LibreOffice is absent."""
     try:
         from xml.sax.saxutils import escape
@@ -1097,13 +1097,15 @@ def build_pdf_reportlab(md_text, builder, pdf_path, footer_label=None, doc_title
     hdr_bg = colors.HexColor("#D9EEF0")
     alt_bg = colors.HexColor("#F4F7FA")
 
-    st_body = ParagraphStyle("Body", fontName="DocSans", fontSize=9.6, leading=13.0, textColor=ink, spaceAfter=4)
-    st_h2 = ParagraphStyle("H2", fontName="DocSans-Bold", fontSize=12.2, leading=15.5, textColor=ink, spaceBefore=10, spaceAfter=4, keepWithNext=True)
-    st_h3 = ParagraphStyle("H3", fontName="DocSans-Bold", fontSize=10.5, leading=13.5, textColor=teal, spaceBefore=8, spaceAfter=3, keepWithNext=True)
-    st_cap = ParagraphStyle("Cap", fontName="DocSans-Italic", fontSize=8.0, leading=10.5, textColor=muted, spaceBefore=5, spaceAfter=3)
-    st_cell = ParagraphStyle("Cell", fontName="DocSans", fontSize=6.8, leading=8.6, textColor=ink)
-    st_cell_b = ParagraphStyle("CellB", fontName="DocSans-Bold", fontSize=6.9, leading=8.8, textColor=ink)
-    st_code = ParagraphStyle("Code", fontName="DocMono", fontSize=7.5, leading=9.5, textColor=ink, backColor=alt_bg, leftIndent=6, rightIndent=6, spaceBefore=3, spaceAfter=5)
+    body_size = 9.2 if compact else 9.6
+    body_leading = 12.2 if compact else 13.0
+    st_body = ParagraphStyle("Body", fontName="DocSans", fontSize=body_size, leading=body_leading, textColor=ink, spaceAfter=3 if compact else 4)
+    st_h2 = ParagraphStyle("H2", fontName="DocSans-Bold", fontSize=11.8 if compact else 12.2, leading=14.8 if compact else 15.5, textColor=ink, spaceBefore=8 if compact else 10, spaceAfter=3 if compact else 4, keepWithNext=True)
+    st_h3 = ParagraphStyle("H3", fontName="DocSans-Bold", fontSize=10.2 if compact else 10.5, leading=13.0 if compact else 13.5, textColor=teal, spaceBefore=6 if compact else 8, spaceAfter=2 if compact else 3, keepWithNext=True)
+    st_cap = ParagraphStyle("Cap", fontName="DocSans-Italic", fontSize=7.8 if compact else 8.0, leading=10.0 if compact else 10.5, textColor=muted, spaceBefore=4 if compact else 5, spaceAfter=2 if compact else 3)
+    st_cell = ParagraphStyle("Cell", fontName="DocSans", fontSize=6.5 if compact else 6.8, leading=8.2 if compact else 8.6, textColor=ink)
+    st_cell_b = ParagraphStyle("CellB", fontName="DocSans-Bold", fontSize=6.6 if compact else 6.9, leading=8.4 if compact else 8.8, textColor=ink)
+    st_code = ParagraphStyle("Code", fontName="DocMono", fontSize=7.2 if compact else 7.5, leading=9.2 if compact else 9.5, textColor=ink, backColor=alt_bg, leftIndent=6, rightIndent=6, spaceBefore=3, spaceAfter=4)
 
     def fmt_markup(txt):
         txt = clean_latex_inline(txt)
@@ -1248,10 +1250,10 @@ def build_pdf_reportlab(md_text, builder, pdf_path, footer_label=None, doc_title
     pdf_doc = SimpleDocTemplate(
         str(pdf_path),
         pagesize=A4,
-        leftMargin=1.8 * cm,
-        rightMargin=1.8 * cm,
-        topMargin=1.7 * cm,
-        bottomMargin=1.7 * cm,
+        leftMargin=(1.55 if compact else 1.8) * cm,
+        rightMargin=(1.55 if compact else 1.8) * cm,
+        topMargin=(1.45 if compact else 1.7) * cm,
+        bottomMargin=(1.45 if compact else 1.7) * cm,
         title=doc_title or meta.TITLE,
         author=meta.TEAM,
     )
@@ -1309,6 +1311,7 @@ def main():
             stage3_pdf,
             footer_label="Project F · Этап 3",
             doc_title="RESAIA · Отчёт по третьему этапу",
+            compact=True,
         )
         print(stage3_pdf)
 
