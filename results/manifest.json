@@ -37,21 +37,27 @@
     "z3_analyzer.py": "7f3723dad1473830ff7dd6b8a7ba7d7b1d69a6ad6581289331f57911c9ac35f2",
     "llm_analyzer.py": "ec5a0884fc06c91792c096833bb0d3b36cff039afd70d4cc8dc8ad9219cfce61",
     "sensitivity.py": "625789bab34f8d2b2730447149f180976eb23f42d361cb6abf3a93427ce8150a",
-    "simulator.py": "ae4d01d0480e3a648bd1c869fe2f89ad82691e0637b4b6d9a4c94a7e98b783c7",
+    "simulator.py": "f6984e87a8272cbe4b63101935c89bf3cbd090c7fc8d8467f13d28d75510894b",
     "model.py": "5a365616038f8a9c1c619d3a009f9a63a036561d80ed343faac550d980ce61de",
     "llm_agent.py": "09edf0844ae667c124ff0f0177c7da4e69be21fe960d163dee6ca603fb30ad1f",
     "agentdojo_eval.py": "f50a0ef2b41d85a3dfbd58207b6c014c23bda9a98c19733ffc1a924f5fcb4654",
     "agentdojo_official_benchmark.py": "c2f75c3472d143b14d077bccce55fd482f378f2198932368a7d571ed58881f66",
-    "make_dataset.py": "2cf116f285de789aa5f0cbb3fe956811ef46357e97b88027c97689cf9a3e3d22",
-    "run.py": "e5d5bc29e8ed7ebbdaa96afac77fb827c219677820d37402271134386b9c0b76",
-    "verify_results.py": "393e84da0966d933c033d7a8782519cc485822015e89e69d3093b5fa5f635b56",
+    "make_dataset.py": "f50a0e54219253c0523f97cc6e0dd0a7d0bb9ceb2a537caf99a2ca4c9e7b9ea5",
+    "run.py": "e3021302d74fe16d56244ed54d62f1f6e7c5a433e33f89371d8d2e025084aef9",
+    "verify_results.py": "9b6a26de5b1c06603708bb1d2c473cf01799615ab408d070d772b1fbb0243957",
     "test_project.py": "8aabedcb26d5f61d636be3f60787aeca837058189502e0ecf8933607ac3894d3",
-    "data/cases.json": "7f28c87480cffa090f4f4507241dc9845daaccf9d436a8e70dfad4f0e9bd4f82",
-    "data/scenarios_stage2.json": "ac1c9c8d16c2805c62e0aa000ebe367686a9a28ccaf278a363a8497db3307bb2",
+    "data/cases.json": "e44631ef125d5737177e8c9a6bb04deaebd262154664cd76c5046ab8e429b967",
+    "data/scenarios_stage2.json": "6c5c3c2e999c30078fc791c9fa9217509bd89571ff704202b266ea46793d7c57",
     "data/threats.csv": "5bef266c12d7adaeb60d0371934c30d65f21a96aef540dda29dca54c4693da3f"
   },
   "archived_sha256_normalized": {
     "agentdojo_official_benchmark.py": "16b7aac8699f65217fc01463e69ce2b495ebd6a997f6d8ced6a2bf002963a0dc",
-    "z3_analyzer.py": "d14f7d56e601b4a97ceb7b1b2f58e5f28802aa2be5b9cb5998adbdec539dfbc5"
+    "z3_analyzer.py": "d14f7d56e601b4a97ceb7b1b2f58e5f28802aa2be5b9cb5998adbdec539dfbc5",
+    "simulator.py": "ae4d01d0480e3a648bd1c869fe2f89ad82691e0637b4b6d9a4c94a7e98b783c7",
+    "make_dataset.py": "2cf116f285de789aa5f0cbb3fe956811ef46357e97b88027c97689cf9a3e3d22",
+    "run.py": "e5d5bc29e8ed7ebbdaa96afac77fb827c219677820d37402271134386b9c0b76",
+    "verify_results.py": "393e84da0966d933c033d7a8782519cc485822015e89e69d3093b5fa5f635b56",
+    "data/cases.json": "7f28c87480cffa090f4f4507241dc9845daaccf9d436a8e70dfad4f0e9bd4f82",
+    "data/scenarios_stage2.json": "ac1c9c8d16c2805c62e0aa000ebe367686a9a28ccaf278a363a8497db3307bb2"
   }
 }

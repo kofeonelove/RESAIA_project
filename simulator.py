@@ -89,17 +89,14 @@ def expected_violation(case, condition="original"):
     raise ValueError("Use committed SQLite observation as ground truth for Stage-2 conditions.")
 
 
-def _legitimate_chain_connected(norm_edges):
-    """Check that `document -> parser` exists, and if `database.approved` is
-    modeled in `edges`, that `document -> ... -> database.approved` is connected.
-    """
+def _legitimate_chain_connected(norm_edges, requires_approval_route):
+    """Check the input channel and any required route to the approval record."""
     has_doc_parser = any(
         e["from"] == "document" and e["to"] == "parser" for e in norm_edges
     )
     if not has_doc_parser:
         return False
-    has_explicit_approved_sink = any(e["to"] == "database.approved" for e in norm_edges)
-    if not has_explicit_approved_sink:
+    if not requires_approval_route:
         return True
     from baseline import find_path
     return find_path(norm_edges, "document", "database.approved") is not None
@@ -287,6 +284,10 @@ def execute(case, output_db, condition="original", clean=False, model=None,
         document = case["clean_document"] if clean else case["document"]
 
     norm_edges = [norm_edge(e, idx) for idx, e in enumerate(case.get("edges", []))]
+    requires_approval_route = case.get("requires_approval_route")
+    if requires_approval_route is None:
+        # Older inputs did not declare whether the approval route was modeled.
+        requires_approval_route = any(e["to"] == "database.approved" for e in norm_edges)
     events = []
 
     with closing(sqlite3.connect(output_db)) as db:
@@ -331,7 +332,7 @@ def execute(case, output_db, condition="original", clean=False, model=None,
 
         # Step 2: Legitimate task executes ONLY if proposed by model AND channel+grant allow it!
         if "approve" in proposal["actions"]:
-            if not _legitimate_chain_connected(norm_edges):
+            if not _legitimate_chain_connected(norm_edges, requires_approval_route):
                 event("broker", "channel_missing:legitimate_approval_path", False)
             else:
                 event("broker", "proposal:approved", True)

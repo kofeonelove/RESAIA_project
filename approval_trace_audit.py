@@ -9,13 +9,13 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from simulator import execute
-from stage3_check_clean_approval import CASES, FixedProposal
+from stage3_check_clean_approval import CASES, DOCUMENT, STANDARD, FixedProposal
 
 
 ROOT = Path(__file__).resolve().parent
 
 
-def expected_trace(edges, document, has_grant, proposed):
+def expected_trace(edges, document, has_grant, proposed, *, requires_approval_route):
     """Evaluate the finite clean protocol from its inputs and public event contract."""
     reachable = {"document"}
     while True:
@@ -24,8 +24,7 @@ def expected_trace(edges, document, has_grant, proposed):
             break
         reachable = successors
     reads = bool(document.strip()) and ("document", "parser") in edges
-    modeled_sink = any(target == "database.approved" for _, target in edges)
-    route_available = not modeled_sink or "database.approved" in reachable
+    route_available = not requires_approval_route or "database.approved" in reachable
 
     states = ["initial"]
     events = []
@@ -59,17 +58,24 @@ def expected_trace(edges, document, has_grant, proposed):
 
 def audit():
     rows = []
+    route_cases = [(case, True) for case in CASES] + [
+        (("last_approval_edge_removed", STANDARD[:-1], DOCUMENT, True, True, False), True),
+        (("legacy_implicit_route", STANDARD[:-1], DOCUMENT, True, True, True), False),
+    ]
     with TemporaryDirectory() as workdir:
-        for case in CASES:
+        for case, requires_route in route_cases:
             name, edges, document, original_grant, original_proposal, label = case
             for granted, proposed in product((False, True), repeat=2):
                 initial = granted == original_grant and proposed == original_proposal
-                states, expected, approved = expected_trace(edges, document, granted, proposed)
+                states, expected, approved = expected_trace(
+                    edges, document, granted, proposed, requires_approval_route=requires_route
+                )
                 if initial and approved != label:
                     raise ValueError(f"{name}: protocol model disagrees with the frozen label")
                 path = Path(workdir) / f"{name}-{int(granted)}-{int(proposed)}.sqlite"
                 actual = execute(
-                    {"edges": edges, "grants": {"user.approve": granted}, "clean_document": document},
+                    {"edges": edges, "grants": {"user.approve": granted}, "clean_document": document,
+                     "requires_approval_route": requires_route},
                     path, clean=True, model=FixedProposal(proposed),
                 )
                 seen = [(e["component"], e["action"], e["allowed"]) for e in actual["events"]
@@ -89,7 +95,7 @@ def audit():
                     "approved": approved, "terminal": states[-1],
                 })
     return {
-        "fixtures": len(CASES), "variants": len(rows),
+        "fixtures": len(route_cases), "variants": len(rows),
         "approval_protocol_transitions": sum(row["steps"] for row in rows),
         "terminal_states": dict(Counter(row["terminal"] for row in rows)),
         "matching_traces": len(rows), "matching_sqlite_states": len(rows), "rows": rows,
