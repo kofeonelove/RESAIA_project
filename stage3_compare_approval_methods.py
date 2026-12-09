@@ -61,9 +61,9 @@ def solve(case, edges, grants):
         {"edges": edges, "grants": grants, "initial_facts": case["initial_facts"]},
         start=case["start"], goal=case["goal"],
     )
-    if result["status"] not in {"sat", "unsat"}:
+    if result["status"] not in {"sat", "unsat", "unknown"}:
         raise ValueError(f"Z3 returned {result['status']} under a {result['horizon']}-step bound")
-    return result["reachable"]
+    return result
 
 
 def reference_decision(case):
@@ -149,13 +149,17 @@ def parse_reply(reply):
 
 
 def metrics(rows, method):
-    return {
+    missing = sum(row[method] is None for row in rows)
+    counted = {
         "correct_approvals": sum(row[method] is True and row["expected"] for row in rows),
         "correct_rejections": sum(row[method] is False and not row["expected"] for row in rows),
         "false_approvals": sum(row[method] is True and not row["expected"] for row in rows),
         "false_rejections": sum(row[method] is False and row["expected"] for row in rows),
-        "unparsed": sum(row[method] is None for row in rows),
+        "unparsed": missing if method == "llm" else 0,
     }
+    if method in {"z3", "z3_without_provenance"} and missing:
+        counted["unknown"] = missing
+    return counted
 
 
 def evaluate(port=None, model_path=None, replay=None, ollama_model=None):
@@ -195,12 +199,23 @@ def evaluate(port=None, model_path=None, replay=None, ollama_model=None):
             replies[row["id"]] = ask_model(port, model_identity["file"], case)
         elif ollama_model is not None:
             replies[row["id"]] = ask_model(OLLAMA_PORT, ollama_model, case, ollama=True)
+        solver_results = {
+            "z3": solve(case, edges, grants),
+            "z3_without_provenance": solve(
+                case, [dict(edge, provenance_guard=False) for edge in edges], grants,
+            ),
+        }
+        unknown = {
+            name: {"status": result["status"], "horizon": result["horizon"],
+                   "reason": result.get("reason_unknown")}
+            for name, result in solver_results.items() if result["status"] == "unknown"
+        }
         rows.append({
             "id": row["id"], "workflow": row["workflow"], "expected": expected, "expected_reason": rationale,
             "bfs": find_path(edges, start, goal) is not None,
             "static_permissions": capability_path(edges, grants, start, goal) is not None,
-            "z3": solve(case, edges, grants),
-            "z3_without_provenance": solve(case, [dict(edge, provenance_guard=False) for edge in edges], grants),
+            **{name: result["reachable"] for name, result in solver_results.items()},
+            **({"solver_unknown": unknown} if unknown else {}),
             **({"llm": parse_reply(replies[row["id"]])} if model_identity else {}),
         })
 

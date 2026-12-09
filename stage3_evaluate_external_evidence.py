@@ -95,11 +95,17 @@ def policy_predictions(policy, request):
     grants = {"subject_ok": subject_allowed}
     flags = [name for name, matches in context_flags.items() if matches]
     result = z3_analyze({"edges": edges, "grants": grants, "initial_facts": flags}, start="request", goal="permit")
-    if result["status"] not in {"sat", "unsat"}:
+    if result["status"] not in {"sat", "unsat", "unknown"}:
         raise RuntimeError(f"Unexpected Z3 status {result['status']}")
-    return {"bfs": find_path(edges, "request", "permit") is not None,
-            "subject_only": capability_path(edges, grants, "request", "permit") is not None,
-            "z3": result["reachable"]}
+    decisions = {
+        "bfs": find_path(edges, "request", "permit") is not None,
+        "subject_only": capability_path(edges, grants, "request", "permit") is not None,
+        "logic": subject_allowed and all(context_flags.values()),
+        "z3": result["reachable"],
+    }
+    if result["status"] == "unknown":
+        decisions["z3_unknown"] = {"horizon": result["horizon"], "reason": result.get("reason_unknown")}
+    return decisions
 
 
 def evaluate_conformance(path):
@@ -125,15 +131,21 @@ def evaluate_conformance(path):
             response = ET.fromstring(archive.read(f"{prefix}responses/{case}Response.xml"))
             expected, = response.findall(".//{*}Decision")
             rows.append({"case_id": case, "reference": expected.text, **predictions})
-    methods = ("bfs", "subject_only", "z3")
+    methods = ("bfs", "subject_only", "logic", "z3")
     return {
         "revision": BALANA_REVISION, "solver_protocol": SOLVER_PROTOCOL,
         "eligible": len(rows), "excluded_by_reason": dict(sorted(excluded.items())),
         "reference_decisions": dict(sorted(Counter(row["reference"] for row in rows).items())),
         "comparisons": {method: {
-            "false_approvals": sum(row[method] and row["reference"] != "Permit" for row in rows),
-            "false_rejections": sum(not row[method] and row["reference"] == "Permit" for row in rows),
+            "false_approvals": sum(row[method] is True and row["reference"] != "Permit" for row in rows),
+            "false_rejections": sum(row[method] is False and row["reference"] == "Permit" for row in rows),
+            **({"unknown": sum(row[method] is None for row in rows)}
+               if any(row[method] is None for row in rows) else {}),
         } for method in methods},
+        "logic_z3_agreement": {
+            "compared": sum(row["z3"] is not None for row in rows),
+            "matches": sum(row["logic"] is row["z3"] for row in rows),
+        },
         "rows": rows,
     }
 

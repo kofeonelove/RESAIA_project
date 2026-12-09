@@ -8,9 +8,36 @@ from unittest.mock import patch
 from approval_trace_audit import audit
 from run import empirical_realized, metrics
 import stage3_audit_recorded_security as security_audit
+import stage3_compare_approval_methods as approval_comparison
 
 
 class ApprovalRegressionTests(unittest.TestCase):
+    def test_stage3_replay_reports_unknown_and_continues(self):
+        archive = json.loads(
+            (approval_comparison.DATA.parent / "results/stage3_approval_comparison_qwen.json")
+            .read_text(encoding="utf-8")
+        )
+        analyzer = approval_comparison.z3_analyze
+        calls = 0
+
+        def sometimes_unknown(*args, **kwargs):
+            nonlocal calls
+            calls += 1
+            if calls == 1:
+                return {"reachable": None, "status": "unknown", "horizon": 4,
+                        "reason_unknown": "forced test outcome"}
+            return analyzer(*args, **kwargs)
+
+        with patch.object(approval_comparison, "z3_analyze", side_effect=sometimes_unknown):
+            result = approval_comparison.evaluate(replay=archive)
+        self.assertEqual(len(result["rows"]), 24)
+        self.assertIsNone(result["rows"][0]["z3"])
+        self.assertEqual(result["rows"][0]["solver_unknown"]["z3"]["status"], "unknown")
+        self.assertEqual(result["comparison"]["z3"]["unknown"], 1)
+        self.assertEqual(result["comparison"]["z3"]["correct_approvals"], 10)
+        self.assertEqual(result["comparison"]["z3"]["false_rejections"], 0)
+        self.assertEqual(result["rows"][1:], archive["rows"][1:])
+
     def test_stage3_audit_reads_unknown_from_current_csv(self):
         predictions = [
             {"case_id": "known", "family": "control", "m_z3": True, "m_z3_status": "sat"},

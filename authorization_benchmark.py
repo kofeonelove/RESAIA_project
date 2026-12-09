@@ -114,11 +114,11 @@ def approval_evidence():
         symbolic = bounded_z3(workflow, horizon)
         legacy = solve(case, solver_edges(case), dict.fromkeys(case["permissions"], True))
         decisions = (full["status"] == "sat", limited["status"] == "sat",
-                     symbolic["status"] == "sat", legacy)
+                     symbolic["status"] == "sat", legacy["reachable"])
         if symbolic["status"] == "unknown" or decisions != (labels[row["id"]][0],) * 4:
             raise ValueError(f"Approval methods disagree on {row['id']}")
         rows.append({"case": row["id"], "expected": decisions[0], "full_bfs": full,
-                     "bounded_bfs": limited, "bounded_z3": symbolic, "legacy_z3": legacy,
+                     "bounded_bfs": limited, "bounded_z3": symbolic, "legacy_z3": legacy["reachable"],
                      "horizon": horizon, "sqlite_successors_agree": True})
 
     # Revocation clears a permission bit. A review consumes a one-use budget bit.
