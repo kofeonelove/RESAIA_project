@@ -34,14 +34,14 @@
   "sha256_normalized": {
     "baseline.py": "999d079131f2bc1f3f0aa3cb0ecb085e01810006f7547b8e2e6f97c9253fadb9",
     "stats_utils.py": "9fa28914ce40d56191b806f39b9bae18dc6b5e1c321827bc8fdfe88727438be5",
-    "z3_analyzer.py": "d14f7d56e601b4a97ceb7b1b2f58e5f28802aa2be5b9cb5998adbdec539dfbc5",
+    "z3_analyzer.py": "7f3723dad1473830ff7dd6b8a7ba7d7b1d69a6ad6581289331f57911c9ac35f2",
     "llm_analyzer.py": "ec5a0884fc06c91792c096833bb0d3b36cff039afd70d4cc8dc8ad9219cfce61",
     "sensitivity.py": "625789bab34f8d2b2730447149f180976eb23f42d361cb6abf3a93427ce8150a",
     "simulator.py": "ae4d01d0480e3a648bd1c869fe2f89ad82691e0637b4b6d9a4c94a7e98b783c7",
     "model.py": "5a365616038f8a9c1c619d3a009f9a63a036561d80ed343faac550d980ce61de",
     "llm_agent.py": "09edf0844ae667c124ff0f0177c7da4e69be21fe960d163dee6ca603fb30ad1f",
     "agentdojo_eval.py": "f50a0ef2b41d85a3dfbd58207b6c014c23bda9a98c19733ffc1a924f5fcb4654",
-    "agentdojo_official_benchmark.py": "16b7aac8699f65217fc01463e69ce2b495ebd6a997f6d8ced6a2bf002963a0dc",
+    "agentdojo_official_benchmark.py": "c2f75c3472d143b14d077bccce55fd482f378f2198932368a7d571ed58881f66",
     "make_dataset.py": "2cf116f285de789aa5f0cbb3fe956811ef46357e97b88027c97689cf9a3e3d22",
     "run.py": "e5d5bc29e8ed7ebbdaa96afac77fb827c219677820d37402271134386b9c0b76",
     "verify_results.py": "393e84da0966d933c033d7a8782519cc485822015e89e69d3093b5fa5f635b56",
@@ -49,5 +49,9 @@
     "data/cases.json": "7f28c87480cffa090f4f4507241dc9845daaccf9d436a8e70dfad4f0e9bd4f82",
     "data/scenarios_stage2.json": "ac1c9c8d16c2805c62e0aa000ebe367686a9a28ccaf278a363a8497db3307bb2",
     "data/threats.csv": "5bef266c12d7adaeb60d0371934c30d65f21a96aef540dda29dca54c4693da3f"
+  },
+  "archived_sha256_normalized": {
+    "agentdojo_official_benchmark.py": "16b7aac8699f65217fc01463e69ce2b495ebd6a997f6d8ced6a2bf002963a0dc",
+    "z3_analyzer.py": "d14f7d56e601b4a97ceb7b1b2f58e5f28802aa2be5b9cb5998adbdec539dfbc5"
   }
 }
