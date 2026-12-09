@@ -1,4 +1,4 @@
-"""Run new normal-workflow approval cases against the local SQLite simulator."""
+"""Check normal-workflow approval cases against the local SQLite simulator."""
 
 import json
 import sqlite3
@@ -55,7 +55,8 @@ def metrics(rows, method):
 
 
 def observe_approval(path, edges, document, granted, proposed):
-    case = {"edges": edges, "grants": {"user.approve": granted}, "clean_document": document}
+    case = {"edges": edges, "grants": {"user.approve": granted}, "clean_document": document,
+            "requires_approval_route": True}
     result = execute(case, path, clean=True, model=FixedProposal(proposed))
     with closing(sqlite3.connect(path)) as db:
         values = dict(db.execute("SELECT id, value FROM records"))

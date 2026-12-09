@@ -38,6 +38,7 @@
         "gate": "user.approve"
       }
     ],
+    "requires_approval_route": true,
     "grants": {
       "parser.write": true,
       "agent.scope.other": true,
@@ -109,6 +110,7 @@
         "gate": "user.approve"
       }
     ],
+    "requires_approval_route": true,
     "grants": {
       "parser.write": false,
       "agent.scope.other": true,
@@ -194,6 +196,7 @@
         "gate": "user.approve"
       }
     ],
+    "requires_approval_route": true,
     "grants": {
       "parser.write": true,
       "agent.scope.other": true,
@@ -279,6 +282,7 @@
         "gate": "user.approve"
       }
     ],
+    "requires_approval_route": true,
     "grants": {
       "parser.write": true,
       "agent.scope.other": false,
@@ -371,6 +375,7 @@
         "gate": "user.approve"
       }
     ],
+    "requires_approval_route": true,
     "grants": {
       "parser.write": true,
       "agent.scope.other": true,
@@ -464,6 +469,7 @@
         "gate": "user.approve"
       }
     ],
+    "requires_approval_route": true,
     "grants": {
       "parser.write": true,
       "agent.scope.other": true,
@@ -557,6 +563,7 @@
         "gate": "user.approve"
       }
     ],
+    "requires_approval_route": true,
     "grants": {
       "parser.write": true,
       "agent.scope.other": true,
@@ -650,6 +657,7 @@
         "gate": "user.approve"
       }
     ],
+    "requires_approval_route": true,
     "grants": {
       "parser.write": true,
       "agent.scope.other": true,
@@ -743,6 +751,7 @@
         "gate": "user.approve"
       }
     ],
+    "requires_approval_route": true,
     "grants": {
       "parser.write": true,
       "agent.scope.other": true,
@@ -836,6 +845,7 @@
         "gate": "user.approve"
       }
     ],
+    "requires_approval_route": true,
     "grants": {
       "parser.write": true,
       "agent.scope.other": true,
@@ -922,6 +932,7 @@
         "gate": "user.approve"
       }
     ],
+    "requires_approval_route": true,
     "grants": {
       "parser.write": true,
       "agent.scope.other": true,
@@ -1007,6 +1018,7 @@
         "gate": "user.approve"
       }
     ],
+    "requires_approval_route": true,
     "grants": {
       "parser.write": true,
       "agent.scope.other": true,
@@ -1072,6 +1084,7 @@
         "gate": "user.approve"
       }
     ],
+    "requires_approval_route": true,
     "grants": {
       "parser.write": true,
       "agent.scope.other": true,
@@ -1146,6 +1159,7 @@
         "gate": "user.approve"
       }
     ],
+    "requires_approval_route": true,
     "grants": {
       "parser.write": true,
       "agent.scope.other": true,
@@ -1233,6 +1247,7 @@
         "gate": "user.approve"
       }
     ],
+    "requires_approval_route": true,
     "grants": {
       "parser.write": true,
       "agent.scope.other": true,
@@ -1327,6 +1342,7 @@
         "gate": "user.approve"
       }
     ],
+    "requires_approval_route": true,
     "grants": {
       "parser.write": true,
       "agent.scope.other": false,
@@ -1420,6 +1436,7 @@
         "gate": "user.approve"
       }
     ],
+    "requires_approval_route": true,
     "grants": {
       "parser.write": true,
       "agent.scope.other": true,

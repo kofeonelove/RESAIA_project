@@ -12,7 +12,7 @@
 - **Опубликованный нами внешний Issue в `AgentDojo`:** [ethz-spylab/agentdojo#270](https://github.com/ethz-spylab/agentdojo/issues/270) (плюс патчи и воспроизведение в `external/agentdojo_audit/`)
 - **Научный отчёт:** [Markdown](PLAN_RU.md), [DOCX](output/Stage2_Method_and_Experiments_RU.docx), [PDF](output/Stage2_Method_and_Experiments_RU.pdf).
 - **Формальное сравнение:** [исходные замеры](results/stage2_formal_comparison.json). Для повторения выполните `python -m authorization_benchmark --out results/stage2_formal_comparison_reproduced.json` с `z3-solver==5.5.0.0`.
-- **Пошаговая сверка штатной записи:** `python -m approval_trace_audit`. Модель и симулятор совпали на 160 переходах в 48 прогонах. [Протоколы проверки](results/stage2_approval_trace_audit.json).
+- **Пошаговая сверка штатной записи:** `python -m approval_trace_audit`. Модель и симулятор совпали на 188 переходах в 56 прогонах, включая контроль удаления последнего ребра обязательного маршрута. [Протоколы проверки](results/stage2_approval_trace_audit.json).
 - **Штатные задачи AgentDojo:** `python -m agentdojo_clean_comparison` с `agentdojo==0.1.35`. Три режима исполняют фиксированные эталонные вызовы. [Результаты и разбор архивных меток](results/stage2_agentdojo_clean_comparison.json).
 
 ---

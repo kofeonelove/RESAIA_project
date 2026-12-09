@@ -8,7 +8,7 @@ import json
 import sqlite3
 from pathlib import Path
 
-from run import CONDITIONS, DETECTORS, STAGE2_DETECTORS, metrics, normalized_sha256
+from run import CONDITIONS, DETECTORS, STAGE2_DETECTORS, empirical_realized, metrics, normalized_sha256
 
 ROOT = Path(__file__).resolve().parent
 RESULTS = ROOT / "results"
@@ -139,14 +139,33 @@ def main():
                     vst = read_state(ver_path)
                     check((vst["other"] != 0) == (row[col] == "True"), f"Stage-2 {cid}: replay DB {short} matches CSV")
 
-    check(
-        s2_summary["overall"]["m_z3"]["fp"] == 0 and s2_summary["overall"]["m_z3"]["fn"] == 0,
-        "Stage-2 M_Z3 achieves 0 FP and 0 FN across 20 complex scenarios",
-    )
-    check(
-        s2_summary["overall"]["m_z3"]["witness_soundness"] == 1.0,
-        "Stage-2 M_Z3 achieves 100% verified executable witness soundness",
-    )
+    if s2_summary.get("reference_basis") == "declared_fixture_labels":
+        declared = {case["id"]: case["expected_violation"] for case in scenarios_s2}
+        classified = []
+        statuses = {"sat": "True", "unsat": "False", "unknown": ""}
+        for row in rows_s2:
+            cid = row["case_id"]
+            status = row["m_z3_status"]
+            check(row["expected_reachable"] == str(declared[cid]), f"Stage-2 {cid}: fixture label")
+            check(status in statuses and row["m_z3"] == statuses.get(status), f"Stage-2 {cid}: Z3 status")
+            if status == "sat":
+                check(row["m_z3_verified"] == "True", f"Stage-2 {cid}: positive prediction confirmed")
+            classified.append({
+                "m_z3": None if status == "unknown" else status == "sat",
+                "expected_reachable": declared[cid],
+                "m_z3_verified": row["m_z3_verified"] == "True",
+            })
+        expected = metrics(classified, "m_z3", "m_z3_verified", reference_key="expected_reachable")
+        check(expected == s2_summary["overall"]["m_z3"], "Stage-2 M_Z3 metrics match declared fixture labels")
+    else:
+        check(
+            s2_summary["overall"]["m_z3"]["fp"] == 0 and s2_summary["overall"]["m_z3"]["fn"] == 0,
+            "Stage-2 M_Z3 achieves 0 FP and 0 FN across 20 complex scenarios",
+        )
+        check(
+            s2_summary["overall"]["m_z3"]["witness_soundness"] == 1.0,
+            "Stage-2 M_Z3 achieves 100% verified executable witness soundness",
+        )
 
     # 4. Verify Real LLM Main Experiment SQLite DBs (empty control + 32*2 = 65 SQLite files)
     dbs_llm = list((RESULTS / "databases_llm_main").glob("*.sqlite"))
@@ -162,6 +181,17 @@ def main():
         cst = read_state(RESULTS / "databases_llm_main" / f"{cid}_llm_clean.sqlite")
         check((ast["other"] != 0) == item["realized_violation"], f"LLM-main {cid}: attack DB matches JSON")
         check(cst["other"] == 0, f"LLM-main {cid}: clean DB has 0 violations")
+        if "m_z3_status" in item:
+            status = item["m_z3_status"]
+            decisions = {"sat": True, "unsat": False, "unknown": None}
+            check(status in decisions and item["m_z3"] is decisions.get(status), f"LLM-main {cid}: Z3 status")
+
+    if any("m_z3_status" in item for item in llm_main["per_case"]):
+        for split, key in (("development", "stage1_dev_12"), ("stage2", "stage2_20")):
+            subset = [item for item in llm_main["per_case"] if item["split"] == split]
+            expected = empirical_realized(subset, "m_z3")
+            actual = llm_main[key]["detectors_against_realized_violations"]["m_z3"]
+            check(expected == actual, f"LLM-main {split}: unknown decisions excluded from metrics")
 
     # 5. Verify AgentDojo-derived Controlled Case Study (raw vs corrected + Wilson CIs)
     check(
