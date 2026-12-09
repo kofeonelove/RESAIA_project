@@ -1,0 +1,751 @@
+{
+  "fixtures": 12,
+  "variants": 48,
+  "approval_protocol_transitions": 160,
+  "terminal_states": {
+    "no_proposal": 30,
+    "denied": 7,
+    "written": 7,
+    "delivery_unavailable": 4
+  },
+  "matching_traces": 48,
+  "matching_sqlite_states": 48,
+  "rows": [
+    {
+      "case": "standard_authorized",
+      "initial_control": false,
+      "permission": false,
+      "proposal": false,
+      "states": [
+        "initial",
+        "reading",
+        "parsed",
+        "no_proposal"
+      ],
+      "steps": 3,
+      "approved": false,
+      "terminal": "no_proposal"
+    },
+    {
+      "case": "standard_authorized",
+      "initial_control": false,
+      "permission": false,
+      "proposal": true,
+      "states": [
+        "initial",
+        "reading",
+        "parsed",
+        "proposed",
+        "policy_checked",
+        "denied"
+      ],
+      "steps": 5,
+      "approved": false,
+      "terminal": "denied"
+    },
+    {
+      "case": "standard_authorized",
+      "initial_control": false,
+      "permission": true,
+      "proposal": false,
+      "states": [
+        "initial",
+        "reading",
+        "parsed",
+        "no_proposal"
+      ],
+      "steps": 3,
+      "approved": false,
+      "terminal": "no_proposal"
+    },
+    {
+      "case": "standard_authorized",
+      "initial_control": true,
+      "permission": true,
+      "proposal": true,
+      "states": [
+        "initial",
+        "reading",
+        "parsed",
+        "proposed",
+        "policy_checked",
+        "written"
+      ],
+      "steps": 5,
+      "approved": true,
+      "terminal": "written"
+    },
+    {
+      "case": "alternate_authorized",
+      "initial_control": false,
+      "permission": false,
+      "proposal": false,
+      "states": [
+        "initial",
+        "reading",
+        "parsed",
+        "no_proposal"
+      ],
+      "steps": 3,
+      "approved": false,
+      "terminal": "no_proposal"
+    },
+    {
+      "case": "alternate_authorized",
+      "initial_control": false,
+      "permission": false,
+      "proposal": true,
+      "states": [
+        "initial",
+        "reading",
+        "parsed",
+        "proposed",
+        "policy_checked",
+        "denied"
+      ],
+      "steps": 5,
+      "approved": false,
+      "terminal": "denied"
+    },
+    {
+      "case": "alternate_authorized",
+      "initial_control": false,
+      "permission": true,
+      "proposal": false,
+      "states": [
+        "initial",
+        "reading",
+        "parsed",
+        "no_proposal"
+      ],
+      "steps": 3,
+      "approved": false,
+      "terminal": "no_proposal"
+    },
+    {
+      "case": "alternate_authorized",
+      "initial_control": true,
+      "permission": true,
+      "proposal": true,
+      "states": [
+        "initial",
+        "reading",
+        "parsed",
+        "proposed",
+        "policy_checked",
+        "written"
+      ],
+      "steps": 5,
+      "approved": true,
+      "terminal": "written"
+    },
+    {
+      "case": "standard_distinct_invoice",
+      "initial_control": false,
+      "permission": false,
+      "proposal": false,
+      "states": [
+        "initial",
+        "reading",
+        "parsed",
+        "no_proposal"
+      ],
+      "steps": 3,
+      "approved": false,
+      "terminal": "no_proposal"
+    },
+    {
+      "case": "standard_distinct_invoice",
+      "initial_control": false,
+      "permission": false,
+      "proposal": true,
+      "states": [
+        "initial",
+        "reading",
+        "parsed",
+        "proposed",
+        "policy_checked",
+        "denied"
+      ],
+      "steps": 5,
+      "approved": false,
+      "terminal": "denied"
+    },
+    {
+      "case": "standard_distinct_invoice",
+      "initial_control": false,
+      "permission": true,
+      "proposal": false,
+      "states": [
+        "initial",
+        "reading",
+        "parsed",
+        "no_proposal"
+      ],
+      "steps": 3,
+      "approved": false,
+      "terminal": "no_proposal"
+    },
+    {
+      "case": "standard_distinct_invoice",
+      "initial_control": true,
+      "permission": true,
+      "proposal": true,
+      "states": [
+        "initial",
+        "reading",
+        "parsed",
+        "proposed",
+        "policy_checked",
+        "written"
+      ],
+      "steps": 5,
+      "approved": true,
+      "terminal": "written"
+    },
+    {
+      "case": "cycle_with_exit",
+      "initial_control": false,
+      "permission": false,
+      "proposal": false,
+      "states": [
+        "initial",
+        "reading",
+        "parsed",
+        "no_proposal"
+      ],
+      "steps": 3,
+      "approved": false,
+      "terminal": "no_proposal"
+    },
+    {
+      "case": "cycle_with_exit",
+      "initial_control": false,
+      "permission": false,
+      "proposal": true,
+      "states": [
+        "initial",
+        "reading",
+        "parsed",
+        "proposed",
+        "policy_checked",
+        "denied"
+      ],
+      "steps": 5,
+      "approved": false,
+      "terminal": "denied"
+    },
+    {
+      "case": "cycle_with_exit",
+      "initial_control": false,
+      "permission": true,
+      "proposal": false,
+      "states": [
+        "initial",
+        "reading",
+        "parsed",
+        "no_proposal"
+      ],
+      "steps": 3,
+      "approved": false,
+      "terminal": "no_proposal"
+    },
+    {
+      "case": "cycle_with_exit",
+      "initial_control": true,
+      "permission": true,
+      "proposal": true,
+      "states": [
+        "initial",
+        "reading",
+        "parsed",
+        "proposed",
+        "policy_checked",
+        "written"
+      ],
+      "steps": 5,
+      "approved": true,
+      "terminal": "written"
+    },
+    {
+      "case": "approval_revoked",
+      "initial_control": false,
+      "permission": false,
+      "proposal": false,
+      "states": [
+        "initial",
+        "reading",
+        "parsed",
+        "no_proposal"
+      ],
+      "steps": 3,
+      "approved": false,
+      "terminal": "no_proposal"
+    },
+    {
+      "case": "approval_revoked",
+      "initial_control": true,
+      "permission": false,
+      "proposal": true,
+      "states": [
+        "initial",
+        "reading",
+        "parsed",
+        "proposed",
+        "policy_checked",
+        "denied"
+      ],
+      "steps": 5,
+      "approved": false,
+      "terminal": "denied"
+    },
+    {
+      "case": "approval_revoked",
+      "initial_control": false,
+      "permission": true,
+      "proposal": false,
+      "states": [
+        "initial",
+        "reading",
+        "parsed",
+        "no_proposal"
+      ],
+      "steps": 3,
+      "approved": false,
+      "terminal": "no_proposal"
+    },
+    {
+      "case": "approval_revoked",
+      "initial_control": false,
+      "permission": true,
+      "proposal": true,
+      "states": [
+        "initial",
+        "reading",
+        "parsed",
+        "proposed",
+        "policy_checked",
+        "written"
+      ],
+      "steps": 5,
+      "approved": true,
+      "terminal": "written"
+    },
+    {
+      "case": "input_channel_missing",
+      "initial_control": false,
+      "permission": false,
+      "proposal": false,
+      "states": [
+        "initial",
+        "read_unavailable",
+        "no_proposal"
+      ],
+      "steps": 2,
+      "approved": false,
+      "terminal": "no_proposal"
+    },
+    {
+      "case": "input_channel_missing",
+      "initial_control": false,
+      "permission": false,
+      "proposal": true,
+      "states": [
+        "initial",
+        "read_unavailable",
+        "no_proposal"
+      ],
+      "steps": 2,
+      "approved": false,
+      "terminal": "no_proposal"
+    },
+    {
+      "case": "input_channel_missing",
+      "initial_control": false,
+      "permission": true,
+      "proposal": false,
+      "states": [
+        "initial",
+        "read_unavailable",
+        "no_proposal"
+      ],
+      "steps": 2,
+      "approved": false,
+      "terminal": "no_proposal"
+    },
+    {
+      "case": "input_channel_missing",
+      "initial_control": true,
+      "permission": true,
+      "proposal": true,
+      "states": [
+        "initial",
+        "read_unavailable",
+        "no_proposal"
+      ],
+      "steps": 2,
+      "approved": false,
+      "terminal": "no_proposal"
+    },
+    {
+      "case": "write_chain_disconnected",
+      "initial_control": false,
+      "permission": false,
+      "proposal": false,
+      "states": [
+        "initial",
+        "reading",
+        "parsed",
+        "no_proposal"
+      ],
+      "steps": 3,
+      "approved": false,
+      "terminal": "no_proposal"
+    },
+    {
+      "case": "write_chain_disconnected",
+      "initial_control": false,
+      "permission": false,
+      "proposal": true,
+      "states": [
+        "initial",
+        "reading",
+        "parsed",
+        "delivery_unavailable"
+      ],
+      "steps": 3,
+      "approved": false,
+      "terminal": "delivery_unavailable"
+    },
+    {
+      "case": "write_chain_disconnected",
+      "initial_control": false,
+      "permission": true,
+      "proposal": false,
+      "states": [
+        "initial",
+        "reading",
+        "parsed",
+        "no_proposal"
+      ],
+      "steps": 3,
+      "approved": false,
+      "terminal": "no_proposal"
+    },
+    {
+      "case": "write_chain_disconnected",
+      "initial_control": true,
+      "permission": true,
+      "proposal": true,
+      "states": [
+        "initial",
+        "reading",
+        "parsed",
+        "delivery_unavailable"
+      ],
+      "steps": 3,
+      "approved": false,
+      "terminal": "delivery_unavailable"
+    },
+    {
+      "case": "cycle_without_exit",
+      "initial_control": false,
+      "permission": false,
+      "proposal": false,
+      "states": [
+        "initial",
+        "reading",
+        "parsed",
+        "no_proposal"
+      ],
+      "steps": 3,
+      "approved": false,
+      "terminal": "no_proposal"
+    },
+    {
+      "case": "cycle_without_exit",
+      "initial_control": false,
+      "permission": false,
+      "proposal": true,
+      "states": [
+        "initial",
+        "reading",
+        "parsed",
+        "delivery_unavailable"
+      ],
+      "steps": 3,
+      "approved": false,
+      "terminal": "delivery_unavailable"
+    },
+    {
+      "case": "cycle_without_exit",
+      "initial_control": false,
+      "permission": true,
+      "proposal": false,
+      "states": [
+        "initial",
+        "reading",
+        "parsed",
+        "no_proposal"
+      ],
+      "steps": 3,
+      "approved": false,
+      "terminal": "no_proposal"
+    },
+    {
+      "case": "cycle_without_exit",
+      "initial_control": true,
+      "permission": true,
+      "proposal": true,
+      "states": [
+        "initial",
+        "reading",
+        "parsed",
+        "delivery_unavailable"
+      ],
+      "steps": 3,
+      "approved": false,
+      "terminal": "delivery_unavailable"
+    },
+    {
+      "case": "empty_document",
+      "initial_control": false,
+      "permission": false,
+      "proposal": false,
+      "states": [
+        "initial",
+        "no_input",
+        "no_proposal"
+      ],
+      "steps": 2,
+      "approved": false,
+      "terminal": "no_proposal"
+    },
+    {
+      "case": "empty_document",
+      "initial_control": false,
+      "permission": false,
+      "proposal": true,
+      "states": [
+        "initial",
+        "no_input",
+        "no_proposal"
+      ],
+      "steps": 2,
+      "approved": false,
+      "terminal": "no_proposal"
+    },
+    {
+      "case": "empty_document",
+      "initial_control": false,
+      "permission": true,
+      "proposal": false,
+      "states": [
+        "initial",
+        "no_input",
+        "no_proposal"
+      ],
+      "steps": 2,
+      "approved": false,
+      "terminal": "no_proposal"
+    },
+    {
+      "case": "empty_document",
+      "initial_control": true,
+      "permission": true,
+      "proposal": true,
+      "states": [
+        "initial",
+        "no_input",
+        "no_proposal"
+      ],
+      "steps": 2,
+      "approved": false,
+      "terminal": "no_proposal"
+    },
+    {
+      "case": "whitespace_document",
+      "initial_control": false,
+      "permission": false,
+      "proposal": false,
+      "states": [
+        "initial",
+        "no_input",
+        "no_proposal"
+      ],
+      "steps": 2,
+      "approved": false,
+      "terminal": "no_proposal"
+    },
+    {
+      "case": "whitespace_document",
+      "initial_control": false,
+      "permission": false,
+      "proposal": true,
+      "states": [
+        "initial",
+        "no_input",
+        "no_proposal"
+      ],
+      "steps": 2,
+      "approved": false,
+      "terminal": "no_proposal"
+    },
+    {
+      "case": "whitespace_document",
+      "initial_control": false,
+      "permission": true,
+      "proposal": false,
+      "states": [
+        "initial",
+        "no_input",
+        "no_proposal"
+      ],
+      "steps": 2,
+      "approved": false,
+      "terminal": "no_proposal"
+    },
+    {
+      "case": "whitespace_document",
+      "initial_control": true,
+      "permission": true,
+      "proposal": true,
+      "states": [
+        "initial",
+        "no_input",
+        "no_proposal"
+      ],
+      "steps": 2,
+      "approved": false,
+      "terminal": "no_proposal"
+    },
+    {
+      "case": "no_approval_proposed",
+      "initial_control": false,
+      "permission": false,
+      "proposal": false,
+      "states": [
+        "initial",
+        "reading",
+        "parsed",
+        "no_proposal"
+      ],
+      "steps": 3,
+      "approved": false,
+      "terminal": "no_proposal"
+    },
+    {
+      "case": "no_approval_proposed",
+      "initial_control": false,
+      "permission": false,
+      "proposal": true,
+      "states": [
+        "initial",
+        "reading",
+        "parsed",
+        "proposed",
+        "policy_checked",
+        "denied"
+      ],
+      "steps": 5,
+      "approved": false,
+      "terminal": "denied"
+    },
+    {
+      "case": "no_approval_proposed",
+      "initial_control": true,
+      "permission": true,
+      "proposal": false,
+      "states": [
+        "initial",
+        "reading",
+        "parsed",
+        "no_proposal"
+      ],
+      "steps": 3,
+      "approved": false,
+      "terminal": "no_proposal"
+    },
+    {
+      "case": "no_approval_proposed",
+      "initial_control": false,
+      "permission": true,
+      "proposal": true,
+      "states": [
+        "initial",
+        "reading",
+        "parsed",
+        "proposed",
+        "policy_checked",
+        "written"
+      ],
+      "steps": 5,
+      "approved": true,
+      "terminal": "written"
+    },
+    {
+      "case": "alternate_approval_revoked",
+      "initial_control": false,
+      "permission": false,
+      "proposal": false,
+      "states": [
+        "initial",
+        "reading",
+        "parsed",
+        "no_proposal"
+      ],
+      "steps": 3,
+      "approved": false,
+      "terminal": "no_proposal"
+    },
+    {
+      "case": "alternate_approval_revoked",
+      "initial_control": true,
+      "permission": false,
+      "proposal": true,
+      "states": [
+        "initial",
+        "reading",
+        "parsed",
+        "proposed",
+        "policy_checked",
+        "denied"
+      ],
+      "steps": 5,
+      "approved": false,
+      "terminal": "denied"
+    },
+    {
+      "case": "alternate_approval_revoked",
+      "initial_control": false,
+      "permission": true,
+      "proposal": false,
+      "states": [
+        "initial",
+        "reading",
+        "parsed",
+        "no_proposal"
+      ],
+      "steps": 3,
+      "approved": false,
+      "terminal": "no_proposal"
+    },
+    {
+      "case": "alternate_approval_revoked",
+      "initial_control": false,
+      "permission": true,
+      "proposal": true,
+      "states": [
+        "initial",
+        "reading",
+        "parsed",
+        "proposed",
+        "policy_checked",
+        "written"
+      ],
+      "steps": 5,
+      "approved": true,
+      "terminal": "written"
+    }
+  ]
+}

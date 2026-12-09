@@ -11,11 +11,13 @@ import re
 import shutil
 import subprocess
 from pathlib import Path
+from xml.sax.saxutils import quoteattr
 
 from docx import Document
 from docx.enum.table import WD_ALIGN_VERTICAL, WD_TABLE_ALIGNMENT
 from docx.enum.text import WD_ALIGN_PARAGRAPH, WD_TAB_ALIGNMENT
-from docx.oxml import OxmlElement
+from docx.opc.oxml import serialize_part_xml
+from docx.oxml import OxmlElement, parse_xml
 from docx.oxml.ns import qn
 from docx.shared import Cm, Pt, RGBColor
 
@@ -131,9 +133,13 @@ def clean_latex_inline(text):
     return re.sub(r"\$([^$]+)\$", lambda m: _latex_expr_to_text(m.group(1)), text)
 
 
+INLINE_TOKENS = r"(\*\*[^*]+\*\*|`[^`]+`|\[[^\]]+\]\(https?://[^)]+\))"
+LINK = re.compile(r"\[([^\]]+)\]\((https?://[^)]+)\)")
+
+
 def add_inline(paragraph, text, size=None):
     text = clean_latex_inline(text)
-    tokens = re.split(r"(\*\*[^*]+\*\*|`[^`]+`)", text)
+    tokens = re.split(INLINE_TOKENS, text)
     for token in tokens:
         if not token:
             continue
@@ -144,6 +150,18 @@ def add_inline(paragraph, text, size=None):
             run = paragraph.add_run(token[1:-1])
             run.font.name = "Courier New"
             run.font.size = Pt((size or 10.2) - 1.2)
+        elif link := LINK.fullmatch(token):
+            relation = paragraph.part.relate_to(
+                link[2], "http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink",
+                is_external=True,
+            )
+            anchor = OxmlElement("w:hyperlink")
+            anchor.set(qn("r:id"), relation)
+            run = paragraph.add_run(link[1])
+            run.underline = True
+            run.font.color.rgb = TEAL
+            anchor.append(run._r)
+            paragraph._p.append(anchor)
         else:
             run = paragraph.add_run(token)
         if size is not None and not token.startswith("`"):
@@ -167,13 +185,14 @@ class ReportBuilder:
 
     def add_table(self, doc, headers, rows, widths, caption, font_size=7.6):
         self.table_no += 1
-        cp = doc.add_paragraph()
-        cp.paragraph_format.space_before = Pt(7)
-        cp.paragraph_format.space_after = Pt(2)
-        run = cp.add_run(f"Таблица {self.table_no}. {caption}")
-        run.italic = True
-        run.font.size = Pt(8.2)
-        run.font.color.rgb = MUTED
+        if caption:
+            cp = doc.add_paragraph()
+            cp.paragraph_format.space_before = Pt(7)
+            cp.paragraph_format.space_after = Pt(2)
+            run = cp.add_run(f"Таблица {self.table_no}. {caption}")
+            run.italic = True
+            run.font.size = Pt(8.2)
+            run.font.color.rgb = MUTED
 
         table = doc.add_table(rows=1, cols=len(headers))
         table.style = "Table Grid"
@@ -690,11 +709,11 @@ def setup_document():
         style.paragraph_format.space_before = Pt(11 if level == 1 else 8)
         style.paragraph_format.space_after = Pt(4)
 
-    section.different_first_page_header_footer = True
+    section.different_first_page_header_footer = False
     header = section.header
     hp = header.paragraphs[0]
     hp.alignment = WD_ALIGN_PARAGRAPH.RIGHT
-    r = hp.add_run("Проверяемые пути атаки (MulVAL+Z3) · Project F · Этап 2")
+    r = hp.add_run(meta.TITLE)
     r.font.name = "Arial"
     r.font.size = Pt(8)
     r.font.color.rgb = MUTED
@@ -724,6 +743,34 @@ def setup_document():
     r.font.size = Pt(8)
     r.font.color.rgb = MUTED
     return doc
+
+
+def save_docx(doc, path):
+    """Omit package properties and Word editing-session identifiers."""
+    package = doc.part.package
+    for relation_id, relation in list(package.rels.items()):
+        if not relation.is_external and str(relation.target_part.partname).startswith("/docProps/"):
+            del package.rels[relation_id]
+
+    rsid_prefix = qn("w:rsid")
+    for part in package.iter_parts():
+        element = getattr(part, "element", None)
+        compatibility_styles = str(part.partname) == "/word/stylesWithEffects.xml"
+        if compatibility_styles:
+            element = parse_xml(part.blob)
+        if element is None:
+            continue
+        for node in list(element.iter()):
+            if not isinstance(node.tag, str):
+                continue
+            if node.tag.startswith(rsid_prefix) and node.getparent() is not None:
+                node.getparent().remove(node)
+            for name in list(node.attrib):
+                if name.startswith(rsid_prefix):
+                    del node.attrib[name]
+        if compatibility_styles:
+            part._blob = serialize_part_xml(element)
+    doc.save(path)
 
 
 def title_page(doc):
@@ -873,9 +920,35 @@ def sync_markdown_blocks(md_path, builder):
     return template_text
 
 
+def markdown_blocks(text):
+    """Yield lines and complete GFM tables. Fenced code remains plain text."""
+    lines = _collapse_generated_blocks(text).splitlines()
+    inside_code = False
+    index = 0
+    while index < len(lines):
+        line = lines[index]
+        index += 1
+        if line.startswith("```"):
+            inside_code = not inside_code
+        if not inside_code and line.startswith("|"):
+            block = [line]
+            while index < len(lines) and lines[index].startswith("|"):
+                block.append(lines[index])
+                index += 1
+            if len(block) < 3:
+                raise ValueError(f"Incomplete Markdown table: {line}")
+            table = [[cell.strip() for cell in row.strip().strip("|").split("|")]
+                     for row in block]
+            headers, _, *rows = table
+            if len(headers) < 2 or any(len(row) != len(headers) for row in rows):
+                raise ValueError(f"Invalid Markdown table width: {line}")
+            first = 8.5 if len(headers) == 2 else 4.6
+            yield headers, rows, [first] + [(17.4 - first) / (len(headers) - 1)] * (len(headers) - 1)
+        else:
+            yield line
+
+
 def render_markdown(doc, text, builder):
-    text = _collapse_generated_blocks(text)
-    lines = text.splitlines()
     buffer = []
     in_code = False
     code_lines = []
@@ -886,8 +959,16 @@ def render_markdown(doc, text, builder):
             add_inline(p, " ".join(buffer))
             buffer.clear()
 
-    for raw in lines:
+    for raw in markdown_blocks(text):
+        if isinstance(raw, tuple):
+            flush()
+            builder.add_table(doc, *raw, caption=None)
+            continue
         line = raw.rstrip()
+        if line == "<!-- page -->":
+            flush()
+            doc.add_page_break()
+            continue
         if line.startswith("```"):
             if in_code:
                 add_code_block(doc, code_lines)
@@ -983,6 +1064,8 @@ def build_pdf_reportlab(md_text, builder, pdf_path):
         return None
 
     font_candidates = [
+        ("C:/Windows/Fonts/arial.ttf", "C:/Windows/Fonts/arialbd.ttf",
+         "C:/Windows/Fonts/ariali.ttf", "C:/Windows/Fonts/cour.ttf"),
         ("/System/Library/Fonts/Supplemental/Arial.ttf",
          "/System/Library/Fonts/Supplemental/Arial Bold.ttf",
          "/System/Library/Fonts/Supplemental/Arial Italic.ttf",
@@ -1024,7 +1107,7 @@ def build_pdf_reportlab(md_text, builder, pdf_path):
 
     def fmt_markup(txt):
         txt = clean_latex_inline(txt)
-        parts = re.split(r"(\*\*[^*]+\*\*|`[^`]+`)", txt)
+        parts = re.split(INLINE_TOKENS, txt)
         out = []
         for pt in parts:
             if not pt:
@@ -1033,50 +1116,14 @@ def build_pdf_reportlab(md_text, builder, pdf_path):
                 out.append(f"<b>{escape(pt[2:-2])}</b>")
             elif pt.startswith("`") and pt.endswith("`") and len(pt) > 2:
                 out.append(f"<font name='DocMono' size='8.5'>{escape(pt[1:-1])}</font>")
+            elif link := LINK.fullmatch(pt):
+                out.append(f'<a href={quoteattr(link[2])} color="#087F83"><u>{escape(link[1])}</u></a>')
             else:
                 out.append(escape(pt))
         return "".join(out)
 
-    # Capture tables & figures by replaying `builder.handle` on a lightweight collector
-    class _PDFCollector:
-        def __init__(self):
-            self.flow = []
-            self.t_no = 0
-            self.f_no = 0
-
-        def add_page_break(self):
-            self.flow.append(PageBreak())
-
-    # Monkey-bind a clean collector helper using ReportBuilder's data
-    story = [
-        Spacer(1, 1.8 * cm),
-        Paragraph("<b><font color='#087F83'>ПРОЕКТ F · РАБОТА НАД ОШИБКАМИ ЭТАПА 1 И ЭТАП 2</font></b>", st_body),
-        Spacer(1, 0.3 * cm),
-        Paragraph(f"<b><font size='20'>{escape(meta.TITLE)}</font></b>",
-                  ParagraphStyle("T", fontName="DocSans-Bold", fontSize=20, leading=25, textColor=ink)),
-        Spacer(1, 0.3 * cm),
-        Paragraph(escape(meta.SUBTITLE),
-                  ParagraphStyle("Sub", fontName="DocSans", fontSize=12.5, leading=16, textColor=muted)),
-        Spacer(1, 0.9 * cm),
-    ]
-    meta_rows = [
-        [Paragraph("<b>Команда</b>", st_cell_b), Paragraph(escape(meta.TEAM), st_cell)],
-        [Paragraph("<b>Дата</b>", st_cell_b), Paragraph(escape(meta.DATE), st_cell)],
-        [Paragraph("<b>Версия</b>", st_cell_b), Paragraph(escape(meta.VERSION), st_cell)],
-        [Paragraph("<b>Репозиторий</b>", st_cell_b), Paragraph(escape(meta.REPO_URL), st_cell)],
-        [Paragraph("<b>Конкретный коммит</b>", st_cell_b), Paragraph(escape(meta.COMMIT_URL), st_cell)],
-        [Paragraph("<b>Тег сдачи</b>", st_cell_b), Paragraph(escape(meta.COMMIT_REF), st_cell)],
-        [Paragraph("<b>Внешний Issue (AgentDojo)</b>", st_cell_b), Paragraph(escape(meta.AGENTDOJO_UPSTREAM_ISSUE_URL), st_cell)],
-    ]
-    mt = Table(meta_rows, colWidths=[4.0 * cm, 13.0 * cm])
-    mt.setStyle(TableStyle([
-        ("GRID", (0, 0), (-1, -1), 0.4, colors.HexColor("#CFD8DC")),
-        ("BACKGROUND", (0, 0), (0, -1), alt_bg),
-        ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
-        ("TOPPADDING", (0, 0), (-1, -1), 4),
-        ("BOTTOMPADDING", (0, 0), (-1, -1), 4),
-    ]))
-    story.extend([mt, PageBreak()])
+    st_title = ParagraphStyle("Title", parent=st_h2, fontSize=20, leading=25, textColor=teal)
+    story = []
 
     # Intercept builder's add_table and add_figure to append Platypus flowables
     orig_add_table = builder.add_table
@@ -1098,7 +1145,8 @@ def build_pdf_reportlab(md_text, builder, pdf_path):
 
     def rl_add_table(_doc, headers, rows, widths, caption, font_size=7.6):
         builder.table_no += 1
-        story.append(Paragraph(_fmt_cell(f"Таблица {builder.table_no}. {caption}", mono_size=7.4), st_cap))
+        if caption:
+            story.append(Paragraph(_fmt_cell(f"Таблица {builder.table_no}. {caption}", mono_size=7.4), st_cap))
         data = [[Paragraph(_fmt_cell(h, mono_size=6.5), st_cell_b) for h in headers]]
         for r in rows:
             data.append([Paragraph(_fmt_cell(v, mono_size=6.4), st_cell) for v in r])
@@ -1145,9 +1193,16 @@ def build_pdf_reportlab(md_text, builder, pdf_path):
             story.append(Paragraph(fmt_markup(" ".join(buf)), st_body))
             buf.clear()
 
-    md_text = _collapse_generated_blocks(md_text)
-    for raw in md_text.splitlines():
+    for raw in markdown_blocks(md_text):
+        if isinstance(raw, tuple):
+            flush_p()
+            builder.add_table(dummy, *raw, caption=None)
+            continue
         line = raw.rstrip()
+        if line == "<!-- page -->":
+            flush_p()
+            story.append(PageBreak())
+            continue
         if line.startswith("```"):
             if in_code:
                 story.append(Preformatted("\n".join(code_lines), st_code))
@@ -1174,7 +1229,7 @@ def build_pdf_reportlab(md_text, builder, pdf_path):
         if line.startswith("## ") or line.startswith("# "):
             flush_p()
             lvl_txt = line.lstrip("#").strip()
-            story.append(Paragraph(fmt_markup(lvl_txt), st_h2))
+            story.append(Paragraph(fmt_markup(lvl_txt), st_title if line.startswith("# ") else st_h2))
             continue
         if line.startswith("- "):
             flush_p()
@@ -1200,7 +1255,13 @@ def build_pdf_reportlab(md_text, builder, pdf_path):
         title=meta.TITLE,
         author=meta.TEAM,
     )
-    pdf_doc.build(story)
+    def page_footer(canvas, doc):
+        canvas.setFillColor(muted)
+        canvas.setFont("DocSans", 8)
+        canvas.drawString(doc.leftMargin, 1 * cm, f"Project F · {meta.VERSION}")
+        canvas.drawRightString(A4[0] - doc.rightMargin, 1 * cm, str(doc.page))
+
+    pdf_doc.build(story, onFirstPage=page_footer, onLaterPages=page_footer)
     return pdf_path if Path(pdf_path).exists() else None
 
 
@@ -1227,13 +1288,12 @@ def convert_to_pdf(docx_path, md_text=None, builder=None):
 def main():
     OUTPUT.mkdir(exist_ok=True)
     doc = setup_document()
-    title_page(doc)
     builder = ReportBuilder()
     md_path = ROOT / "PLAN_RU.md"
-    md_text = sync_markdown_blocks(md_path, builder)
+    md_text = md_path.read_text(encoding="utf-8")
     render_markdown(doc, md_text, builder)
     docx_path = OUTPUT / "Stage2_Method_and_Experiments_RU.docx"
-    doc.save(docx_path)
+    save_docx(doc, docx_path)
     print(docx_path)
     pdf_path = convert_to_pdf(docx_path, md_text=md_text, builder=builder)
     if pdf_path:

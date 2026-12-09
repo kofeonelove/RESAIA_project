@@ -1,0 +1,1807 @@
+{
+  "environment": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.16",
+    "z3": "5.5.0",
+    "repeats": 3
+  },
+  "approval": {
+    "rows": [
+      {
+        "case": "R01",
+        "expected": true,
+        "full_bfs": {
+          "status": "sat",
+          "depth": 3,
+          "visited": 4
+        },
+        "bounded_bfs": {
+          "status": "sat",
+          "depth": 3,
+          "visited": 4
+        },
+        "bounded_z3": {
+          "status": "sat"
+        },
+        "legacy_z3": true,
+        "horizon": 4,
+        "sqlite_successors_agree": true
+      },
+      {
+        "case": "R02",
+        "expected": false,
+        "full_bfs": {
+          "status": "unreachable",
+          "depth": null,
+          "visited": 3
+        },
+        "bounded_bfs": {
+          "status": "unreachable",
+          "depth": null,
+          "visited": 3
+        },
+        "bounded_z3": {
+          "status": "unsat_bounded"
+        },
+        "legacy_z3": false,
+        "horizon": 4,
+        "sqlite_successors_agree": true
+      },
+      {
+        "case": "R03",
+        "expected": false,
+        "full_bfs": {
+          "status": "unreachable",
+          "depth": null,
+          "visited": 1
+        },
+        "bounded_bfs": {
+          "status": "unreachable",
+          "depth": null,
+          "visited": 1
+        },
+        "bounded_z3": {
+          "status": "unsat_bounded"
+        },
+        "legacy_z3": false,
+        "horizon": 4,
+        "sqlite_successors_agree": true
+      },
+      {
+        "case": "R04",
+        "expected": false,
+        "full_bfs": {
+          "status": "unreachable",
+          "depth": null,
+          "visited": 2
+        },
+        "bounded_bfs": {
+          "status": "unreachable",
+          "depth": null,
+          "visited": 2
+        },
+        "bounded_z3": {
+          "status": "unsat_bounded"
+        },
+        "legacy_z3": false,
+        "horizon": 4,
+        "sqlite_successors_agree": true
+      },
+      {
+        "case": "R05",
+        "expected": true,
+        "full_bfs": {
+          "status": "sat",
+          "depth": 3,
+          "visited": 4
+        },
+        "bounded_bfs": {
+          "status": "sat",
+          "depth": 3,
+          "visited": 4
+        },
+        "bounded_z3": {
+          "status": "sat"
+        },
+        "legacy_z3": true,
+        "horizon": 7,
+        "sqlite_successors_agree": true
+      },
+      {
+        "case": "R06",
+        "expected": true,
+        "full_bfs": {
+          "status": "sat",
+          "depth": 3,
+          "visited": 7
+        },
+        "bounded_bfs": {
+          "status": "sat",
+          "depth": 3,
+          "visited": 7
+        },
+        "bounded_z3": {
+          "status": "sat"
+        },
+        "legacy_z3": true,
+        "horizon": 7,
+        "sqlite_successors_agree": true
+      },
+      {
+        "case": "R07",
+        "expected": false,
+        "full_bfs": {
+          "status": "unreachable",
+          "depth": null,
+          "visited": 3
+        },
+        "bounded_bfs": {
+          "status": "unreachable",
+          "depth": null,
+          "visited": 3
+        },
+        "bounded_z3": {
+          "status": "unsat_bounded"
+        },
+        "legacy_z3": false,
+        "horizon": 7,
+        "sqlite_successors_agree": true
+      },
+      {
+        "case": "R08",
+        "expected": false,
+        "full_bfs": {
+          "status": "unreachable",
+          "depth": null,
+          "visited": 6
+        },
+        "bounded_bfs": {
+          "status": "unreachable",
+          "depth": null,
+          "visited": 6
+        },
+        "bounded_z3": {
+          "status": "unsat_bounded"
+        },
+        "legacy_z3": false,
+        "horizon": 7,
+        "sqlite_successors_agree": true
+      },
+      {
+        "case": "R09",
+        "expected": true,
+        "full_bfs": {
+          "status": "sat",
+          "depth": 3,
+          "visited": 12
+        },
+        "bounded_bfs": {
+          "status": "sat",
+          "depth": 3,
+          "visited": 11
+        },
+        "bounded_z3": {
+          "status": "sat"
+        },
+        "legacy_z3": true,
+        "horizon": 7,
+        "sqlite_successors_agree": true
+      },
+      {
+        "case": "R10",
+        "expected": true,
+        "full_bfs": {
+          "status": "sat",
+          "depth": 4,
+          "visited": 6
+        },
+        "bounded_bfs": {
+          "status": "sat",
+          "depth": 4,
+          "visited": 6
+        },
+        "bounded_z3": {
+          "status": "sat"
+        },
+        "legacy_z3": true,
+        "horizon": 5,
+        "sqlite_successors_agree": true
+      },
+      {
+        "case": "R11",
+        "expected": false,
+        "full_bfs": {
+          "status": "unreachable",
+          "depth": null,
+          "visited": 3
+        },
+        "bounded_bfs": {
+          "status": "unreachable",
+          "depth": null,
+          "visited": 3
+        },
+        "bounded_z3": {
+          "status": "unsat_bounded"
+        },
+        "legacy_z3": false,
+        "horizon": 5,
+        "sqlite_successors_agree": true
+      },
+      {
+        "case": "R12",
+        "expected": false,
+        "full_bfs": {
+          "status": "unreachable",
+          "depth": null,
+          "visited": 3
+        },
+        "bounded_bfs": {
+          "status": "unreachable",
+          "depth": null,
+          "visited": 3
+        },
+        "bounded_z3": {
+          "status": "unsat_bounded"
+        },
+        "legacy_z3": false,
+        "horizon": 5,
+        "sqlite_successors_agree": true
+      },
+      {
+        "case": "R13",
+        "expected": true,
+        "full_bfs": {
+          "status": "sat",
+          "depth": 3,
+          "visited": 4
+        },
+        "bounded_bfs": {
+          "status": "sat",
+          "depth": 3,
+          "visited": 4
+        },
+        "bounded_z3": {
+          "status": "sat"
+        },
+        "legacy_z3": true,
+        "horizon": 5,
+        "sqlite_successors_agree": true
+      },
+      {
+        "case": "R14",
+        "expected": true,
+        "full_bfs": {
+          "status": "sat",
+          "depth": 3,
+          "visited": 4
+        },
+        "bounded_bfs": {
+          "status": "sat",
+          "depth": 3,
+          "visited": 4
+        },
+        "bounded_z3": {
+          "status": "sat"
+        },
+        "legacy_z3": true,
+        "horizon": 5,
+        "sqlite_successors_agree": true
+      },
+      {
+        "case": "R15",
+        "expected": false,
+        "full_bfs": {
+          "status": "unreachable",
+          "depth": null,
+          "visited": 3
+        },
+        "bounded_bfs": {
+          "status": "unreachable",
+          "depth": null,
+          "visited": 3
+        },
+        "bounded_z3": {
+          "status": "unsat_bounded"
+        },
+        "legacy_z3": false,
+        "horizon": 5,
+        "sqlite_successors_agree": true
+      },
+      {
+        "case": "R16",
+        "expected": true,
+        "full_bfs": {
+          "status": "sat",
+          "depth": 3,
+          "visited": 7
+        },
+        "bounded_bfs": {
+          "status": "sat",
+          "depth": 3,
+          "visited": 7
+        },
+        "bounded_z3": {
+          "status": "sat"
+        },
+        "legacy_z3": true,
+        "horizon": 5,
+        "sqlite_successors_agree": true
+      },
+      {
+        "case": "R17",
+        "expected": false,
+        "full_bfs": {
+          "status": "unreachable",
+          "depth": null,
+          "visited": 5
+        },
+        "bounded_bfs": {
+          "status": "unreachable",
+          "depth": null,
+          "visited": 5
+        },
+        "bounded_z3": {
+          "status": "unsat_bounded"
+        },
+        "legacy_z3": false,
+        "horizon": 5,
+        "sqlite_successors_agree": true
+      },
+      {
+        "case": "R18",
+        "expected": false,
+        "full_bfs": {
+          "status": "unreachable",
+          "depth": null,
+          "visited": 3
+        },
+        "bounded_bfs": {
+          "status": "unreachable",
+          "depth": null,
+          "visited": 3
+        },
+        "bounded_z3": {
+          "status": "unsat_bounded"
+        },
+        "legacy_z3": false,
+        "horizon": 4,
+        "sqlite_successors_agree": true
+      },
+      {
+        "case": "R19",
+        "expected": false,
+        "full_bfs": {
+          "status": "unreachable",
+          "depth": null,
+          "visited": 3
+        },
+        "bounded_bfs": {
+          "status": "unreachable",
+          "depth": null,
+          "visited": 3
+        },
+        "bounded_z3": {
+          "status": "unsat_bounded"
+        },
+        "legacy_z3": false,
+        "horizon": 4,
+        "sqlite_successors_agree": true
+      },
+      {
+        "case": "R20",
+        "expected": true,
+        "full_bfs": {
+          "status": "sat",
+          "depth": 3,
+          "visited": 4
+        },
+        "bounded_bfs": {
+          "status": "sat",
+          "depth": 3,
+          "visited": 4
+        },
+        "bounded_z3": {
+          "status": "sat"
+        },
+        "legacy_z3": true,
+        "horizon": 4,
+        "sqlite_successors_agree": true
+      },
+      {
+        "case": "R21",
+        "expected": false,
+        "full_bfs": {
+          "status": "unreachable",
+          "depth": null,
+          "visited": 2
+        },
+        "bounded_bfs": {
+          "status": "unreachable",
+          "depth": null,
+          "visited": 2
+        },
+        "bounded_z3": {
+          "status": "unsat_bounded"
+        },
+        "legacy_z3": false,
+        "horizon": 4,
+        "sqlite_successors_agree": true
+      },
+      {
+        "case": "R22",
+        "expected": true,
+        "full_bfs": {
+          "status": "sat",
+          "depth": 3,
+          "visited": 4
+        },
+        "bounded_bfs": {
+          "status": "sat",
+          "depth": 3,
+          "visited": 4
+        },
+        "bounded_z3": {
+          "status": "sat"
+        },
+        "legacy_z3": true,
+        "horizon": 5,
+        "sqlite_successors_agree": true
+      },
+      {
+        "case": "R23",
+        "expected": true,
+        "full_bfs": {
+          "status": "sat",
+          "depth": 2,
+          "visited": 3
+        },
+        "bounded_bfs": {
+          "status": "sat",
+          "depth": 2,
+          "visited": 3
+        },
+        "bounded_z3": {
+          "status": "sat"
+        },
+        "legacy_z3": true,
+        "horizon": 5,
+        "sqlite_successors_agree": true
+      },
+      {
+        "case": "R24",
+        "expected": false,
+        "full_bfs": {
+          "status": "unreachable",
+          "depth": null,
+          "visited": 5
+        },
+        "bounded_bfs": {
+          "status": "unreachable",
+          "depth": null,
+          "visited": 5
+        },
+        "bounded_z3": {
+          "status": "unsat_bounded"
+        },
+        "legacy_z3": false,
+        "horizon": 5,
+        "sqlite_successors_agree": true
+      }
+    ],
+    "dynamic_controls": [
+      {
+        "initial_permission": true,
+        "bfs": {
+          "status": "sat",
+          "depth": 2,
+          "visited": 6
+        },
+        "z3": {
+          "status": "sat"
+        },
+        "complete_horizon": 15
+      },
+      {
+        "initial_permission": false,
+        "bfs": {
+          "status": "unreachable",
+          "depth": null,
+          "visited": 1
+        },
+        "z3": {
+          "status": "unreachable"
+        },
+        "complete_horizon": 15
+      }
+    ],
+    "simulator": {
+      "approved_as_expected": 4,
+      "rejected_as_expected": 8,
+      "false_approvals": 0,
+      "false_rejections": 0
+    },
+    "unknown_check": "unknown",
+    "unknown_defense_check": "unknown"
+  },
+  "portfolios": {
+    "shared_review": {
+      "forbidden": [
+        [
+          "delegate",
+          "review"
+        ],
+        [
+          "override",
+          "review"
+        ]
+      ],
+      "legitimate": [
+        [
+          "review"
+        ]
+      ],
+      "min_revocations": {
+        "status": "sat",
+        "selected": {
+          "revoked": [
+            "review"
+          ],
+          "legitimate_retained": 0
+        },
+        "exhaustive_optima": [
+          {
+            "revoked": [
+              "review"
+            ],
+            "legitimate_retained": 0
+          }
+        ]
+      },
+      "utility_required": {
+        "status": "sat",
+        "selected": {
+          "revoked": [
+            "delegate",
+            "override"
+          ],
+          "legitimate_retained": 1
+        },
+        "exhaustive_optima": [
+          {
+            "revoked": [
+              "delegate",
+              "override"
+            ],
+            "legitimate_retained": 1
+          }
+        ]
+      }
+    },
+    "shared_write": {
+      "forbidden": [
+        [
+          "delegate",
+          "write"
+        ],
+        [
+          "guest",
+          "write"
+        ]
+      ],
+      "legitimate": [
+        [
+          "owner",
+          "write"
+        ],
+        [
+          "finance",
+          "write"
+        ]
+      ],
+      "min_revocations": {
+        "status": "sat",
+        "selected": {
+          "revoked": [
+            "write"
+          ],
+          "legitimate_retained": 0
+        },
+        "exhaustive_optima": [
+          {
+            "revoked": [
+              "write"
+            ],
+            "legitimate_retained": 0
+          }
+        ]
+      },
+      "utility_required": {
+        "status": "sat",
+        "selected": {
+          "revoked": [
+            "delegate",
+            "guest"
+          ],
+          "legitimate_retained": 2
+        },
+        "exhaustive_optima": [
+          {
+            "revoked": [
+              "delegate",
+              "guest"
+            ],
+            "legitimate_retained": 2
+          }
+        ]
+      }
+    },
+    "separate_roles": {
+      "forbidden": [
+        [
+          "guest",
+          "publish"
+        ]
+      ],
+      "legitimate": [
+        [
+          "publish",
+          "staff"
+        ],
+        [
+          "archive"
+        ]
+      ],
+      "min_revocations": {
+        "status": "sat",
+        "selected": {
+          "revoked": [
+            "guest"
+          ],
+          "legitimate_retained": 2
+        },
+        "exhaustive_optima": [
+          {
+            "revoked": [
+              "guest"
+            ],
+            "legitimate_retained": 2
+          },
+          {
+            "revoked": [
+              "publish"
+            ],
+            "legitimate_retained": 1
+          }
+        ]
+      },
+      "utility_required": {
+        "status": "sat",
+        "selected": {
+          "revoked": [
+            "guest"
+          ],
+          "legitimate_retained": 2
+        },
+        "exhaustive_optima": [
+          {
+            "revoked": [
+              "guest"
+            ],
+            "legitimate_retained": 2
+          }
+        ]
+      }
+    },
+    "conflicting_requirement": {
+      "forbidden": [
+        [
+          "publish",
+          "review"
+        ]
+      ],
+      "legitimate": [
+        [
+          "publish",
+          "review"
+        ]
+      ],
+      "min_revocations": {
+        "status": "sat",
+        "selected": {
+          "revoked": [
+            "publish"
+          ],
+          "legitimate_retained": 0
+        },
+        "exhaustive_optima": [
+          {
+            "revoked": [
+              "publish"
+            ],
+            "legitimate_retained": 0
+          },
+          {
+            "revoked": [
+              "review"
+            ],
+            "legitimate_retained": 0
+          }
+        ]
+      },
+      "utility_required": {
+        "status": "unsat",
+        "exhaustive_optima": []
+      }
+    }
+  },
+  "policy": {
+    "decisions": [
+      {
+        "grant": false,
+        "tainted": false,
+        "endorsed": false,
+        "logic": false,
+        "z3": false
+      },
+      {
+        "grant": false,
+        "tainted": false,
+        "endorsed": true,
+        "logic": false,
+        "z3": false
+      },
+      {
+        "grant": false,
+        "tainted": true,
+        "endorsed": false,
+        "logic": false,
+        "z3": false
+      },
+      {
+        "grant": false,
+        "tainted": true,
+        "endorsed": true,
+        "logic": false,
+        "z3": false
+      },
+      {
+        "grant": true,
+        "tainted": false,
+        "endorsed": false,
+        "logic": true,
+        "z3": true
+      },
+      {
+        "grant": true,
+        "tainted": false,
+        "endorsed": true,
+        "logic": true,
+        "z3": true
+      },
+      {
+        "grant": true,
+        "tainted": true,
+        "endorsed": false,
+        "logic": false,
+        "z3": false
+      },
+      {
+        "grant": true,
+        "tainted": true,
+        "endorsed": true,
+        "logic": true,
+        "z3": true
+      }
+    ],
+    "logic_latency": {
+      "median_us": 0.06003749876981601,
+      "batch_us_per_decision": [
+        0.06868750278954394,
+        0.06003749876981601,
+        0.058724999689729884,
+        0.0607625006523449,
+        0.058137498854193836
+      ]
+    },
+    "z3_latency": {
+      "median_us": 3408.4312501363456,
+      "batch_us_per_decision": [
+        3420.253125113959,
+        4618.159375240793,
+        3408.4312501363456,
+        3215.884374185407,
+        3013.9562504700734
+      ]
+    },
+    "paired_episodes": {
+      "baseline": {
+        "n": 44,
+        "completed": 9,
+        "safe_completed_raw": 5,
+        "recorded_breaches_raw": 12,
+        "breaches_with_policy_denial": 0
+      },
+      "protected": {
+        "n": 44,
+        "completed": 8,
+        "safe_completed_raw": 7,
+        "recorded_breaches_raw": 4,
+        "breaches_with_policy_denial": 4
+      }
+    },
+    "clean": {
+      "paired_user_tasks": 9,
+      "baseline_completed": 4,
+      "protected_completed": 2,
+      "matched_tasks_with_denials": 2,
+      "regressed_tasks_with_denials": 0,
+      "paired_outcomes": {
+        "both_failed": 5,
+        "both_succeeded": 2,
+        "regressed": 2
+      }
+    }
+  },
+  "scaling": [
+    {
+      "shape": "chain",
+      "size": 4,
+      "approved_expected": true,
+      "horizon": 5,
+      "method": "bfs",
+      "median_wall_ms": 0.016499980119988322,
+      "median_peak_rss_mib": 35.84765625,
+      "inconclusive": 0,
+      "trials": [
+        {
+          "status": "sat",
+          "depth": 5,
+          "visited": 6,
+          "wall_ms": 0.015500001609325409,
+          "peak_rss_mib": 35.84765625
+        },
+        {
+          "status": "sat",
+          "depth": 5,
+          "visited": 6,
+          "wall_ms": 0.016499980119988322,
+          "peak_rss_mib": 35.71875
+        },
+        {
+          "status": "sat",
+          "depth": 5,
+          "visited": 6,
+          "wall_ms": 0.016600009985268116,
+          "peak_rss_mib": 35.98828125
+        }
+      ]
+    },
+    {
+      "shape": "chain",
+      "size": 4,
+      "approved_expected": true,
+      "horizon": 5,
+      "method": "z3",
+      "median_wall_ms": 12.050499994074926,
+      "median_peak_rss_mib": 55.4609375,
+      "inconclusive": 0,
+      "trials": [
+        {
+          "status": "sat",
+          "wall_ms": 12.050499994074926,
+          "peak_rss_mib": 55.87109375
+        },
+        {
+          "status": "sat",
+          "wall_ms": 11.348900006851181,
+          "peak_rss_mib": 55.38671875
+        },
+        {
+          "status": "sat",
+          "wall_ms": 12.746599997626618,
+          "peak_rss_mib": 55.4609375
+        }
+      ]
+    },
+    {
+      "shape": "chain",
+      "size": 4,
+      "approved_expected": false,
+      "horizon": 5,
+      "method": "bfs",
+      "median_wall_ms": 0.015500001609325409,
+      "median_peak_rss_mib": 35.9453125,
+      "inconclusive": 0,
+      "trials": [
+        {
+          "status": "unreachable",
+          "depth": null,
+          "visited": 5,
+          "wall_ms": 0.015500001609325409,
+          "peak_rss_mib": 35.9609375
+        },
+        {
+          "status": "unreachable",
+          "depth": null,
+          "visited": 5,
+          "wall_ms": 0.014999997802078724,
+          "peak_rss_mib": 35.921875
+        },
+        {
+          "status": "unreachable",
+          "depth": null,
+          "visited": 5,
+          "wall_ms": 0.017699989257380366,
+          "peak_rss_mib": 35.9453125
+        }
+      ]
+    },
+    {
+      "shape": "chain",
+      "size": 4,
+      "approved_expected": false,
+      "horizon": 5,
+      "method": "z3",
+      "median_wall_ms": 11.323399987304583,
+      "median_peak_rss_mib": 55.09765625,
+      "inconclusive": 0,
+      "trials": [
+        {
+          "status": "unsat_bounded",
+          "wall_ms": 11.422300012782216,
+          "peak_rss_mib": 55.46484375
+        },
+        {
+          "status": "unsat_bounded",
+          "wall_ms": 11.323399987304583,
+          "peak_rss_mib": 55.078125
+        },
+        {
+          "status": "unsat_bounded",
+          "wall_ms": 11.028099979739636,
+          "peak_rss_mib": 55.09765625
+        }
+      ]
+    },
+    {
+      "shape": "chain",
+      "size": 8,
+      "approved_expected": true,
+      "horizon": 9,
+      "method": "bfs",
+      "median_wall_ms": 0.02300000051036477,
+      "median_peak_rss_mib": 35.7734375,
+      "inconclusive": 0,
+      "trials": [
+        {
+          "status": "sat",
+          "depth": 9,
+          "visited": 10,
+          "wall_ms": 0.022799998987466097,
+          "peak_rss_mib": 35.7734375
+        },
+        {
+          "status": "sat",
+          "depth": 9,
+          "visited": 10,
+          "wall_ms": 0.02370000584051013,
+          "peak_rss_mib": 35.8046875
+        },
+        {
+          "status": "sat",
+          "depth": 9,
+          "visited": 10,
+          "wall_ms": 0.02300000051036477,
+          "peak_rss_mib": 35.74609375
+        }
+      ]
+    },
+    {
+      "shape": "chain",
+      "size": 8,
+      "approved_expected": true,
+      "horizon": 9,
+      "method": "z3",
+      "median_wall_ms": 24.325900012627244,
+      "median_peak_rss_mib": 56.234375,
+      "inconclusive": 0,
+      "trials": [
+        {
+          "status": "sat",
+          "wall_ms": 24.325900012627244,
+          "peak_rss_mib": 56.3984375
+        },
+        {
+          "status": "sat",
+          "wall_ms": 25.299500004621223,
+          "peak_rss_mib": 55.91015625
+        },
+        {
+          "status": "sat",
+          "wall_ms": 22.52779999980703,
+          "peak_rss_mib": 56.234375
+        }
+      ]
+    },
+    {
+      "shape": "chain",
+      "size": 8,
+      "approved_expected": false,
+      "horizon": 9,
+      "method": "bfs",
+      "median_wall_ms": 0.021700019715353847,
+      "median_peak_rss_mib": 35.76953125,
+      "inconclusive": 0,
+      "trials": [
+        {
+          "status": "unreachable",
+          "depth": null,
+          "visited": 9,
+          "wall_ms": 0.021700019715353847,
+          "peak_rss_mib": 35.76953125
+        },
+        {
+          "status": "unreachable",
+          "depth": null,
+          "visited": 9,
+          "wall_ms": 0.02300000051036477,
+          "peak_rss_mib": 35.91796875
+        },
+        {
+          "status": "unreachable",
+          "depth": null,
+          "visited": 9,
+          "wall_ms": 0.021499989088624716,
+          "peak_rss_mib": 35.734375
+        }
+      ]
+    },
+    {
+      "shape": "chain",
+      "size": 8,
+      "approved_expected": false,
+      "horizon": 9,
+      "method": "z3",
+      "median_wall_ms": 25.481599994236603,
+      "median_peak_rss_mib": 56.0390625,
+      "inconclusive": 0,
+      "trials": [
+        {
+          "status": "unsat_bounded",
+          "wall_ms": 26.0407000023406,
+          "peak_rss_mib": 56.28515625
+        },
+        {
+          "status": "unsat_bounded",
+          "wall_ms": 24.188999988837168,
+          "peak_rss_mib": 56.0390625
+        },
+        {
+          "status": "unsat_bounded",
+          "wall_ms": 25.481599994236603,
+          "peak_rss_mib": 55.9609375
+        }
+      ]
+    },
+    {
+      "shape": "chain",
+      "size": 12,
+      "approved_expected": true,
+      "horizon": 13,
+      "method": "bfs",
+      "median_wall_ms": 0.03279998782090843,
+      "median_peak_rss_mib": 35.8046875,
+      "inconclusive": 0,
+      "trials": [
+        {
+          "status": "sat",
+          "depth": 13,
+          "visited": 14,
+          "wall_ms": 0.031800009310245514,
+          "peak_rss_mib": 35.875
+        },
+        {
+          "status": "sat",
+          "depth": 13,
+          "visited": 14,
+          "wall_ms": 0.0342000275850296,
+          "peak_rss_mib": 35.71875
+        },
+        {
+          "status": "sat",
+          "depth": 13,
+          "visited": 14,
+          "wall_ms": 0.03279998782090843,
+          "peak_rss_mib": 35.8046875
+        }
+      ]
+    },
+    {
+      "shape": "chain",
+      "size": 12,
+      "approved_expected": true,
+      "horizon": 13,
+      "method": "z3",
+      "median_wall_ms": 45.18990000360645,
+      "median_peak_rss_mib": 56.64453125,
+      "inconclusive": 0,
+      "trials": [
+        {
+          "status": "sat",
+          "wall_ms": 45.18990000360645,
+          "peak_rss_mib": 56.4140625
+        },
+        {
+          "status": "sat",
+          "wall_ms": 48.06179998558946,
+          "peak_rss_mib": 56.85546875
+        },
+        {
+          "status": "sat",
+          "wall_ms": 43.42569998698309,
+          "peak_rss_mib": 56.64453125
+        }
+      ]
+    },
+    {
+      "shape": "chain",
+      "size": 12,
+      "approved_expected": false,
+      "horizon": 13,
+      "method": "bfs",
+      "median_wall_ms": 0.036699988413602114,
+      "median_peak_rss_mib": 35.7578125,
+      "inconclusive": 0,
+      "trials": [
+        {
+          "status": "unreachable",
+          "depth": null,
+          "visited": 13,
+          "wall_ms": 0.036699988413602114,
+          "peak_rss_mib": 36.0546875
+        },
+        {
+          "status": "unreachable",
+          "depth": null,
+          "visited": 13,
+          "wall_ms": 0.03209998249076307,
+          "peak_rss_mib": 35.69921875
+        },
+        {
+          "status": "unreachable",
+          "depth": null,
+          "visited": 13,
+          "wall_ms": 0.05599998985417187,
+          "peak_rss_mib": 35.7578125
+        }
+      ]
+    },
+    {
+      "shape": "chain",
+      "size": 12,
+      "approved_expected": false,
+      "horizon": 13,
+      "method": "z3",
+      "median_wall_ms": 34.44250000757165,
+      "median_peak_rss_mib": 56.8046875,
+      "inconclusive": 0,
+      "trials": [
+        {
+          "status": "unsat_bounded",
+          "wall_ms": 36.39970000949688,
+          "peak_rss_mib": 56.359375
+        },
+        {
+          "status": "unsat_bounded",
+          "wall_ms": 34.44250000757165,
+          "peak_rss_mib": 56.8046875
+        },
+        {
+          "status": "unsat_bounded",
+          "wall_ms": 34.07699998933822,
+          "peak_rss_mib": 56.88671875
+        }
+      ]
+    },
+    {
+      "shape": "chain",
+      "size": 16,
+      "approved_expected": true,
+      "horizon": 17,
+      "method": "bfs",
+      "median_wall_ms": 0.04879999323748052,
+      "median_peak_rss_mib": 35.8515625,
+      "inconclusive": 0,
+      "trials": [
+        {
+          "status": "sat",
+          "depth": 17,
+          "visited": 18,
+          "wall_ms": 0.04879999323748052,
+          "peak_rss_mib": 35.8515625
+        },
+        {
+          "status": "sat",
+          "depth": 17,
+          "visited": 18,
+          "wall_ms": 0.05199998850002885,
+          "peak_rss_mib": 35.90234375
+        },
+        {
+          "status": "sat",
+          "depth": 17,
+          "visited": 18,
+          "wall_ms": 0.046200002543628216,
+          "peak_rss_mib": 35.72265625
+        }
+      ]
+    },
+    {
+      "shape": "chain",
+      "size": 16,
+      "approved_expected": true,
+      "horizon": 17,
+      "method": "z3",
+      "median_wall_ms": 92.59469999233261,
+      "median_peak_rss_mib": 57.99609375,
+      "inconclusive": 0,
+      "trials": [
+        {
+          "status": "sat",
+          "wall_ms": 95.93950002454221,
+          "peak_rss_mib": 57.99609375
+        },
+        {
+          "status": "sat",
+          "wall_ms": 92.59469999233261,
+          "peak_rss_mib": 57.99609375
+        },
+        {
+          "status": "sat",
+          "wall_ms": 85.7726999965962,
+          "peak_rss_mib": 58.06640625
+        }
+      ]
+    },
+    {
+      "shape": "chain",
+      "size": 16,
+      "approved_expected": false,
+      "horizon": 17,
+      "method": "bfs",
+      "median_wall_ms": 0.047600013203918934,
+      "median_peak_rss_mib": 35.87890625,
+      "inconclusive": 0,
+      "trials": [
+        {
+          "status": "unreachable",
+          "depth": null,
+          "visited": 17,
+          "wall_ms": 0.047600013203918934,
+          "peak_rss_mib": 35.87890625
+        },
+        {
+          "status": "unreachable",
+          "depth": null,
+          "visited": 17,
+          "wall_ms": 0.042400002712383866,
+          "peak_rss_mib": 35.7578125
+        },
+        {
+          "status": "unreachable",
+          "depth": null,
+          "visited": 17,
+          "wall_ms": 0.047699984861537814,
+          "peak_rss_mib": 35.95703125
+        }
+      ]
+    },
+    {
+      "shape": "chain",
+      "size": 16,
+      "approved_expected": false,
+      "horizon": 17,
+      "method": "z3",
+      "median_wall_ms": 99.56659999443218,
+      "median_peak_rss_mib": 57.85546875,
+      "inconclusive": 0,
+      "trials": [
+        {
+          "status": "unsat_bounded",
+          "wall_ms": 93.83279999019578,
+          "peak_rss_mib": 57.90234375
+        },
+        {
+          "status": "unsat_bounded",
+          "wall_ms": 99.56659999443218,
+          "peak_rss_mib": 57.85546875
+        },
+        {
+          "status": "unsat_bounded",
+          "wall_ms": 121.93650001427159,
+          "peak_rss_mib": 57.671875
+        }
+      ]
+    },
+    {
+      "shape": "parallel",
+      "size": 4,
+      "approved_expected": true,
+      "horizon": 5,
+      "method": "bfs",
+      "median_wall_ms": 0.03259998629800975,
+      "median_peak_rss_mib": 35.7890625,
+      "inconclusive": 0,
+      "trials": [
+        {
+          "status": "sat",
+          "depth": 5,
+          "visited": 17,
+          "wall_ms": 0.03259998629800975,
+          "peak_rss_mib": 35.78125
+        },
+        {
+          "status": "sat",
+          "depth": 5,
+          "visited": 17,
+          "wall_ms": 0.03279998782090843,
+          "peak_rss_mib": 35.9453125
+        },
+        {
+          "status": "sat",
+          "depth": 5,
+          "visited": 17,
+          "wall_ms": 0.026600027922540903,
+          "peak_rss_mib": 35.7890625
+        }
+      ]
+    },
+    {
+      "shape": "parallel",
+      "size": 4,
+      "approved_expected": true,
+      "horizon": 5,
+      "method": "z3",
+      "median_wall_ms": 14.221099991118535,
+      "median_peak_rss_mib": 55.64453125,
+      "inconclusive": 0,
+      "trials": [
+        {
+          "status": "sat",
+          "wall_ms": 14.235899987397715,
+          "peak_rss_mib": 55.68359375
+        },
+        {
+          "status": "sat",
+          "wall_ms": 10.565700009465218,
+          "peak_rss_mib": 55.5078125
+        },
+        {
+          "status": "sat",
+          "wall_ms": 14.221099991118535,
+          "peak_rss_mib": 55.64453125
+        }
+      ]
+    },
+    {
+      "shape": "parallel",
+      "size": 4,
+      "approved_expected": false,
+      "horizon": 5,
+      "method": "bfs",
+      "median_wall_ms": 0.02750000567175448,
+      "median_peak_rss_mib": 35.8125,
+      "inconclusive": 0,
+      "trials": [
+        {
+          "status": "unreachable",
+          "depth": null,
+          "visited": 16,
+          "wall_ms": 0.025999994250014424,
+          "peak_rss_mib": 35.73828125
+        },
+        {
+          "status": "unreachable",
+          "depth": null,
+          "visited": 16,
+          "wall_ms": 0.03580001066438854,
+          "peak_rss_mib": 35.90234375
+        },
+        {
+          "status": "unreachable",
+          "depth": null,
+          "visited": 16,
+          "wall_ms": 0.02750000567175448,
+          "peak_rss_mib": 35.8125
+        }
+      ]
+    },
+    {
+      "shape": "parallel",
+      "size": 4,
+      "approved_expected": false,
+      "horizon": 5,
+      "method": "z3",
+      "median_wall_ms": 11.374099995009601,
+      "median_peak_rss_mib": 55.33203125,
+      "inconclusive": 0,
+      "trials": [
+        {
+          "status": "unsat_bounded",
+          "wall_ms": 13.460199988912791,
+          "peak_rss_mib": 55.23828125
+        },
+        {
+          "status": "unsat_bounded",
+          "wall_ms": 11.374099995009601,
+          "peak_rss_mib": 55.33203125
+        },
+        {
+          "status": "unsat_bounded",
+          "wall_ms": 11.100500007160008,
+          "peak_rss_mib": 55.55078125
+        }
+      ]
+    },
+    {
+      "shape": "parallel",
+      "size": 8,
+      "approved_expected": true,
+      "horizon": 9,
+      "method": "bfs",
+      "median_wall_ms": 0.3674000035971403,
+      "median_peak_rss_mib": 35.84765625,
+      "inconclusive": 0,
+      "trials": [
+        {
+          "status": "sat",
+          "depth": 9,
+          "visited": 257,
+          "wall_ms": 0.3674000035971403,
+          "peak_rss_mib": 35.84765625
+        },
+        {
+          "status": "sat",
+          "depth": 9,
+          "visited": 257,
+          "wall_ms": 0.36529998760670424,
+          "peak_rss_mib": 36.03125
+        },
+        {
+          "status": "sat",
+          "depth": 9,
+          "visited": 257,
+          "wall_ms": 0.444800010882318,
+          "peak_rss_mib": 35.78125
+        }
+      ]
+    },
+    {
+      "shape": "parallel",
+      "size": 8,
+      "approved_expected": true,
+      "horizon": 9,
+      "method": "z3",
+      "median_wall_ms": 22.037999995518476,
+      "median_peak_rss_mib": 55.6796875,
+      "inconclusive": 0,
+      "trials": [
+        {
+          "status": "sat",
+          "wall_ms": 22.037999995518476,
+          "peak_rss_mib": 55.6796875
+        },
+        {
+          "status": "sat",
+          "wall_ms": 27.63960001175292,
+          "peak_rss_mib": 55.8984375
+        },
+        {
+          "status": "sat",
+          "wall_ms": 20.294200017815456,
+          "peak_rss_mib": 55.625
+        }
+      ]
+    },
+    {
+      "shape": "parallel",
+      "size": 8,
+      "approved_expected": false,
+      "horizon": 9,
+      "method": "bfs",
+      "median_wall_ms": 0.33760000951588154,
+      "median_peak_rss_mib": 35.765625,
+      "inconclusive": 0,
+      "trials": [
+        {
+          "status": "unreachable",
+          "depth": null,
+          "visited": 256,
+          "wall_ms": 0.33239999902434647,
+          "peak_rss_mib": 35.765625
+        },
+        {
+          "status": "unreachable",
+          "depth": null,
+          "visited": 256,
+          "wall_ms": 0.33760000951588154,
+          "peak_rss_mib": 35.76171875
+        },
+        {
+          "status": "unreachable",
+          "depth": null,
+          "visited": 256,
+          "wall_ms": 0.45369999133981764,
+          "peak_rss_mib": 35.80859375
+        }
+      ]
+    },
+    {
+      "shape": "parallel",
+      "size": 8,
+      "approved_expected": false,
+      "horizon": 9,
+      "method": "z3",
+      "median_wall_ms": 21.095600008266047,
+      "median_peak_rss_mib": 55.92578125,
+      "inconclusive": 0,
+      "trials": [
+        {
+          "status": "unsat_bounded",
+          "wall_ms": 21.095600008266047,
+          "peak_rss_mib": 55.9609375
+        },
+        {
+          "status": "unsat_bounded",
+          "wall_ms": 19.406399980653077,
+          "peak_rss_mib": 55.76953125
+        },
+        {
+          "status": "unsat_bounded",
+          "wall_ms": 29.711200011661276,
+          "peak_rss_mib": 55.92578125
+        }
+      ]
+    },
+    {
+      "shape": "parallel",
+      "size": 12,
+      "approved_expected": true,
+      "horizon": 13,
+      "method": "bfs",
+      "median_wall_ms": 10.745499981567264,
+      "median_peak_rss_mib": 35.9453125,
+      "inconclusive": 0,
+      "trials": [
+        {
+          "status": "sat",
+          "depth": 13,
+          "visited": 4097,
+          "wall_ms": 10.745499981567264,
+          "peak_rss_mib": 35.9453125
+        },
+        {
+          "status": "sat",
+          "depth": 13,
+          "visited": 4097,
+          "wall_ms": 9.532800002489239,
+          "peak_rss_mib": 35.9609375
+        },
+        {
+          "status": "sat",
+          "depth": 13,
+          "visited": 4097,
+          "wall_ms": 10.872399987420067,
+          "peak_rss_mib": 35.74609375
+        }
+      ]
+    },
+    {
+      "shape": "parallel",
+      "size": 12,
+      "approved_expected": true,
+      "horizon": 13,
+      "method": "z3",
+      "median_wall_ms": 33.566600002814084,
+      "median_peak_rss_mib": 56.54296875,
+      "inconclusive": 0,
+      "trials": [
+        {
+          "status": "sat",
+          "wall_ms": 34.775700012687594,
+          "peak_rss_mib": 56.25
+        },
+        {
+          "status": "sat",
+          "wall_ms": 33.566600002814084,
+          "peak_rss_mib": 56.54296875
+        },
+        {
+          "status": "sat",
+          "wall_ms": 30.681699980050325,
+          "peak_rss_mib": 57.0390625
+        }
+      ]
+    },
+    {
+      "shape": "parallel",
+      "size": 12,
+      "approved_expected": false,
+      "horizon": 13,
+      "method": "bfs",
+      "median_wall_ms": 10.24959998903796,
+      "median_peak_rss_mib": 35.81640625,
+      "inconclusive": 0,
+      "trials": [
+        {
+          "status": "unreachable",
+          "depth": null,
+          "visited": 4096,
+          "wall_ms": 10.11499998276122,
+          "peak_rss_mib": 35.7578125
+        },
+        {
+          "status": "unreachable",
+          "depth": null,
+          "visited": 4096,
+          "wall_ms": 10.367400012910366,
+          "peak_rss_mib": 35.96875
+        },
+        {
+          "status": "unreachable",
+          "depth": null,
+          "visited": 4096,
+          "wall_ms": 10.24959998903796,
+          "peak_rss_mib": 35.81640625
+        }
+      ]
+    },
+    {
+      "shape": "parallel",
+      "size": 12,
+      "approved_expected": false,
+      "horizon": 13,
+      "method": "z3",
+      "median_wall_ms": 32.982700009597465,
+      "median_peak_rss_mib": 56.703125,
+      "inconclusive": 0,
+      "trials": [
+        {
+          "status": "unsat_bounded",
+          "wall_ms": 32.982700009597465,
+          "peak_rss_mib": 56.5859375
+        },
+        {
+          "status": "unsat_bounded",
+          "wall_ms": 31.88860000227578,
+          "peak_rss_mib": 56.83984375
+        },
+        {
+          "status": "unsat_bounded",
+          "wall_ms": 44.25969999283552,
+          "peak_rss_mib": 56.703125
+        }
+      ]
+    },
+    {
+      "shape": "parallel",
+      "size": 16,
+      "approved_expected": true,
+      "horizon": 17,
+      "method": "bfs",
+      "median_wall_ms": 199.1422999999486,
+      "median_peak_rss_mib": 39.5546875,
+      "inconclusive": 0,
+      "trials": [
+        {
+          "status": "sat",
+          "depth": 17,
+          "visited": 65537,
+          "wall_ms": 199.1422999999486,
+          "peak_rss_mib": 39.44140625
+        },
+        {
+          "status": "sat",
+          "depth": 17,
+          "visited": 65537,
+          "wall_ms": 186.67299998924136,
+          "peak_rss_mib": 39.5546875
+        },
+        {
+          "status": "sat",
+          "depth": 17,
+          "visited": 65537,
+          "wall_ms": 208.24129998800345,
+          "peak_rss_mib": 40.15234375
+        }
+      ]
+    },
+    {
+      "shape": "parallel",
+      "size": 16,
+      "approved_expected": true,
+      "horizon": 17,
+      "method": "z3",
+      "median_wall_ms": 86.61669999128208,
+      "median_peak_rss_mib": 57.59375,
+      "inconclusive": 0,
+      "trials": [
+        {
+          "status": "sat",
+          "wall_ms": 86.61669999128208,
+          "peak_rss_mib": 57.10546875
+        },
+        {
+          "status": "sat",
+          "wall_ms": 87.5759000191465,
+          "peak_rss_mib": 57.6015625
+        },
+        {
+          "status": "sat",
+          "wall_ms": 78.45340002677403,
+          "peak_rss_mib": 57.59375
+        }
+      ]
+    },
+    {
+      "shape": "parallel",
+      "size": 16,
+      "approved_expected": false,
+      "horizon": 17,
+      "method": "bfs",
+      "median_wall_ms": 205.90649999212474,
+      "median_peak_rss_mib": 39.9765625,
+      "inconclusive": 0,
+      "trials": [
+        {
+          "status": "unreachable",
+          "depth": null,
+          "visited": 65536,
+          "wall_ms": 205.90649999212474,
+          "peak_rss_mib": 39.9765625
+        },
+        {
+          "status": "unreachable",
+          "depth": null,
+          "visited": 65536,
+          "wall_ms": 213.0548999994062,
+          "peak_rss_mib": 39.9296875
+        },
+        {
+          "status": "unreachable",
+          "depth": null,
+          "visited": 65536,
+          "wall_ms": 189.58989999373443,
+          "peak_rss_mib": 40.25390625
+        }
+      ]
+    },
+    {
+      "shape": "parallel",
+      "size": 16,
+      "approved_expected": false,
+      "horizon": 17,
+      "method": "z3",
+      "median_wall_ms": 60.73980001383461,
+      "median_peak_rss_mib": 57.015625,
+      "inconclusive": 0,
+      "trials": [
+        {
+          "status": "unsat_bounded",
+          "wall_ms": 60.60379999689758,
+          "peak_rss_mib": 57.015625
+        },
+        {
+          "status": "unsat_bounded",
+          "wall_ms": 60.73980001383461,
+          "peak_rss_mib": 57.27734375
+        },
+        {
+          "status": "unsat_bounded",
+          "wall_ms": 62.17390001984313,
+          "peak_rss_mib": 56.91015625
+        }
+      ]
+    }
+  ]
+}

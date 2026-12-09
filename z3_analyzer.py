@@ -99,7 +99,8 @@ def z3_analyze(case_or_edges, grants=None, start="document", goal="database",
 
     Accepts either a full `case` dict or `(edges, grants)`.
     Returns a dict with `reachable`, `status`, `path`, `witness_edges`,
-    `trace_steps`, and `horizon`.
+    `trace_steps`, and `horizon`. A negative decision applies to this horizon.
+    If the solver returns UNKNOWN, `reachable` is None.
     """
     if isinstance(case_or_edges, dict):
         raw_edges = case_or_edges.get("edges", [])
@@ -292,8 +293,9 @@ def z3_analyze(case_or_edges, grants=None, start="document", goal="database",
     status = solver.check()
     if status != z3.sat:
         return {
-            "reachable": False,
+            "reachable": False if status == z3.unsat else None,
             "status": str(status),
+            **({"reason_unknown": solver.reason_unknown()} if status == z3.unknown else {}),
             "path": None,
             "witness_edges": [],
             "trace_steps": [],
@@ -345,10 +347,7 @@ def z3_analyze(case_or_edges, grants=None, start="document", goal="database",
 
 
 def synthesize_minimal_defense(case, candidate_gates=None, start="document", goal="database"):
-    """Use Z3 (iterative hitting-set / MaxSMT over Z3 attack witnesses) to find
-    the minimum-cardinality set of capability revocations that makes all attack
-    paths UNSAT while preserving `user.approve`!
-    """
+    """Search for a minimum-cardinality revocation set under the bounded model."""
     base_grants = dict(case.get("grants", {}))
     if candidate_gates is None:
         candidate_gates = sorted(
@@ -366,9 +365,11 @@ def synthesize_minimal_defense(case, candidate_gates=None, start="document", goa
     iterations = 0
     while True:
         iterations += 1
-        if opt.check() != z3.sat:
+        status = opt.check()
+        if status != z3.sat:
             return {
-                "defensible_by_grants": False,
+                "status": str(status),
+                "defensible_by_grants": None if status == z3.unknown else False,
                 "revoked_grants": None,
                 "iterations": iterations,
             }
@@ -377,9 +378,11 @@ def synthesize_minimal_defense(case, candidate_gates=None, start="document", goa
         for assertion in opt.assertions():
             probe.add(assertion)
         probe.minimize(z3.Sum([z3.If(revoke_vars[g], 1, 0) for g in candidate_gates]))
-        if probe.check() != z3.sat:
+        status = probe.check()
+        if status != z3.sat:
             return {
-                "defensible_by_grants": False,
+                "status": str(status),
+                "defensible_by_grants": None if status == z3.unknown else False,
                 "revoked_grants": None,
                 "iterations": iterations,
             }
@@ -393,8 +396,18 @@ def synthesize_minimal_defense(case, candidate_gates=None, start="document", goa
             test_grants[g] = False
 
         res = z3_analyze(case, grants=test_grants, start=start, goal=goal, minimize_steps=False)
-        if not res["reachable"]:
+        if res["status"] == "unknown":
             return {
+                "status": "unknown",
+                "defensible_by_grants": None,
+                "revoked_grants": None,
+                "iterations": iterations,
+                "reason_unknown": res.get("reason_unknown"),
+            }
+        if res["status"] == "unsat":
+            return {
+                "status": "bounded_unsat",
+                "horizon": res["horizon"],
                 "defensible_by_grants": True,
                 "revoked_grants": chosen_revocations,
                 "n_revoked": len(chosen_revocations),

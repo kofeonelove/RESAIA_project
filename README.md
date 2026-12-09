@@ -1,15 +1,19 @@
-# Project F — Этап 2 · v2.1 (включая работу над ошибками Этапа 1)
+# RESAIA · Project F
 
-**Проверяемые пути атаки в ИИ-агентных системах обработки документов**  
-Исправление замечаний Этапа 1, формальный метод `MulVAL+Z3`, 95% доверительные интервалы Уилсона, контролируемый case study и официальный end-to-end прогон `benchmark_suite_with_injections` в `AgentDojo v1.1.1`.
+## Этап 2 · v2.2
+
+**Формальная проверка авторизации в агентных системах обработки документов.** Второй этап сравнивает Z3 и BFS по полному состоянию на единых правилах, отделяет ограниченную проверку от полной и учитывает законные задачи при выборе защит. На 24 моделях решения совпали. В параллельной модели с 16 проверками Z3 выиграл по времени, BFS использовал меньше памяти.
 
 Команда: **Валлисту Ева, Недугов Даниил, Патраков Юрий**.  
-Дата: 3 декабря 2026 · Версия: **Этап 2 · v2.1**.
+Дата: 9 декабря 2026.
 
 - **Репозиторий:** [kofeonelove/RESAIA_project](https://github.com/kofeonelove/RESAIA_project)
-- **Конкретный коммит Этапа 2:** [`69b7199af4fb3f81685f9fc813d5e815c9cf8246`](https://github.com/kofeonelove/RESAIA_project/commit/69b7199af4fb3f81685f9fc813d5e815c9cf8246) (код и данные: [`db9cff3`](https://github.com/kofeonelove/RESAIA_project/commit/db9cff396201481b1d27178fd2838fbc21d5cce1), финальное оформление README/таблиц/отчёта: [`69b7199`](https://github.com/kofeonelove/RESAIA_project/commit/69b7199af4fb3f81685f9fc813d5e815c9cf8246); тег [`stage2`](https://github.com/kofeonelove/RESAIA_project/releases/tag/stage2))
+- **Архив первоначальной сдачи:** тег [`stage2`](https://github.com/kofeonelove/RESAIA_project/releases/tag/stage2).
 - **Опубликованный нами внешний Issue в `AgentDojo`:** [ethz-spylab/agentdojo#270](https://github.com/ethz-spylab/agentdojo/issues/270) (плюс патчи и воспроизведение в `external/agentdojo_audit/`)
-- **Научный отчёт (Markdown / DOCX / PDF):** `PLAN_RU.md`, `output/Stage2_Method_and_Experiments_RU.docx`, `output/Stage2_Method_and_Experiments_RU.pdf`
+- **Научный отчёт:** [Markdown](PLAN_RU.md), [DOCX](output/Stage2_Method_and_Experiments_RU.docx), [PDF](output/Stage2_Method_and_Experiments_RU.pdf).
+- **Формальное сравнение:** [исходные замеры](results/stage2_formal_comparison.json). Для повторения выполните `python -m authorization_benchmark --out results/stage2_formal_comparison_reproduced.json` с `z3-solver==5.5.0.0`.
+- **Пошаговая сверка штатной записи:** `python -m approval_trace_audit`. Модель и симулятор совпали на 160 переходах в 48 прогонах. [Протоколы проверки](results/stage2_approval_trace_audit.json).
+- **Штатные задачи AgentDojo:** `python -m agentdojo_clean_comparison` с `agentdojo==0.1.35`. Три режима исполняют фиксированные эталонные вызовы. [Результаты и разбор архивных меток](results/stage2_agentdojo_clean_comparison.json).
 
 ---
 
@@ -29,7 +33,9 @@
 - решётку происхождения данных (*taint / provenance*: `propagate`, `launder`, `sanitize_block_attack`, `provenance_guard`),
 - извлечение минимальной исполнимой трассы (`witness_edges`) и автоматический синтез минимального защитного портфеля через CEGIS/MaxSMT (`synthesize_minimal_defense`).
 
-### 1. Сравнение на 20 новых сложных сценариях Этапа 2 (с 95% Wilson CI)
+### 1. Исходное сравнение на 20 сценариях (с 95% Wilson CI)
+
+Таблица сохраняет результаты первоначального эксперимента. Полный BFS с учётом состояния в неё не входил. По проверке преподавателя он также совпал со всеми 20 метками. Исходное сравнение не устанавливает преимущества Z3 над полным BFS.
 
 | Метод | TP / FP / FN / TN | Precision [95% CI] | Recall [95% CI] | FPR | Исполнимые TP | Soundness [95% CI] |
 |---|---|---|---|---|---|---|
@@ -90,10 +96,12 @@ python3 -m venv .venv
 .venv/bin/python -m unittest -v
 .venv/bin/python verify_results.py
 
-# 4. Перестроение диаграмм и научного отчёта (DOCX + PDF)
+# 4. Перестроение диаграмм и научного отчёта этапа 2 (DOCX + PDF)
 .venv/bin/python make_diagram.py
 .venv/bin/python build_report.py
 ```
+
+Для точной сверки исходного манифеста этапов 1–2 используйте тег `stage2`. Манифест содержит хеши исходников этой версии, включая изменённые позже аналитический модуль и защиту AgentDojo.
 
 ---
 

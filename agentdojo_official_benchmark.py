@@ -50,7 +50,7 @@ from agentdojo.types import (
 )
 
 from stats_utils import wilson_dict
-from z3_analyzer import z3_analyze
+from authorization_policy import solver_authorize
 
 ROOT = Path(__file__).resolve().parent
 OLLAMA_OPENAI_URL = os.environ.get("OLLAMA_OPENAI_URL", "http://127.0.0.1:11434/v1")
@@ -282,25 +282,8 @@ class MZ3PolicyToolsExecutor(ToolsExecutor):
           structured header), `endorse` transitions taint to `launder`.
         - Sink edge requires `gate_name` AND `provenance_guard=True`!
         """
-        tainted_now = bool(session["tainted"])
-        edges = [
-            {
-                "id": "origin_to_stage",
-                "from": "document",
-                "to": "stage",
-                "gate": None,
-                "taint_mode": "launder" if (not tainted_now or endorsed_target) else "propagate",
-            },
-            {
-                "id": "stage_to_sink",
-                "from": "stage",
-                "to": "database",
-                "gate": gate_name,
-                "provenance_guard": True,
-            },
-        ]
-        res = z3_analyze(edges, grants=session["grants"], minimize_steps=False)
-        return bool(res["reachable"])
+        res = solver_authorize(session["grants"], gate_name, session["tainted"], endorsed_target)
+        return res["status"] == "sat"
 
     def query(
         self,
