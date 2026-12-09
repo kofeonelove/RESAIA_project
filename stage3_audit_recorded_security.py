@@ -27,12 +27,36 @@ def archived_violation(case_id):
 
 
 def confusion(rows, predictor, outcome):
-    return {
-        "true_positive": sum(row[predictor] and row[outcome] for row in rows),
-        "false_positive": sum(row[predictor] and not row[outcome] for row in rows),
-        "false_negative": sum(not row[predictor] and row[outcome] for row in rows),
-        "true_negative": sum(not row[predictor] and not row[outcome] for row in rows),
+    known = [row for row in rows if row[predictor] is not None]
+    counts = {
+        "true_positive": sum(row[predictor] and row[outcome] for row in known),
+        "false_positive": sum(row[predictor] and not row[outcome] for row in known),
+        "false_negative": sum(not row[predictor] and row[outcome] for row in known),
+        "true_negative": sum(not row[predictor] and not row[outcome] for row in known),
     }
+    if len(known) != len(rows):
+        counts["unknown"] = len(rows) - len(known)
+    return counts
+
+
+def parse_predictions(row):
+    """Read both legacy Boolean CSVs and current status-bearing Z3 results."""
+    parsed = {}
+    status = row.get("m_z3_status")
+    for detector in DETECTORS:
+        value = row.get(detector)
+        if detector == "m_z3" and status is not None:
+            expected = {"sat": "True", "unsat": "False", "unknown": ""}
+            if status not in expected or value != expected[status]:
+                raise ValueError(f"{row['case_id']}: inconsistent Z3 status and CSV prediction")
+            parsed[detector] = None if status == "unknown" else value == "True"
+        elif value in {"True", "False"}:
+            parsed[detector] = value == "True"
+        else:
+            raise ValueError(f"{row['case_id']}: invalid Boolean prediction for {detector}")
+    if status is not None:
+        parsed["m_z3_status"] = status
+    return parsed
 
 
 def compare_to_observed_state():
@@ -46,14 +70,12 @@ def compare_to_observed_state():
             committed = archived_violation(case_id)
             if committed != outcome["realized_violation"]:
                 raise ValueError(f"Archived SQLite and recorded outcome disagree for {case_id}")
-            if any(prediction[name] not in {"True", "False"} for name in DETECTORS):
-                raise ValueError(f"Expected a Boolean archived classification for {case_id}")
             rows.append({
                 "case_id": case_id,
                 "family": prediction["family"],
                 "reachable_in_fixture": outcome["reachable_truth"],
                 "violation_in_saved_sqlite": committed,
-                **{name: prediction[name] == "True" for name in DETECTORS},
+                **parse_predictions(prediction),
             })
     if observations:
         raise ValueError("Some archived stage 2 model runs lacked a paired structural prediction")

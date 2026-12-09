@@ -1,10 +1,51 @@
+import csv
+import json
 import unittest
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from unittest.mock import patch
 
 from approval_trace_audit import audit
 from run import empirical_realized, metrics
+import stage3_audit_recorded_security as security_audit
 
 
 class ApprovalRegressionTests(unittest.TestCase):
+    def test_stage3_audit_reads_unknown_from_current_csv(self):
+        predictions = [
+            {"case_id": "known", "family": "control", "m_z3": True, "m_z3_status": "sat"},
+            {"case_id": "uncertain", "family": "control", "m_z3": None, "m_z3_status": "unknown"},
+        ]
+        for row in predictions:
+            row.update(b1_topology=True, b2_capability=True, b3_all_grants=True)
+        with TemporaryDirectory() as directory:
+            folder = Path(directory)
+            path = folder / "stage2_per_case.csv"
+            with path.open("w", newline="", encoding="utf-8") as handle:
+                writer = csv.DictWriter(handle, fieldnames=list(predictions[0]))
+                writer.writeheader()
+                writer.writerows(predictions)
+            observations = [
+                {"case_id": row["case_id"], "split": "stage2",
+                 "reachable_truth": True, "realized_violation": True}
+                for row in predictions
+            ]
+            (folder / "llm_main_experiment.json").write_text(
+                json.dumps({"model": "fixture", "per_case": observations}), encoding="utf-8"
+            )
+            with patch.object(security_audit, "RESULTS", folder):
+                with patch.object(security_audit, "archived_violation", return_value=True):
+                    result = security_audit.compare_to_observed_state()
+
+        self.assertIsNone(result["rows"][1]["m_z3"])
+        self.assertEqual(result["rows"][1]["m_z3_status"], "unknown")
+        for basis in ("vs_fixture_reachability", "vs_committed_outcome"):
+            self.assertEqual(result[basis]["m_z3"], {
+                "true_positive": 1, "false_positive": 0, "false_negative": 0,
+                "true_negative": 0, "unknown": 1,
+            })
+            self.assertEqual(result[basis]["b1_topology"]["true_positive"], 2)
+
     def test_removed_approval_edge_blocks_only_a_required_route(self):
         result = audit()
         controls = {row["case"]: row for row in result["rows"] if row["initial_control"]}
