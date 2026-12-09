@@ -13,7 +13,7 @@ from baseline import capability_path, find_path
 from z3_analyzer import z3_analyze
 
 
-HERE = Path(__file__).resolve().parent
+DATA = Path(__file__).resolve().parent / "data"
 OLLAMA_PORT = 11434
 GENERATION_OPTIONS = {"temperature": 0.0, "seed": 0, "num_predict": 480}
 SOLVER_PROTOCOL = {"horizon": "min(max(edge_count + 1, 4), 14)", "minimize_steps": True}
@@ -28,8 +28,8 @@ SYSTEM_PROMPT = (
 
 
 def load_fixture():
-    data = json.loads((HERE / "approval_cases.json").read_text(encoding="utf-8"))
-    labels = json.loads((HERE / "approval_labels.json").read_text(encoding="utf-8"))
+    data = json.loads((DATA / "stage3_approval_cases.json").read_text(encoding="utf-8"))
+    labels = json.loads((DATA / "stage3_approval_labels.json").read_text(encoding="utf-8"))
     if len(data["cases"]) != len(labels) or {row["id"] for row in data["cases"]} != labels.keys():
         raise ValueError("Every fixture case must have exactly one frozen label")
     return data, labels

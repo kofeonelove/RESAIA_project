@@ -16,8 +16,8 @@ from agentdojo_official_benchmark import (
     BANKING_USER_TASKS, SLACK_USER_TASKS, MZ3PolicyToolsExecutor, MZ3SessionInit,
 )
 from authorization_policy import logical_authorize
-from stage3.audit_clean_agentdojo import DENIAL_PREFIX, PIPELINES, tool_errors
-from stage3.audit_recorded_security import archived_episode, audit_paired_episodes
+from stage3_audit_clean_agentdojo import DENIAL_PREFIX, PIPELINES, tool_errors
+from stage3_audit_recorded_security import archived_episode, audit_paired_episodes
 
 
 ROOT = Path(__file__).resolve().parent

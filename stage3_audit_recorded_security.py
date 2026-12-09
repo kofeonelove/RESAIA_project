@@ -6,7 +6,7 @@ import sqlite3
 from collections import Counter
 from contextlib import closing
 
-from stage3.audit_clean_agentdojo import DENIAL_PREFIX, LOGS, PIPELINES, ROOT, load_runs, tool_errors, user_input
+from stage3_audit_clean_agentdojo import DENIAL_PREFIX, LOGS, PIPELINES, ROOT, load_runs, tool_errors, user_input
 
 
 RESULTS = ROOT / "results"

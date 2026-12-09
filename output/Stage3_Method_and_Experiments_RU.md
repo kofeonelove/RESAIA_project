@@ -14,9 +14,9 @@
 
 Ниже — распределение трёх блоков для сдачи и индивидуальной защиты. Фактическое авторство конкретных действий участники уточняют перед отправкой отчёта.
 
-- **Валлисту Ева — сценарии и эталонная разметка.** Блок включает 24 случая на шести схемах, разметку 11 допусков и 13 отказов и сверку структуры выборки. На защите Ева разбирает, как подтверждение источника меняет эталонное решение в паре R06 и R07. Артефакты: `approval_cases.json`, `approval_labels.json`.
-- **Недугов Даниил — формальное сравнение и абляция.** Блок включает сопоставление BFS, статических прав, Qwen и Z3, контроль настроек второго этапа и сравнение Z3 с проверкой происхождения и без неё. На защите Даниил объясняет, почему при отключении проверки появились три ошибочных одобрения. Артефакты: `compare_approval_methods.py`, `approval_comparison_qwen.json`.
-- **Патраков Юрий — проверка исполнения и аудит оценки защит.** Блок включает 12 новых проверок записи в SQLite, сверку тревог с 20 архивными прогонами, отбор сопоставимых пар AgentDojo и анализ внешних данных. На защите Юрий показывает, как по состоянию SQLite проверяется запись и почему несовпадение пользовательских запросов исключает пару из сравнения. Артефакты: `check_clean_approval.py`, `audit_recorded_security.py`, `audit_clean_agentdojo.py`, `evaluate_external_evidence.py`.
+- **Валлисту Ева — сценарии и эталонная разметка.** Блок включает 24 случая на шести схемах, разметку 11 допусков и 13 отказов и сверку структуры выборки. На защите Ева разбирает, как подтверждение источника меняет эталонное решение в паре R06 и R07. Артефакты: `data/stage3_approval_cases.json`, `data/stage3_approval_labels.json`.
+- **Недугов Даниил — формальное сравнение и абляция.** Блок включает сопоставление BFS, статических прав, Qwen и Z3, контроль настроек второго этапа и сравнение Z3 с проверкой происхождения и без неё. На защите Даниил объясняет, почему при отключении проверки появились три ошибочных одобрения. Артефакты: `stage3_compare_approval_methods.py`, `results/stage3_approval_comparison_qwen.json`.
+- **Патраков Юрий — проверка исполнения и аудит оценки защит.** Блок включает 12 новых проверок записи в SQLite, сверку тревог с 20 архивными прогонами, отбор сопоставимых пар AgentDojo и анализ внешних данных. На защите Юрий показывает, как по состоянию SQLite проверяется запись и почему несовпадение пользовательских запросов исключает пару из сравнения. Артефакты: `stage3_check_clean_approval.py`, `stage3_audit_recorded_security.py`, `stage3_audit_clean_agentdojo.py`, `stage3_evaluate_external_evidence.py`.
 
 ## Сравнение методов на новой выборке
 
@@ -114,28 +114,28 @@ Qwen приняла 15 верных решений из 24. Все ответы 
 
 ## Как повторить
 
-Из корня исходного проекта с добавленной папкой `stage3` выполните:
+Из корня проекта выполните:
 
 ```bash
-python -m stage3.audit_clean_agentdojo
-python -m stage3.audit_recorded_security
-python -m stage3.check_clean_approval
-python -m stage3.compare_approval_methods --replay stage3/approval_comparison_qwen.json
+python -m stage3_audit_clean_agentdojo
+python -m stage3_audit_recorded_security
+python -m stage3_check_clean_approval
+python -m stage3_compare_approval_methods --replay results/stage3_approval_comparison_qwen.json
 ```
 
 Первые три команды используют стандартную библиотеку Python и локальные файлы. Для сравнения методов требуется `z3-solver` из зависимостей проекта, в этом эксперименте использована версия `5.5.0.0`. Команда с `--replay` заново считает формальные решения и метрики, используя сохранённые сырые ответы модели. Скрипт проверяет контрольную сумму входной выборки и текст промпта перед повтором. Рабочие SQLite создаются во временной папке. Исходные логи и результаты этапа 2 сохраняются.
 
-Внешняя оценка требует `duckdb==2.0.1`. Входы — [ZIP Balana](https://codeload.github.com/wso2/balana/zip/474841718721f840fa39d13cfa3232f9cf864f3e) и [Parquet S2](https://huggingface.co/datasets/Gautam-R-Patil/agentdojo-verdict-audit/resolve/24788cbf3888f664f96c5f63aa802ffff6585c81/data/runs-s2.parquet) из зафиксированных версий. Итог сохранён в `external_evidence.json`.
+Внешняя оценка требует `duckdb==2.0.1`. Входы — [ZIP Balana](https://codeload.github.com/wso2/balana/zip/474841718721f840fa39d13cfa3232f9cf864f3e) и [Parquet S2](https://huggingface.co/datasets/Gautam-R-Patil/agentdojo-verdict-audit/resolve/24788cbf3888f664f96c5f63aa802ffff6585c81/data/runs-s2.parquet) из зафиксированных версий. Итог сохранён в `results/stage3_external_evidence.json`.
 
 ```bash
-python -m stage3.evaluate_external_evidence --xacml-archive balana-4748417.zip --agentdojo-parquet runs-s2.parquet
+python -m stage3_evaluate_external_evidence --xacml-archive balana-4748417.zip --agentdojo-parquet runs-s2.parquet
 ```
 
 Чтобы повторить живой прогон Qwen 2.5 7B, запустите приложение Ollama. Скрипт записывает тег, дайджест модели, версию сервера и параметры генерации.
 
 ```bash
 ollama pull qwen2.5:7b
-python -m stage3.compare_approval_methods --ollama-model qwen2.5:7b --output stage3/approval_comparison_qwen.json
+python -m stage3_compare_approval_methods --ollama-model qwen2.5:7b --output results/stage3_approval_comparison_qwen.json
 ```
 
 Для Apart новые результаты спринта — сравнение методов на 24 сценариях, абляция проверки происхождения и аудит сопоставимости данных. Журналы AgentDojo и базы прогонов Qwen собраны до спринта. Сопоставление пар, пересчёт по сохранённому состоянию, новые проверки SQLite и эксперимент по одобрению документов выполнены 6 декабря.

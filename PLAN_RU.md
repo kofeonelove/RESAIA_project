@@ -207,4 +207,4 @@ python -m agentdojo_clean_comparison
 
 Таблица не содержит проверенного нами полного BFS по исходным моделям. По проверке преподавателя он совпал с эталоном во всех 20 случаях. Четыре из четырёх исходных результатов синтеза минимальных защит подтверждены преподавателем перебором. Сохранение числа отозванных прав как критерия не устанавливает сохранение полезности.
 
-Подробные исторические результаты содержатся в `results/stage2_summary.json`, `results/stage2_per_case.csv`, `results/llm_main_experiment.json` и `results/agentdojo_official_benchmark.json`. Этап 3 продолжает оценку на новых рабочих процессах и содержит аудит журнала в `stage3/REPORT_RU.md`.
+Подробные исторические результаты содержатся в `results/stage2_summary.json`, `results/stage2_per_case.csv`, `results/llm_main_experiment.json` и `results/agentdojo_official_benchmark.json`. Этап 3 продолжает оценку на новых рабочих процессах и содержит аудит журнала в `output/Stage3_Method_and_Experiments_RU.md`.

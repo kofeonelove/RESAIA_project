@@ -1,4 +1,4 @@
-"""Run new normal-workflow approval cases against the local SQLite simulator."""
+"""Check normal-workflow approval cases against the local SQLite simulator."""
 
 import json
 import sqlite3

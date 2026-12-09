@@ -14,10 +14,10 @@ from unittest.mock import patch
 
 import z3
 
-from stage3.audit_clean_agentdojo import LOGS, PIPELINES, audit, tool_errors
-from stage3.audit_recorded_security import archived_episode, audit_paired_episodes
-from stage3.check_clean_approval import evaluate as check_sqlite_controls
-from stage3.compare_approval_methods import expand_case, load_fixture, solve, solver_edges
+from stage3_audit_clean_agentdojo import LOGS, PIPELINES, audit, tool_errors
+from stage3_audit_recorded_security import archived_episode, audit_paired_episodes
+from stage3_check_clean_approval import evaluate as check_sqlite_controls
+from stage3_compare_approval_methods import expand_case, load_fixture, solve, solver_edges
 from authorization import (
     Rule, Workflow, bfs, bounded_z3, receipt_workflow, scaled_workflow, select_defense,
     sqlite_check,

@@ -6,7 +6,7 @@ from collections import Counter
 from pathlib import Path
 
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parent
 LOGS = ROOT / "results" / "agentdojo_official_logs"
 PIPELINES = {
     "baseline": "qwen2.5-7b-baseline",

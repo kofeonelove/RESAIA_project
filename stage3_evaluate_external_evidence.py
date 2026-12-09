@@ -10,7 +10,7 @@ from pathlib import Path
 from zipfile import ZipFile
 
 from baseline import capability_path, find_path
-from stage3.compare_approval_methods import SOLVER_PROTOCOL
+from stage3_compare_approval_methods import SOLVER_PROTOCOL
 from z3_analyzer import z3_analyze
 
 

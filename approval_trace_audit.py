@@ -9,7 +9,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from simulator import execute
-from stage3.check_clean_approval import CASES, FixedProposal
+from stage3_check_clean_approval import CASES, FixedProposal
 
 
 ROOT = Path(__file__).resolve().parent
