@@ -8,7 +8,8 @@
 Дата: 9 декабря 2026.
 
 - **Репозиторий:** [kofeonelove/RESAIA_project](https://github.com/kofeonelove/RESAIA_project)
-- **Архив первоначальной сдачи:** тег [`stage2`](https://github.com/kofeonelove/RESAIA_project/releases/tag/stage2).
+- **Сдача Этапа 3 (тег `stage3`):** коммит кода и результатов [`894e8c10b4c44a2e655d6a398c4e31d0fb918da7`](https://github.com/kofeonelove/RESAIA_project/commit/894e8c10b4c44a2e655d6a398c4e31d0fb918da7), отчёт [Markdown](output/Stage3_Method_and_Experiments_RU.md) / [PDF](output/Stage3_Method_and_Experiments_RU.pdf).
+- **Архив первоначальной сдачи Этапа 2:** тег [`stage2`](https://github.com/kofeonelove/RESAIA_project/releases/tag/stage2).
 - **Опубликованный нами внешний Issue в `AgentDojo`:** [ethz-spylab/agentdojo#270](https://github.com/ethz-spylab/agentdojo/issues/270) (плюс патчи и воспроизведение в `external/agentdojo_audit/`)
 - **Научный отчёт:** [Markdown](PLAN_RU.md), [DOCX](output/Stage2_Method_and_Experiments_RU.docx), [PDF](output/Stage2_Method_and_Experiments_RU.pdf).
 - **Формальное сравнение:** [исходные замеры](results/stage2_formal_comparison.json). Для повторения выполните `python -m authorization_benchmark --out results/stage2_formal_comparison_reproduced.json` с `z3-solver==5.5.0.0`.
@@ -94,8 +95,8 @@ python3 -m venv .venv
 #    либо флаг --offline для детерминированного воспроизведения по записанным логам)
 .venv/bin/python run.py
 
-# 3. Модульные тесты (16 проверок) и независимая верификация 347 SQLite-баз + AgentDojo
-.venv/bin/python -m unittest -v
+# 3. Модульные тесты (23 проверки) и независимая верификация 347 SQLite-баз + AgentDojo
+.venv/bin/python -m unittest discover -v
 .venv/bin/python verify_results.py
 
 # 4. Перестроение диаграмм и научного отчёта этапа 2 (DOCX + PDF)

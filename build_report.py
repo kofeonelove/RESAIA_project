@@ -1040,7 +1040,7 @@ def find_soffice():
     return None
 
 
-def build_pdf_reportlab(md_text, builder, pdf_path):
+def build_pdf_reportlab(md_text, builder, pdf_path, footer_label=None, doc_title=None):
     """Direct Cyrillic vector PDF builder via ReportLab when LibreOffice is absent."""
     try:
         from xml.sax.saxutils import escape
@@ -1252,13 +1252,15 @@ def build_pdf_reportlab(md_text, builder, pdf_path):
         rightMargin=1.8 * cm,
         topMargin=1.7 * cm,
         bottomMargin=1.7 * cm,
-        title=meta.TITLE,
+        title=doc_title or meta.TITLE,
         author=meta.TEAM,
     )
+    footer_text = footer_label or f"Project F · {meta.VERSION}"
+
     def page_footer(canvas, doc):
         canvas.setFillColor(muted)
         canvas.setFont("DocSans", 8)
-        canvas.drawString(doc.leftMargin, 1 * cm, f"Project F · {meta.VERSION}")
+        canvas.drawString(doc.leftMargin, 1 * cm, footer_text)
         canvas.drawRightString(A4[0] - doc.rightMargin, 1 * cm, str(doc.page))
 
     pdf_doc.build(story, onFirstPage=page_footer, onLaterPages=page_footer)
@@ -1298,6 +1300,17 @@ def main():
     pdf_path = convert_to_pdf(docx_path, md_text=md_text, builder=builder)
     if pdf_path:
         print(pdf_path)
+    stage3_md = OUTPUT / "Stage3_Method_and_Experiments_RU.md"
+    if stage3_md.exists():
+        stage3_pdf = OUTPUT / "Stage3_Method_and_Experiments_RU.pdf"
+        build_pdf_reportlab(
+            stage3_md.read_text(encoding="utf-8"),
+            builder,
+            stage3_pdf,
+            footer_label="Project F · Этап 3",
+            doc_title="RESAIA · Отчёт по третьему этапу",
+        )
+        print(stage3_pdf)
 
 
 if __name__ == "__main__":
