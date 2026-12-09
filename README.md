@@ -111,7 +111,7 @@ python3 -m venv .venv
 ## Внешний исследовательский вклад и план подачи
 
 - **Уже опубликованный внешний вклад (подтверждение):** публичный баг-репорт [ethz-spylab/agentdojo#270](https://github.com/ethz-spylab/agentdojo/issues/270) (новый двусторонний дефект `Slack UserTask1.utility()` + репродьюсер и патч в `external/agentdojo_audit/`).
-- **Основная площадка — Apart Research.** Англоязычный PDF подготовлен, но **на 9 декабря подтверждения отправки нет**: в основную сдачу этапа 3 работа не приложена. Срок подачи — 6 декабря, 23:59 AoE. Нужно либо явно указать статус «не подано» и приложить fallback, либо после отправки добавить квитанцию/ссылку. [Threat Intelligence & Threat Modelling Hackathon](https://apartresearch.com/sprints/threat-intelligence-threat-modelling-2026).
+- **Основная площадка — Apart Research.** Англоязычный PDF подготовлен, но **на 9 декабря подтверждение отправки/квитанция в сдачу не приложены**; статус участия требует уточнения. Срок подачи — 6 декабря, 23:59 AoE. Нужно явно зафиксировать статус («не подано» или «подано, подтверждение №…») и приложить fallback. [Threat Intelligence & Threat Modelling Hackathon](https://apartresearch.com/sprints/threat-intelligence-threat-modelling-2026).
 - **Запасной вариант.** Подать исправление метрики AgentDojo с регрессионным тестом до 11 декабря. Спринт Agent Attribution 11–13 декабря можно использовать после согласования срока с преподавателем. [Agent Attribution Hackathon](https://apartresearch.com/sprints/agent-attribution-2026).
 
 ## Вклад участников
