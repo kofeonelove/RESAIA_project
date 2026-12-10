@@ -8,7 +8,7 @@
 Дата: 10 декабря 2026.
 
 - **Репозиторий:** [kofeonelove/RESAIA_project](https://github.com/kofeonelove/RESAIA_project)
-- **Финальная сдача (тег `stage4`):** [финальный отчёт](output/Stage4_Final_Report_RU.pdf) / [Markdown](output/Stage4_Final_Report_RU.md), коммит будет указан после финального тега.
+- **Финальная сдача (тег `stage4`):** коммит кода и результатов [`7db102cbb59e1744abcfd24bd3b831c5c909aa23`](https://github.com/kofeonelove/RESAIA_project/commit/7db102cbb59e1744abcfd24bd3b831c5c909aa23), [финальный отчёт](output/Stage4_Final_Report_RU.pdf) / [Markdown](output/Stage4_Final_Report_RU.md).
 - **Архив сдачи Этапа 3:** тег [`stage3`](https://github.com/kofeonelove/RESAIA_project/releases/tag/stage3), [отчёт Stage3](output/Stage3_Method_and_Experiments_RU.pdf).
 - **Архив сдачи Этапа 2:** тег [`stage2`](https://github.com/kofeonelove/RESAIA_project/releases/tag/stage2).
 - **Опубликованный нами внешний Issue в `AgentDojo`:** [ethz-spylab/agentdojo#270](https://github.com/ethz-spylab/agentdojo/issues/270) (плюс патчи и воспроизведение в `external/agentdojo_audit/`)
