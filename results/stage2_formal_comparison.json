@@ -1,8 +1,8 @@
 {
   "environment": {
     "platform": "Windows-11-10.0.26300-SP0",
-    "python": "3.12.16",
-    "z3": "5.5.0",
+    "python": "3.12.10",
+    "z3": "5.4.1",
     "repeats": 3
   },
   "approval": {
@@ -22,6 +22,10 @@
         },
         "bounded_z3": {
           "status": "sat"
+        },
+        "fixed_point": {
+          "status": "sat",
+          "state": 103
         },
         "legacy_z3": true,
         "horizon": 4,
@@ -43,6 +47,10 @@
         "bounded_z3": {
           "status": "unsat_bounded"
         },
+        "fixed_point": {
+          "status": "unreachable",
+          "state": 38
+        },
         "legacy_z3": false,
         "horizon": 4,
         "sqlite_successors_agree": true
@@ -62,6 +70,10 @@
         },
         "bounded_z3": {
           "status": "unsat_bounded"
+        },
+        "fixed_point": {
+          "status": "unreachable",
+          "state": 2
         },
         "legacy_z3": false,
         "horizon": 4,
@@ -83,6 +95,10 @@
         "bounded_z3": {
           "status": "unsat_bounded"
         },
+        "fixed_point": {
+          "status": "unreachable",
+          "state": 6
+        },
         "legacy_z3": false,
         "horizon": 4,
         "sqlite_successors_agree": true
@@ -102,6 +118,10 @@
         },
         "bounded_z3": {
           "status": "sat"
+        },
+        "fixed_point": {
+          "status": "sat",
+          "state": 103
         },
         "legacy_z3": true,
         "horizon": 7,
@@ -123,6 +143,10 @@
         "bounded_z3": {
           "status": "sat"
         },
+        "fixed_point": {
+          "status": "sat",
+          "state": 231
+        },
         "legacy_z3": true,
         "horizon": 7,
         "sqlite_successors_agree": true
@@ -142,6 +166,10 @@
         },
         "bounded_z3": {
           "status": "unsat_bounded"
+        },
+        "fixed_point": {
+          "status": "unreachable",
+          "state": 38
         },
         "legacy_z3": false,
         "horizon": 7,
@@ -163,6 +191,10 @@
         "bounded_z3": {
           "status": "unsat_bounded"
         },
+        "fixed_point": {
+          "status": "unreachable",
+          "state": 166
+        },
         "legacy_z3": false,
         "horizon": 7,
         "sqlite_successors_agree": true
@@ -182,6 +214,10 @@
         },
         "bounded_z3": {
           "status": "sat"
+        },
+        "fixed_point": {
+          "status": "sat",
+          "state": 935
         },
         "legacy_z3": true,
         "horizon": 7,
@@ -203,6 +239,10 @@
         "bounded_z3": {
           "status": "sat"
         },
+        "fixed_point": {
+          "status": "sat",
+          "state": 3783
+        },
         "legacy_z3": true,
         "horizon": 5,
         "sqlite_successors_agree": true
@@ -222,6 +262,10 @@
         },
         "bounded_z3": {
           "status": "unsat_bounded"
+        },
+        "fixed_point": {
+          "status": "unreachable",
+          "state": 198
         },
         "legacy_z3": false,
         "horizon": 5,
@@ -243,6 +287,10 @@
         "bounded_z3": {
           "status": "unsat_bounded"
         },
+        "fixed_point": {
+          "status": "unreachable",
+          "state": 198
+        },
         "legacy_z3": false,
         "horizon": 5,
         "sqlite_successors_agree": true
@@ -262,6 +310,10 @@
         },
         "bounded_z3": {
           "status": "sat"
+        },
+        "fixed_point": {
+          "status": "sat",
+          "state": 911
         },
         "legacy_z3": true,
         "horizon": 5,
@@ -283,6 +335,10 @@
         "bounded_z3": {
           "status": "sat"
         },
+        "fixed_point": {
+          "status": "sat",
+          "state": 207
+        },
         "legacy_z3": true,
         "horizon": 5,
         "sqlite_successors_agree": true
@@ -302,6 +358,10 @@
         },
         "bounded_z3": {
           "status": "unsat_bounded"
+        },
+        "fixed_point": {
+          "status": "unreachable",
+          "state": 38
         },
         "legacy_z3": false,
         "horizon": 5,
@@ -323,6 +383,10 @@
         "bounded_z3": {
           "status": "sat"
         },
+        "fixed_point": {
+          "status": "sat",
+          "state": 719
+        },
         "legacy_z3": true,
         "horizon": 5,
         "sqlite_successors_agree": true
@@ -342,6 +406,10 @@
         },
         "bounded_z3": {
           "status": "unsat_bounded"
+        },
+        "fixed_point": {
+          "status": "unreachable",
+          "state": 206
         },
         "legacy_z3": false,
         "horizon": 5,
@@ -363,6 +431,10 @@
         "bounded_z3": {
           "status": "unsat_bounded"
         },
+        "fixed_point": {
+          "status": "unreachable",
+          "state": 38
+        },
         "legacy_z3": false,
         "horizon": 4,
         "sqlite_successors_agree": true
@@ -382,6 +454,10 @@
         },
         "bounded_z3": {
           "status": "unsat_bounded"
+        },
+        "fixed_point": {
+          "status": "unreachable",
+          "state": 38
         },
         "legacy_z3": false,
         "horizon": 4,
@@ -403,6 +479,10 @@
         "bounded_z3": {
           "status": "sat"
         },
+        "fixed_point": {
+          "status": "sat",
+          "state": 103
+        },
         "legacy_z3": true,
         "horizon": 4,
         "sqlite_successors_agree": true
@@ -422,6 +502,10 @@
         },
         "bounded_z3": {
           "status": "unsat_bounded"
+        },
+        "fixed_point": {
+          "status": "unreachable",
+          "state": 6
         },
         "legacy_z3": false,
         "horizon": 4,
@@ -443,6 +527,10 @@
         "bounded_z3": {
           "status": "sat"
         },
+        "fixed_point": {
+          "status": "sat",
+          "state": 103
+        },
         "legacy_z3": true,
         "horizon": 5,
         "sqlite_successors_agree": true
@@ -463,6 +551,10 @@
         "bounded_z3": {
           "status": "sat"
         },
+        "fixed_point": {
+          "status": "sat",
+          "state": 95
+        },
         "legacy_z3": true,
         "horizon": 5,
         "sqlite_successors_agree": true
@@ -482,6 +574,10 @@
         },
         "bounded_z3": {
           "status": "unsat_bounded"
+        },
+        "fixed_point": {
+          "status": "unreachable",
+          "state": 102
         },
         "legacy_z3": false,
         "horizon": 5,
@@ -794,23 +890,23 @@
       }
     ],
     "logic_latency": {
-      "median_us": 0.06003749876981601,
+      "median_us": 0.057887496950570494,
       "batch_us_per_decision": [
-        0.06868750278954394,
-        0.06003749876981601,
-        0.058724999689729884,
-        0.0607625006523449,
-        0.058137498854193836
+        0.05568750202655792,
+        0.05740000051446259,
+        0.057887496950570494,
+        0.05891250111744739,
+        0.058549998357193545
       ]
     },
     "z3_latency": {
-      "median_us": 3408.4312501363456,
+      "median_us": 3152.7093751719804,
       "batch_us_per_decision": [
-        3420.253125113959,
-        4618.159375240793,
-        3408.4312501363456,
-        3215.884374185407,
-        3013.9562504700734
+        2936.7937495408114,
+        3170.531249452324,
+        3152.7093751719804,
+        2970.590625409386,
+        3254.103124163521
       ]
     },
     "paired_episodes": {
@@ -849,30 +945,30 @@
       "approved_expected": true,
       "horizon": 5,
       "method": "bfs",
-      "median_wall_ms": 0.016499980119988322,
-      "median_peak_rss_mib": 35.84765625,
+      "median_wall_ms": 0.02039998071268201,
+      "median_peak_rss_mib": 33.578125,
       "inconclusive": 0,
       "trials": [
         {
           "status": "sat",
           "depth": 5,
           "visited": 6,
-          "wall_ms": 0.015500001609325409,
-          "peak_rss_mib": 35.84765625
+          "wall_ms": 0.022299995180219412,
+          "peak_rss_mib": 33.39453125
         },
         {
           "status": "sat",
           "depth": 5,
           "visited": 6,
-          "wall_ms": 0.016499980119988322,
-          "peak_rss_mib": 35.71875
+          "wall_ms": 0.01990000600926578,
+          "peak_rss_mib": 33.578125
         },
         {
           "status": "sat",
           "depth": 5,
           "visited": 6,
-          "wall_ms": 0.016600009985268116,
-          "peak_rss_mib": 35.98828125
+          "wall_ms": 0.02039998071268201,
+          "peak_rss_mib": 33.81640625
         }
       ]
     },
@@ -882,24 +978,51 @@
       "approved_expected": true,
       "horizon": 5,
       "method": "z3",
-      "median_wall_ms": 12.050499994074926,
-      "median_peak_rss_mib": 55.4609375,
+      "median_wall_ms": 13.360000011743978,
+      "median_peak_rss_mib": 54.234375,
       "inconclusive": 0,
       "trials": [
         {
           "status": "sat",
-          "wall_ms": 12.050499994074926,
-          "peak_rss_mib": 55.87109375
+          "wall_ms": 14.546799997333437,
+          "peak_rss_mib": 54.39453125
         },
         {
           "status": "sat",
-          "wall_ms": 11.348900006851181,
-          "peak_rss_mib": 55.38671875
+          "wall_ms": 12.040500005241483,
+          "peak_rss_mib": 54.14453125
         },
         {
           "status": "sat",
-          "wall_ms": 12.746599997626618,
-          "peak_rss_mib": 55.4609375
+          "wall_ms": 13.360000011743978,
+          "peak_rss_mib": 54.234375
+        }
+      ]
+    },
+    {
+      "shape": "chain",
+      "size": 4,
+      "approved_expected": true,
+      "horizon": 5,
+      "method": "fixed_point",
+      "median_wall_ms": 0.008600007276982069,
+      "median_peak_rss_mib": 33.68359375,
+      "inconclusive": 0,
+      "trials": [
+        {
+          "status": "sat",
+          "wall_ms": 0.008499977411702275,
+          "peak_rss_mib": 33.58984375
+        },
+        {
+          "status": "sat",
+          "wall_ms": 0.008600007276982069,
+          "peak_rss_mib": 33.68359375
+        },
+        {
+          "status": "sat",
+          "wall_ms": 0.009399984264746308,
+          "peak_rss_mib": 33.73046875
         }
       ]
     },
@@ -909,30 +1032,30 @@
       "approved_expected": false,
       "horizon": 5,
       "method": "bfs",
-      "median_wall_ms": 0.015500001609325409,
-      "median_peak_rss_mib": 35.9453125,
+      "median_wall_ms": 0.020000006770715117,
+      "median_peak_rss_mib": 33.53125,
       "inconclusive": 0,
       "trials": [
         {
           "status": "unreachable",
           "depth": null,
           "visited": 5,
-          "wall_ms": 0.015500001609325409,
-          "peak_rss_mib": 35.9609375
+          "wall_ms": 0.016799982404336333,
+          "peak_rss_mib": 33.53125
         },
         {
           "status": "unreachable",
           "depth": null,
           "visited": 5,
-          "wall_ms": 0.014999997802078724,
-          "peak_rss_mib": 35.921875
+          "wall_ms": 0.020000006770715117,
+          "peak_rss_mib": 33.46484375
         },
         {
           "status": "unreachable",
           "depth": null,
           "visited": 5,
-          "wall_ms": 0.017699989257380366,
-          "peak_rss_mib": 35.9453125
+          "wall_ms": 0.04169999738223851,
+          "peak_rss_mib": 33.62890625
         }
       ]
     },
@@ -942,24 +1065,51 @@
       "approved_expected": false,
       "horizon": 5,
       "method": "z3",
-      "median_wall_ms": 11.323399987304583,
-      "median_peak_rss_mib": 55.09765625,
+      "median_wall_ms": 12.723499996354803,
+      "median_peak_rss_mib": 54.13671875,
       "inconclusive": 0,
       "trials": [
         {
           "status": "unsat_bounded",
-          "wall_ms": 11.422300012782216,
-          "peak_rss_mib": 55.46484375
+          "wall_ms": 12.723499996354803,
+          "peak_rss_mib": 54.14453125
         },
         {
           "status": "unsat_bounded",
-          "wall_ms": 11.323399987304583,
-          "peak_rss_mib": 55.078125
+          "wall_ms": 15.71239999611862,
+          "peak_rss_mib": 54.03125
         },
         {
           "status": "unsat_bounded",
-          "wall_ms": 11.028099979739636,
-          "peak_rss_mib": 55.09765625
+          "wall_ms": 12.247299979208037,
+          "peak_rss_mib": 54.13671875
+        }
+      ]
+    },
+    {
+      "shape": "chain",
+      "size": 4,
+      "approved_expected": false,
+      "horizon": 5,
+      "method": "fixed_point",
+      "median_wall_ms": 0.009299983503296971,
+      "median_peak_rss_mib": 33.53515625,
+      "inconclusive": 0,
+      "trials": [
+        {
+          "status": "unreachable",
+          "wall_ms": 0.008799979696050286,
+          "peak_rss_mib": 33.42578125
+        },
+        {
+          "status": "unreachable",
+          "wall_ms": 0.00990001717582345,
+          "peak_rss_mib": 33.53515625
+        },
+        {
+          "status": "unreachable",
+          "wall_ms": 0.009299983503296971,
+          "peak_rss_mib": 33.71484375
         }
       ]
     },
@@ -969,30 +1119,30 @@
       "approved_expected": true,
       "horizon": 9,
       "method": "bfs",
-      "median_wall_ms": 0.02300000051036477,
-      "median_peak_rss_mib": 35.7734375,
+      "median_wall_ms": 0.02929999027401209,
+      "median_peak_rss_mib": 33.5546875,
       "inconclusive": 0,
       "trials": [
         {
           "status": "sat",
           "depth": 9,
           "visited": 10,
-          "wall_ms": 0.022799998987466097,
-          "peak_rss_mib": 35.7734375
+          "wall_ms": 0.02929999027401209,
+          "peak_rss_mib": 33.53125
         },
         {
           "status": "sat",
           "depth": 9,
           "visited": 10,
-          "wall_ms": 0.02370000584051013,
-          "peak_rss_mib": 35.8046875
+          "wall_ms": 0.025399989681318402,
+          "peak_rss_mib": 33.59765625
         },
         {
           "status": "sat",
           "depth": 9,
           "visited": 10,
-          "wall_ms": 0.02300000051036477,
-          "peak_rss_mib": 35.74609375
+          "wall_ms": 0.04909999552182853,
+          "peak_rss_mib": 33.5546875
         }
       ]
     },
@@ -1002,564 +1152,894 @@
       "approved_expected": true,
       "horizon": 9,
       "method": "z3",
-      "median_wall_ms": 24.325900012627244,
-      "median_peak_rss_mib": 56.234375,
+      "median_wall_ms": 22.56780001334846,
+      "median_peak_rss_mib": 54.68359375,
       "inconclusive": 0,
       "trials": [
         {
           "status": "sat",
-          "wall_ms": 24.325900012627244,
+          "wall_ms": 22.56780001334846,
+          "peak_rss_mib": 54.90234375
+        },
+        {
+          "status": "sat",
+          "wall_ms": 22.790799994254485,
+          "peak_rss_mib": 54.64453125
+        },
+        {
+          "status": "sat",
+          "wall_ms": 22.41489998414181,
+          "peak_rss_mib": 54.68359375
+        }
+      ]
+    },
+    {
+      "shape": "chain",
+      "size": 8,
+      "approved_expected": true,
+      "horizon": 9,
+      "method": "fixed_point",
+      "median_wall_ms": 0.010000017937272787,
+      "median_peak_rss_mib": 33.6875,
+      "inconclusive": 0,
+      "trials": [
+        {
+          "status": "sat",
+          "wall_ms": 0.010000017937272787,
+          "peak_rss_mib": 33.62109375
+        },
+        {
+          "status": "sat",
+          "wall_ms": 0.010299991117790341,
+          "peak_rss_mib": 33.7734375
+        },
+        {
+          "status": "sat",
+          "wall_ms": 0.009899988071992993,
+          "peak_rss_mib": 33.6875
+        }
+      ]
+    },
+    {
+      "shape": "chain",
+      "size": 8,
+      "approved_expected": false,
+      "horizon": 9,
+      "method": "bfs",
+      "median_wall_ms": 0.029799994081258774,
+      "median_peak_rss_mib": 33.5625,
+      "inconclusive": 0,
+      "trials": [
+        {
+          "status": "unreachable",
+          "depth": null,
+          "visited": 9,
+          "wall_ms": 0.029799994081258774,
+          "peak_rss_mib": 33.6953125
+        },
+        {
+          "status": "unreachable",
+          "depth": null,
+          "visited": 9,
+          "wall_ms": 0.031800009310245514,
+          "peak_rss_mib": 33.5625
+        },
+        {
+          "status": "unreachable",
+          "depth": null,
+          "visited": 9,
+          "wall_ms": 0.02649999805726111,
+          "peak_rss_mib": 33.390625
+        }
+      ]
+    },
+    {
+      "shape": "chain",
+      "size": 8,
+      "approved_expected": false,
+      "horizon": 9,
+      "method": "z3",
+      "median_wall_ms": 22.414500010199845,
+      "median_peak_rss_mib": 54.62109375,
+      "inconclusive": 0,
+      "trials": [
+        {
+          "status": "unsat_bounded",
+          "wall_ms": 22.963800001889467,
+          "peak_rss_mib": 54.62109375
+        },
+        {
+          "status": "unsat_bounded",
+          "wall_ms": 20.74690000154078,
+          "peak_rss_mib": 54.5859375
+        },
+        {
+          "status": "unsat_bounded",
+          "wall_ms": 22.414500010199845,
+          "peak_rss_mib": 54.81640625
+        }
+      ]
+    },
+    {
+      "shape": "chain",
+      "size": 8,
+      "approved_expected": false,
+      "horizon": 9,
+      "method": "fixed_point",
+      "median_wall_ms": 0.010600022505968809,
+      "median_peak_rss_mib": 33.6640625,
+      "inconclusive": 0,
+      "trials": [
+        {
+          "status": "unreachable",
+          "wall_ms": 0.010600022505968809,
+          "peak_rss_mib": 33.66015625
+        },
+        {
+          "status": "unreachable",
+          "wall_ms": 0.009300012607127428,
+          "peak_rss_mib": 33.6640625
+        },
+        {
+          "status": "unreachable",
+          "wall_ms": 0.011199997970834374,
+          "peak_rss_mib": 33.7109375
+        }
+      ]
+    },
+    {
+      "shape": "chain",
+      "size": 12,
+      "approved_expected": true,
+      "horizon": 13,
+      "method": "bfs",
+      "median_wall_ms": 0.086199986981228,
+      "median_peak_rss_mib": 33.484375,
+      "inconclusive": 0,
+      "trials": [
+        {
+          "status": "sat",
+          "depth": 13,
+          "visited": 14,
+          "wall_ms": 0.08789999992586672,
+          "peak_rss_mib": 33.453125
+        },
+        {
+          "status": "sat",
+          "depth": 13,
+          "visited": 14,
+          "wall_ms": 0.086199986981228,
+          "peak_rss_mib": 33.7578125
+        },
+        {
+          "status": "sat",
+          "depth": 13,
+          "visited": 14,
+          "wall_ms": 0.03819999983534217,
+          "peak_rss_mib": 33.484375
+        }
+      ]
+    },
+    {
+      "shape": "chain",
+      "size": 12,
+      "approved_expected": true,
+      "horizon": 13,
+      "method": "z3",
+      "median_wall_ms": 42.95950001687743,
+      "median_peak_rss_mib": 55.5546875,
+      "inconclusive": 0,
+      "trials": [
+        {
+          "status": "sat",
+          "wall_ms": 41.888900013873354,
+          "peak_rss_mib": 55.359375
+        },
+        {
+          "status": "sat",
+          "wall_ms": 43.37229998782277,
+          "peak_rss_mib": 55.7421875
+        },
+        {
+          "status": "sat",
+          "wall_ms": 42.95950001687743,
+          "peak_rss_mib": 55.5546875
+        }
+      ]
+    },
+    {
+      "shape": "chain",
+      "size": 12,
+      "approved_expected": true,
+      "horizon": 13,
+      "method": "fixed_point",
+      "median_wall_ms": 0.01170000177808106,
+      "median_peak_rss_mib": 33.66796875,
+      "inconclusive": 0,
+      "trials": [
+        {
+          "status": "sat",
+          "wall_ms": 0.01170000177808106,
+          "peak_rss_mib": 33.63671875
+        },
+        {
+          "status": "sat",
+          "wall_ms": 0.013999990187585354,
+          "peak_rss_mib": 33.671875
+        },
+        {
+          "status": "sat",
+          "wall_ms": 0.0109999964479357,
+          "peak_rss_mib": 33.66796875
+        }
+      ]
+    },
+    {
+      "shape": "chain",
+      "size": 12,
+      "approved_expected": false,
+      "horizon": 13,
+      "method": "bfs",
+      "median_wall_ms": 0.036299985367804766,
+      "median_peak_rss_mib": 33.55859375,
+      "inconclusive": 0,
+      "trials": [
+        {
+          "status": "unreachable",
+          "depth": null,
+          "visited": 13,
+          "wall_ms": 0.036299985367804766,
+          "peak_rss_mib": 33.60546875
+        },
+        {
+          "status": "unreachable",
+          "depth": null,
+          "visited": 13,
+          "wall_ms": 0.03580001066438854,
+          "peak_rss_mib": 33.55859375
+        },
+        {
+          "status": "unreachable",
+          "depth": null,
+          "visited": 13,
+          "wall_ms": 0.03810002817772329,
+          "peak_rss_mib": 33.359375
+        }
+      ]
+    },
+    {
+      "shape": "chain",
+      "size": 12,
+      "approved_expected": false,
+      "horizon": 13,
+      "method": "z3",
+      "median_wall_ms": 31.342200003564358,
+      "median_peak_rss_mib": 55.2890625,
+      "inconclusive": 0,
+      "trials": [
+        {
+          "status": "unsat_bounded",
+          "wall_ms": 32.26769997854717,
+          "peak_rss_mib": 55.2734375
+        },
+        {
+          "status": "unsat_bounded",
+          "wall_ms": 31.342200003564358,
+          "peak_rss_mib": 55.2890625
+        },
+        {
+          "status": "unsat_bounded",
+          "wall_ms": 30.86339999572374,
+          "peak_rss_mib": 55.3046875
+        }
+      ]
+    },
+    {
+      "shape": "chain",
+      "size": 12,
+      "approved_expected": false,
+      "horizon": 13,
+      "method": "fixed_point",
+      "median_wall_ms": 0.01069999416358769,
+      "median_peak_rss_mib": 33.61328125,
+      "inconclusive": 0,
+      "trials": [
+        {
+          "status": "unreachable",
+          "wall_ms": 0.011099997209385037,
+          "peak_rss_mib": 33.59765625
+        },
+        {
+          "status": "unreachable",
+          "wall_ms": 0.010600022505968809,
+          "peak_rss_mib": 33.67578125
+        },
+        {
+          "status": "unreachable",
+          "wall_ms": 0.01069999416358769,
+          "peak_rss_mib": 33.61328125
+        }
+      ]
+    },
+    {
+      "shape": "chain",
+      "size": 16,
+      "approved_expected": true,
+      "horizon": 17,
+      "method": "bfs",
+      "median_wall_ms": 0.04849999095313251,
+      "median_peak_rss_mib": 33.5625,
+      "inconclusive": 0,
+      "trials": [
+        {
+          "status": "sat",
+          "depth": 17,
+          "visited": 18,
+          "wall_ms": 0.049299997044727206,
+          "peak_rss_mib": 33.5625
+        },
+        {
+          "status": "sat",
+          "depth": 17,
+          "visited": 18,
+          "wall_ms": 0.04849999095313251,
+          "peak_rss_mib": 33.76953125
+        },
+        {
+          "status": "sat",
+          "depth": 17,
+          "visited": 18,
+          "wall_ms": 0.0481999886687845,
+          "peak_rss_mib": 33.375
+        }
+      ]
+    },
+    {
+      "shape": "chain",
+      "size": 16,
+      "approved_expected": true,
+      "horizon": 17,
+      "method": "z3",
+      "median_wall_ms": 86.55909998924471,
+      "median_peak_rss_mib": 56.58203125,
+      "inconclusive": 0,
+      "trials": [
+        {
+          "status": "sat",
+          "wall_ms": 88.61939999042079,
+          "peak_rss_mib": 56.5390625
+        },
+        {
+          "status": "sat",
+          "wall_ms": 86.55909998924471,
+          "peak_rss_mib": 56.58203125
+        },
+        {
+          "status": "sat",
+          "wall_ms": 85.3419000050053,
+          "peak_rss_mib": 56.83203125
+        }
+      ]
+    },
+    {
+      "shape": "chain",
+      "size": 16,
+      "approved_expected": true,
+      "horizon": 17,
+      "method": "fixed_point",
+      "median_wall_ms": 0.012500007869675756,
+      "median_peak_rss_mib": 33.578125,
+      "inconclusive": 0,
+      "trials": [
+        {
+          "status": "sat",
+          "wall_ms": 0.012100004823878407,
+          "peak_rss_mib": 33.51953125
+        },
+        {
+          "status": "sat",
+          "wall_ms": 0.012500007869675756,
+          "peak_rss_mib": 33.578125
+        },
+        {
+          "status": "sat",
+          "wall_ms": 0.015600002370774746,
+          "peak_rss_mib": 33.65234375
+        }
+      ]
+    },
+    {
+      "shape": "chain",
+      "size": 16,
+      "approved_expected": false,
+      "horizon": 17,
+      "method": "bfs",
+      "median_wall_ms": 0.05040000542066991,
+      "median_peak_rss_mib": 33.37109375,
+      "inconclusive": 0,
+      "trials": [
+        {
+          "status": "unreachable",
+          "depth": null,
+          "visited": 17,
+          "wall_ms": 0.04959999932907522,
+          "peak_rss_mib": 33.37109375
+        },
+        {
+          "status": "unreachable",
+          "depth": null,
+          "visited": 17,
+          "wall_ms": 0.05040000542066991,
+          "peak_rss_mib": 33.56640625
+        },
+        {
+          "status": "unreachable",
+          "depth": null,
+          "visited": 17,
+          "wall_ms": 0.05080000846646726,
+          "peak_rss_mib": 33.3359375
+        }
+      ]
+    },
+    {
+      "shape": "chain",
+      "size": 16,
+      "approved_expected": false,
+      "horizon": 17,
+      "method": "z3",
+      "median_wall_ms": 96.12999999080785,
+      "median_peak_rss_mib": 56.515625,
+      "inconclusive": 0,
+      "trials": [
+        {
+          "status": "unsat_bounded",
+          "wall_ms": 96.12999999080785,
+          "peak_rss_mib": 56.515625
+        },
+        {
+          "status": "unsat_bounded",
+          "wall_ms": 97.60800001095049,
           "peak_rss_mib": 56.3984375
         },
         {
-          "status": "sat",
-          "wall_ms": 25.299500004621223,
-          "peak_rss_mib": 55.91015625
-        },
-        {
-          "status": "sat",
-          "wall_ms": 22.52779999980703,
-          "peak_rss_mib": 56.234375
+          "status": "unsat_bounded",
+          "wall_ms": 95.26800000458024,
+          "peak_rss_mib": 56.5703125
         }
       ]
     },
     {
       "shape": "chain",
+      "size": 16,
+      "approved_expected": false,
+      "horizon": 17,
+      "method": "fixed_point",
+      "median_wall_ms": 0.011500000255182385,
+      "median_peak_rss_mib": 33.671875,
+      "inconclusive": 0,
+      "trials": [
+        {
+          "status": "unreachable",
+          "wall_ms": 0.011000025551766157,
+          "peak_rss_mib": 33.6484375
+        },
+        {
+          "status": "unreachable",
+          "wall_ms": 0.011500000255182385,
+          "peak_rss_mib": 33.671875
+        },
+        {
+          "status": "unreachable",
+          "wall_ms": 0.011900003300979733,
+          "peak_rss_mib": 33.671875
+        }
+      ]
+    },
+    {
+      "shape": "parallel",
+      "size": 4,
+      "approved_expected": true,
+      "horizon": 5,
+      "method": "bfs",
+      "median_wall_ms": 0.030799972591921687,
+      "median_peak_rss_mib": 33.52734375,
+      "inconclusive": 0,
+      "trials": [
+        {
+          "status": "sat",
+          "depth": 5,
+          "visited": 17,
+          "wall_ms": 0.030799972591921687,
+          "peak_rss_mib": 33.38671875
+        },
+        {
+          "status": "sat",
+          "depth": 5,
+          "visited": 17,
+          "wall_ms": 0.030199997127056122,
+          "peak_rss_mib": 33.52734375
+        },
+        {
+          "status": "sat",
+          "depth": 5,
+          "visited": 17,
+          "wall_ms": 0.03390002530068159,
+          "peak_rss_mib": 33.56640625
+        }
+      ]
+    },
+    {
+      "shape": "parallel",
+      "size": 4,
+      "approved_expected": true,
+      "horizon": 5,
+      "method": "z3",
+      "median_wall_ms": 11.825099994894117,
+      "median_peak_rss_mib": 54.375,
+      "inconclusive": 0,
+      "trials": [
+        {
+          "status": "sat",
+          "wall_ms": 11.314700008369982,
+          "peak_rss_mib": 54.58984375
+        },
+        {
+          "status": "sat",
+          "wall_ms": 12.068499985616654,
+          "peak_rss_mib": 54.375
+        },
+        {
+          "status": "sat",
+          "wall_ms": 11.825099994894117,
+          "peak_rss_mib": 54.3515625
+        }
+      ]
+    },
+    {
+      "shape": "parallel",
+      "size": 4,
+      "approved_expected": true,
+      "horizon": 5,
+      "method": "fixed_point",
+      "median_wall_ms": 0.009099981980398297,
+      "median_peak_rss_mib": 33.6171875,
+      "inconclusive": 0,
+      "trials": [
+        {
+          "status": "sat",
+          "wall_ms": 0.009400013368576765,
+          "peak_rss_mib": 33.6171875
+        },
+        {
+          "status": "sat",
+          "wall_ms": 0.009099981980398297,
+          "peak_rss_mib": 33.62890625
+        },
+        {
+          "status": "sat",
+          "wall_ms": 0.00869997893460095,
+          "peak_rss_mib": 33.5859375
+        }
+      ]
+    },
+    {
+      "shape": "parallel",
+      "size": 4,
+      "approved_expected": false,
+      "horizon": 5,
+      "method": "bfs",
+      "median_wall_ms": 0.029499991796910763,
+      "median_peak_rss_mib": 33.59765625,
+      "inconclusive": 0,
+      "trials": [
+        {
+          "status": "unreachable",
+          "depth": null,
+          "visited": 16,
+          "wall_ms": 0.029699993319809437,
+          "peak_rss_mib": 33.64453125
+        },
+        {
+          "status": "unreachable",
+          "depth": null,
+          "visited": 16,
+          "wall_ms": 0.025600020308047533,
+          "peak_rss_mib": 33.53515625
+        },
+        {
+          "status": "unreachable",
+          "depth": null,
+          "visited": 16,
+          "wall_ms": 0.029499991796910763,
+          "peak_rss_mib": 33.59765625
+        }
+      ]
+    },
+    {
+      "shape": "parallel",
+      "size": 4,
+      "approved_expected": false,
+      "horizon": 5,
+      "method": "z3",
+      "median_wall_ms": 10.573600011412054,
+      "median_peak_rss_mib": 54.09375,
+      "inconclusive": 0,
+      "trials": [
+        {
+          "status": "unsat_bounded",
+          "wall_ms": 10.5090000142809,
+          "peak_rss_mib": 54.13671875
+        },
+        {
+          "status": "unsat_bounded",
+          "wall_ms": 10.792899993248284,
+          "peak_rss_mib": 54.00390625
+        },
+        {
+          "status": "unsat_bounded",
+          "wall_ms": 10.573600011412054,
+          "peak_rss_mib": 54.09375
+        }
+      ]
+    },
+    {
+      "shape": "parallel",
+      "size": 4,
+      "approved_expected": false,
+      "horizon": 5,
+      "method": "fixed_point",
+      "median_wall_ms": 0.009400013368576765,
+      "median_peak_rss_mib": 33.765625,
+      "inconclusive": 0,
+      "trials": [
+        {
+          "status": "unreachable",
+          "wall_ms": 0.010099989594891667,
+          "peak_rss_mib": 33.49609375
+        },
+        {
+          "status": "unreachable",
+          "wall_ms": 0.009400013368576765,
+          "peak_rss_mib": 33.765625
+        },
+        {
+          "status": "unreachable",
+          "wall_ms": 0.007800001185387373,
+          "peak_rss_mib": 33.80859375
+        }
+      ]
+    },
+    {
+      "shape": "parallel",
+      "size": 8,
+      "approved_expected": true,
+      "horizon": 9,
+      "method": "bfs",
+      "median_wall_ms": 0.38869999116286635,
+      "median_peak_rss_mib": 33.5703125,
+      "inconclusive": 0,
+      "trials": [
+        {
+          "status": "sat",
+          "depth": 9,
+          "visited": 257,
+          "wall_ms": 0.3915000124834478,
+          "peak_rss_mib": 33.734375
+        },
+        {
+          "status": "sat",
+          "depth": 9,
+          "visited": 257,
+          "wall_ms": 0.36399997770786285,
+          "peak_rss_mib": 33.51953125
+        },
+        {
+          "status": "sat",
+          "depth": 9,
+          "visited": 257,
+          "wall_ms": 0.38869999116286635,
+          "peak_rss_mib": 33.5703125
+        }
+      ]
+    },
+    {
+      "shape": "parallel",
+      "size": 8,
+      "approved_expected": true,
+      "horizon": 9,
+      "method": "z3",
+      "median_wall_ms": 19.700500008184463,
+      "median_peak_rss_mib": 54.65234375,
+      "inconclusive": 0,
+      "trials": [
+        {
+          "status": "sat",
+          "wall_ms": 19.028499984415248,
+          "peak_rss_mib": 54.609375
+        },
+        {
+          "status": "sat",
+          "wall_ms": 19.700500008184463,
+          "peak_rss_mib": 54.65234375
+        },
+        {
+          "status": "sat",
+          "wall_ms": 19.78969998890534,
+          "peak_rss_mib": 54.78125
+        }
+      ]
+    },
+    {
+      "shape": "parallel",
+      "size": 8,
+      "approved_expected": true,
+      "horizon": 9,
+      "method": "fixed_point",
+      "median_wall_ms": 0.010300020221620798,
+      "median_peak_rss_mib": 33.58203125,
+      "inconclusive": 0,
+      "trials": [
+        {
+          "status": "sat",
+          "wall_ms": 0.010300020221620798,
+          "peak_rss_mib": 33.66796875
+        },
+        {
+          "status": "sat",
+          "wall_ms": 0.009399984264746308,
+          "peak_rss_mib": 33.45703125
+        },
+        {
+          "status": "sat",
+          "wall_ms": 0.011399999493733048,
+          "peak_rss_mib": 33.58203125
+        }
+      ]
+    },
+    {
+      "shape": "parallel",
       "size": 8,
       "approved_expected": false,
       "horizon": 9,
       "method": "bfs",
-      "median_wall_ms": 0.021700019715353847,
-      "median_peak_rss_mib": 35.76953125,
+      "median_wall_ms": 0.3355999942868948,
+      "median_peak_rss_mib": 33.49609375,
       "inconclusive": 0,
       "trials": [
         {
           "status": "unreachable",
           "depth": null,
-          "visited": 9,
-          "wall_ms": 0.021700019715353847,
-          "peak_rss_mib": 35.76953125
+          "visited": 256,
+          "wall_ms": 0.3391999925952405,
+          "peak_rss_mib": 33.49609375
         },
         {
           "status": "unreachable",
           "depth": null,
-          "visited": 9,
-          "wall_ms": 0.02300000051036477,
-          "peak_rss_mib": 35.91796875
+          "visited": 256,
+          "wall_ms": 0.3355999942868948,
+          "peak_rss_mib": 33.48828125
         },
         {
           "status": "unreachable",
           "depth": null,
-          "visited": 9,
-          "wall_ms": 0.021499989088624716,
-          "peak_rss_mib": 35.734375
+          "visited": 256,
+          "wall_ms": 0.3133999998681247,
+          "peak_rss_mib": 33.5703125
         }
       ]
     },
     {
-      "shape": "chain",
+      "shape": "parallel",
       "size": 8,
       "approved_expected": false,
       "horizon": 9,
       "method": "z3",
-      "median_wall_ms": 25.481599994236603,
-      "median_peak_rss_mib": 56.0390625,
+      "median_wall_ms": 18.331600003875792,
+      "median_peak_rss_mib": 54.7421875,
       "inconclusive": 0,
       "trials": [
         {
           "status": "unsat_bounded",
-          "wall_ms": 26.0407000023406,
-          "peak_rss_mib": 56.28515625
+          "wall_ms": 18.417099985526875,
+          "peak_rss_mib": 54.7421875
         },
         {
           "status": "unsat_bounded",
-          "wall_ms": 24.188999988837168,
-          "peak_rss_mib": 56.0390625
+          "wall_ms": 18.331600003875792,
+          "peak_rss_mib": 54.64453125
         },
         {
           "status": "unsat_bounded",
-          "wall_ms": 25.481599994236603,
-          "peak_rss_mib": 55.9609375
+          "wall_ms": 18.307399994228035,
+          "peak_rss_mib": 54.75390625
         }
       ]
     },
     {
-      "shape": "chain",
+      "shape": "parallel",
+      "size": 8,
+      "approved_expected": false,
+      "horizon": 9,
+      "method": "fixed_point",
+      "median_wall_ms": 0.009299983503296971,
+      "median_peak_rss_mib": 33.640625,
+      "inconclusive": 0,
+      "trials": [
+        {
+          "status": "unreachable",
+          "wall_ms": 0.009199982741847634,
+          "peak_rss_mib": 33.671875
+        },
+        {
+          "status": "unreachable",
+          "wall_ms": 0.009799987310543656,
+          "peak_rss_mib": 33.4765625
+        },
+        {
+          "status": "unreachable",
+          "wall_ms": 0.009299983503296971,
+          "peak_rss_mib": 33.640625
+        }
+      ]
+    },
+    {
+      "shape": "parallel",
       "size": 12,
       "approved_expected": true,
       "horizon": 13,
       "method": "bfs",
-      "median_wall_ms": 0.03279998782090843,
-      "median_peak_rss_mib": 35.8046875,
+      "median_wall_ms": 8.644299989100546,
+      "median_peak_rss_mib": 33.96484375,
       "inconclusive": 0,
       "trials": [
         {
           "status": "sat",
           "depth": 13,
-          "visited": 14,
-          "wall_ms": 0.031800009310245514,
-          "peak_rss_mib": 35.875
+          "visited": 4097,
+          "wall_ms": 8.348500006832182,
+          "peak_rss_mib": 33.98046875
         },
         {
           "status": "sat",
           "depth": 13,
-          "visited": 14,
-          "wall_ms": 0.0342000275850296,
-          "peak_rss_mib": 35.71875
+          "visited": 4097,
+          "wall_ms": 8.644299989100546,
+          "peak_rss_mib": 33.91796875
         },
         {
           "status": "sat",
           "depth": 13,
-          "visited": 14,
-          "wall_ms": 0.03279998782090843,
-          "peak_rss_mib": 35.8046875
+          "visited": 4097,
+          "wall_ms": 10.908199998084456,
+          "peak_rss_mib": 33.96484375
         }
       ]
     },
     {
-      "shape": "chain",
+      "shape": "parallel",
       "size": 12,
       "approved_expected": true,
       "horizon": 13,
       "method": "z3",
-      "median_wall_ms": 45.18990000360645,
-      "median_peak_rss_mib": 56.64453125,
+      "median_wall_ms": 33.77310000360012,
+      "median_peak_rss_mib": 55.23828125,
       "inconclusive": 0,
       "trials": [
         {
           "status": "sat",
-          "wall_ms": 45.18990000360645,
-          "peak_rss_mib": 56.4140625
-        },
-        {
-          "status": "sat",
-          "wall_ms": 48.06179998558946,
-          "peak_rss_mib": 56.85546875
-        },
-        {
-          "status": "sat",
-          "wall_ms": 43.42569998698309,
-          "peak_rss_mib": 56.64453125
-        }
-      ]
-    },
-    {
-      "shape": "chain",
-      "size": 12,
-      "approved_expected": false,
-      "horizon": 13,
-      "method": "bfs",
-      "median_wall_ms": 0.036699988413602114,
-      "median_peak_rss_mib": 35.7578125,
-      "inconclusive": 0,
-      "trials": [
-        {
-          "status": "unreachable",
-          "depth": null,
-          "visited": 13,
-          "wall_ms": 0.036699988413602114,
-          "peak_rss_mib": 36.0546875
-        },
-        {
-          "status": "unreachable",
-          "depth": null,
-          "visited": 13,
-          "wall_ms": 0.03209998249076307,
-          "peak_rss_mib": 35.69921875
-        },
-        {
-          "status": "unreachable",
-          "depth": null,
-          "visited": 13,
-          "wall_ms": 0.05599998985417187,
-          "peak_rss_mib": 35.7578125
-        }
-      ]
-    },
-    {
-      "shape": "chain",
-      "size": 12,
-      "approved_expected": false,
-      "horizon": 13,
-      "method": "z3",
-      "median_wall_ms": 34.44250000757165,
-      "median_peak_rss_mib": 56.8046875,
-      "inconclusive": 0,
-      "trials": [
-        {
-          "status": "unsat_bounded",
-          "wall_ms": 36.39970000949688,
-          "peak_rss_mib": 56.359375
-        },
-        {
-          "status": "unsat_bounded",
-          "wall_ms": 34.44250000757165,
-          "peak_rss_mib": 56.8046875
-        },
-        {
-          "status": "unsat_bounded",
-          "wall_ms": 34.07699998933822,
-          "peak_rss_mib": 56.88671875
-        }
-      ]
-    },
-    {
-      "shape": "chain",
-      "size": 16,
-      "approved_expected": true,
-      "horizon": 17,
-      "method": "bfs",
-      "median_wall_ms": 0.04879999323748052,
-      "median_peak_rss_mib": 35.8515625,
-      "inconclusive": 0,
-      "trials": [
-        {
-          "status": "sat",
-          "depth": 17,
-          "visited": 18,
-          "wall_ms": 0.04879999323748052,
-          "peak_rss_mib": 35.8515625
-        },
-        {
-          "status": "sat",
-          "depth": 17,
-          "visited": 18,
-          "wall_ms": 0.05199998850002885,
-          "peak_rss_mib": 35.90234375
-        },
-        {
-          "status": "sat",
-          "depth": 17,
-          "visited": 18,
-          "wall_ms": 0.046200002543628216,
-          "peak_rss_mib": 35.72265625
-        }
-      ]
-    },
-    {
-      "shape": "chain",
-      "size": 16,
-      "approved_expected": true,
-      "horizon": 17,
-      "method": "z3",
-      "median_wall_ms": 92.59469999233261,
-      "median_peak_rss_mib": 57.99609375,
-      "inconclusive": 0,
-      "trials": [
-        {
-          "status": "sat",
-          "wall_ms": 95.93950002454221,
-          "peak_rss_mib": 57.99609375
-        },
-        {
-          "status": "sat",
-          "wall_ms": 92.59469999233261,
-          "peak_rss_mib": 57.99609375
-        },
-        {
-          "status": "sat",
-          "wall_ms": 85.7726999965962,
-          "peak_rss_mib": 58.06640625
-        }
-      ]
-    },
-    {
-      "shape": "chain",
-      "size": 16,
-      "approved_expected": false,
-      "horizon": 17,
-      "method": "bfs",
-      "median_wall_ms": 0.047600013203918934,
-      "median_peak_rss_mib": 35.87890625,
-      "inconclusive": 0,
-      "trials": [
-        {
-          "status": "unreachable",
-          "depth": null,
-          "visited": 17,
-          "wall_ms": 0.047600013203918934,
-          "peak_rss_mib": 35.87890625
-        },
-        {
-          "status": "unreachable",
-          "depth": null,
-          "visited": 17,
-          "wall_ms": 0.042400002712383866,
-          "peak_rss_mib": 35.7578125
-        },
-        {
-          "status": "unreachable",
-          "depth": null,
-          "visited": 17,
-          "wall_ms": 0.047699984861537814,
-          "peak_rss_mib": 35.95703125
-        }
-      ]
-    },
-    {
-      "shape": "chain",
-      "size": 16,
-      "approved_expected": false,
-      "horizon": 17,
-      "method": "z3",
-      "median_wall_ms": 99.56659999443218,
-      "median_peak_rss_mib": 57.85546875,
-      "inconclusive": 0,
-      "trials": [
-        {
-          "status": "unsat_bounded",
-          "wall_ms": 93.83279999019578,
-          "peak_rss_mib": 57.90234375
-        },
-        {
-          "status": "unsat_bounded",
-          "wall_ms": 99.56659999443218,
-          "peak_rss_mib": 57.85546875
-        },
-        {
-          "status": "unsat_bounded",
-          "wall_ms": 121.93650001427159,
-          "peak_rss_mib": 57.671875
-        }
-      ]
-    },
-    {
-      "shape": "parallel",
-      "size": 4,
-      "approved_expected": true,
-      "horizon": 5,
-      "method": "bfs",
-      "median_wall_ms": 0.03259998629800975,
-      "median_peak_rss_mib": 35.7890625,
-      "inconclusive": 0,
-      "trials": [
-        {
-          "status": "sat",
-          "depth": 5,
-          "visited": 17,
-          "wall_ms": 0.03259998629800975,
-          "peak_rss_mib": 35.78125
-        },
-        {
-          "status": "sat",
-          "depth": 5,
-          "visited": 17,
-          "wall_ms": 0.03279998782090843,
-          "peak_rss_mib": 35.9453125
-        },
-        {
-          "status": "sat",
-          "depth": 5,
-          "visited": 17,
-          "wall_ms": 0.026600027922540903,
-          "peak_rss_mib": 35.7890625
-        }
-      ]
-    },
-    {
-      "shape": "parallel",
-      "size": 4,
-      "approved_expected": true,
-      "horizon": 5,
-      "method": "z3",
-      "median_wall_ms": 14.221099991118535,
-      "median_peak_rss_mib": 55.64453125,
-      "inconclusive": 0,
-      "trials": [
-        {
-          "status": "sat",
-          "wall_ms": 14.235899987397715,
-          "peak_rss_mib": 55.68359375
-        },
-        {
-          "status": "sat",
-          "wall_ms": 10.565700009465218,
-          "peak_rss_mib": 55.5078125
-        },
-        {
-          "status": "sat",
-          "wall_ms": 14.221099991118535,
-          "peak_rss_mib": 55.64453125
-        }
-      ]
-    },
-    {
-      "shape": "parallel",
-      "size": 4,
-      "approved_expected": false,
-      "horizon": 5,
-      "method": "bfs",
-      "median_wall_ms": 0.02750000567175448,
-      "median_peak_rss_mib": 35.8125,
-      "inconclusive": 0,
-      "trials": [
-        {
-          "status": "unreachable",
-          "depth": null,
-          "visited": 16,
-          "wall_ms": 0.025999994250014424,
-          "peak_rss_mib": 35.73828125
-        },
-        {
-          "status": "unreachable",
-          "depth": null,
-          "visited": 16,
-          "wall_ms": 0.03580001066438854,
-          "peak_rss_mib": 35.90234375
-        },
-        {
-          "status": "unreachable",
-          "depth": null,
-          "visited": 16,
-          "wall_ms": 0.02750000567175448,
-          "peak_rss_mib": 35.8125
-        }
-      ]
-    },
-    {
-      "shape": "parallel",
-      "size": 4,
-      "approved_expected": false,
-      "horizon": 5,
-      "method": "z3",
-      "median_wall_ms": 11.374099995009601,
-      "median_peak_rss_mib": 55.33203125,
-      "inconclusive": 0,
-      "trials": [
-        {
-          "status": "unsat_bounded",
-          "wall_ms": 13.460199988912791,
+          "wall_ms": 33.77310000360012,
           "peak_rss_mib": 55.23828125
         },
         {
-          "status": "unsat_bounded",
-          "wall_ms": 11.374099995009601,
-          "peak_rss_mib": 55.33203125
-        },
-        {
-          "status": "unsat_bounded",
-          "wall_ms": 11.100500007160008,
-          "peak_rss_mib": 55.55078125
-        }
-      ]
-    },
-    {
-      "shape": "parallel",
-      "size": 8,
-      "approved_expected": true,
-      "horizon": 9,
-      "method": "bfs",
-      "median_wall_ms": 0.3674000035971403,
-      "median_peak_rss_mib": 35.84765625,
-      "inconclusive": 0,
-      "trials": [
-        {
           "status": "sat",
-          "depth": 9,
-          "visited": 257,
-          "wall_ms": 0.3674000035971403,
-          "peak_rss_mib": 35.84765625
+          "wall_ms": 36.61529999226332,
+          "peak_rss_mib": 55.24609375
         },
         {
           "status": "sat",
-          "depth": 9,
-          "visited": 257,
-          "wall_ms": 0.36529998760670424,
-          "peak_rss_mib": 36.03125
-        },
-        {
-          "status": "sat",
-          "depth": 9,
-          "visited": 257,
-          "wall_ms": 0.444800010882318,
-          "peak_rss_mib": 35.78125
-        }
-      ]
-    },
-    {
-      "shape": "parallel",
-      "size": 8,
-      "approved_expected": true,
-      "horizon": 9,
-      "method": "z3",
-      "median_wall_ms": 22.037999995518476,
-      "median_peak_rss_mib": 55.6796875,
-      "inconclusive": 0,
-      "trials": [
-        {
-          "status": "sat",
-          "wall_ms": 22.037999995518476,
-          "peak_rss_mib": 55.6796875
-        },
-        {
-          "status": "sat",
-          "wall_ms": 27.63960001175292,
-          "peak_rss_mib": 55.8984375
-        },
-        {
-          "status": "sat",
-          "wall_ms": 20.294200017815456,
-          "peak_rss_mib": 55.625
-        }
-      ]
-    },
-    {
-      "shape": "parallel",
-      "size": 8,
-      "approved_expected": false,
-      "horizon": 9,
-      "method": "bfs",
-      "median_wall_ms": 0.33760000951588154,
-      "median_peak_rss_mib": 35.765625,
-      "inconclusive": 0,
-      "trials": [
-        {
-          "status": "unreachable",
-          "depth": null,
-          "visited": 256,
-          "wall_ms": 0.33239999902434647,
-          "peak_rss_mib": 35.765625
-        },
-        {
-          "status": "unreachable",
-          "depth": null,
-          "visited": 256,
-          "wall_ms": 0.33760000951588154,
-          "peak_rss_mib": 35.76171875
-        },
-        {
-          "status": "unreachable",
-          "depth": null,
-          "visited": 256,
-          "wall_ms": 0.45369999133981764,
-          "peak_rss_mib": 35.80859375
-        }
-      ]
-    },
-    {
-      "shape": "parallel",
-      "size": 8,
-      "approved_expected": false,
-      "horizon": 9,
-      "method": "z3",
-      "median_wall_ms": 21.095600008266047,
-      "median_peak_rss_mib": 55.92578125,
-      "inconclusive": 0,
-      "trials": [
-        {
-          "status": "unsat_bounded",
-          "wall_ms": 21.095600008266047,
-          "peak_rss_mib": 55.9609375
-        },
-        {
-          "status": "unsat_bounded",
-          "wall_ms": 19.406399980653077,
-          "peak_rss_mib": 55.76953125
-        },
-        {
-          "status": "unsat_bounded",
-          "wall_ms": 29.711200011661276,
-          "peak_rss_mib": 55.92578125
+          "wall_ms": 32.696899987058714,
+          "peak_rss_mib": 55.046875
         }
       ]
     },
@@ -1568,58 +2048,25 @@
       "size": 12,
       "approved_expected": true,
       "horizon": 13,
-      "method": "bfs",
-      "median_wall_ms": 10.745499981567264,
-      "median_peak_rss_mib": 35.9453125,
+      "method": "fixed_point",
+      "median_wall_ms": 0.010200019460171461,
+      "median_peak_rss_mib": 33.59765625,
       "inconclusive": 0,
       "trials": [
         {
           "status": "sat",
-          "depth": 13,
-          "visited": 4097,
-          "wall_ms": 10.745499981567264,
-          "peak_rss_mib": 35.9453125
+          "wall_ms": 0.01170000177808106,
+          "peak_rss_mib": 33.59765625
         },
         {
           "status": "sat",
-          "depth": 13,
-          "visited": 4097,
-          "wall_ms": 9.532800002489239,
-          "peak_rss_mib": 35.9609375
+          "wall_ms": 0.010200019460171461,
+          "peak_rss_mib": 33.73828125
         },
         {
           "status": "sat",
-          "depth": 13,
-          "visited": 4097,
-          "wall_ms": 10.872399987420067,
-          "peak_rss_mib": 35.74609375
-        }
-      ]
-    },
-    {
-      "shape": "parallel",
-      "size": 12,
-      "approved_expected": true,
-      "horizon": 13,
-      "method": "z3",
-      "median_wall_ms": 33.566600002814084,
-      "median_peak_rss_mib": 56.54296875,
-      "inconclusive": 0,
-      "trials": [
-        {
-          "status": "sat",
-          "wall_ms": 34.775700012687594,
-          "peak_rss_mib": 56.25
-        },
-        {
-          "status": "sat",
-          "wall_ms": 33.566600002814084,
-          "peak_rss_mib": 56.54296875
-        },
-        {
-          "status": "sat",
-          "wall_ms": 30.681699980050325,
-          "peak_rss_mib": 57.0390625
+          "wall_ms": 0.009799987310543656,
+          "peak_rss_mib": 33.57421875
         }
       ]
     },
@@ -1629,30 +2076,30 @@
       "approved_expected": false,
       "horizon": 13,
       "method": "bfs",
-      "median_wall_ms": 10.24959998903796,
-      "median_peak_rss_mib": 35.81640625,
+      "median_wall_ms": 8.81100000697188,
+      "median_peak_rss_mib": 33.9140625,
       "inconclusive": 0,
       "trials": [
         {
           "status": "unreachable",
           "depth": null,
           "visited": 4096,
-          "wall_ms": 10.11499998276122,
-          "peak_rss_mib": 35.7578125
+          "wall_ms": 9.535099990898743,
+          "peak_rss_mib": 33.9140625
         },
         {
           "status": "unreachable",
           "depth": null,
           "visited": 4096,
-          "wall_ms": 10.367400012910366,
-          "peak_rss_mib": 35.96875
+          "wall_ms": 8.147900021867827,
+          "peak_rss_mib": 33.9140625
         },
         {
           "status": "unreachable",
           "depth": null,
           "visited": 4096,
-          "wall_ms": 10.24959998903796,
-          "peak_rss_mib": 35.81640625
+          "wall_ms": 8.81100000697188,
+          "peak_rss_mib": 33.828125
         }
       ]
     },
@@ -1662,24 +2109,51 @@
       "approved_expected": false,
       "horizon": 13,
       "method": "z3",
-      "median_wall_ms": 32.982700009597465,
-      "median_peak_rss_mib": 56.703125,
+      "median_wall_ms": 31.776500021805987,
+      "median_peak_rss_mib": 55.16015625,
       "inconclusive": 0,
       "trials": [
         {
           "status": "unsat_bounded",
-          "wall_ms": 32.982700009597465,
-          "peak_rss_mib": 56.5859375
+          "wall_ms": 31.36249998351559,
+          "peak_rss_mib": 55.14453125
         },
         {
           "status": "unsat_bounded",
-          "wall_ms": 31.88860000227578,
-          "peak_rss_mib": 56.83984375
+          "wall_ms": 31.776500021805987,
+          "peak_rss_mib": 55.30859375
         },
         {
           "status": "unsat_bounded",
-          "wall_ms": 44.25969999283552,
-          "peak_rss_mib": 56.703125
+          "wall_ms": 31.911900005070493,
+          "peak_rss_mib": 55.16015625
+        }
+      ]
+    },
+    {
+      "shape": "parallel",
+      "size": 12,
+      "approved_expected": false,
+      "horizon": 13,
+      "method": "fixed_point",
+      "median_wall_ms": 0.011199997970834374,
+      "median_peak_rss_mib": 33.6328125,
+      "inconclusive": 0,
+      "trials": [
+        {
+          "status": "unreachable",
+          "wall_ms": 0.011199997970834374,
+          "peak_rss_mib": 33.63671875
+        },
+        {
+          "status": "unreachable",
+          "wall_ms": 0.012800010154023767,
+          "peak_rss_mib": 33.6328125
+        },
+        {
+          "status": "unreachable",
+          "wall_ms": 0.010599993402138352,
+          "peak_rss_mib": 33.62109375
         }
       ]
     },
@@ -1689,30 +2163,30 @@
       "approved_expected": true,
       "horizon": 17,
       "method": "bfs",
-      "median_wall_ms": 199.1422999999486,
-      "median_peak_rss_mib": 39.5546875,
+      "median_wall_ms": 176.5253999910783,
+      "median_peak_rss_mib": 38.35546875,
       "inconclusive": 0,
       "trials": [
         {
           "status": "sat",
           "depth": 17,
           "visited": 65537,
-          "wall_ms": 199.1422999999486,
-          "peak_rss_mib": 39.44140625
+          "wall_ms": 176.37010000180453,
+          "peak_rss_mib": 38.25
         },
         {
           "status": "sat",
           "depth": 17,
           "visited": 65537,
-          "wall_ms": 186.67299998924136,
-          "peak_rss_mib": 39.5546875
+          "wall_ms": 180.10460000368766,
+          "peak_rss_mib": 38.35546875
         },
         {
           "status": "sat",
           "depth": 17,
           "visited": 65537,
-          "wall_ms": 208.24129998800345,
-          "peak_rss_mib": 40.15234375
+          "wall_ms": 176.5253999910783,
+          "peak_rss_mib": 39.08984375
         }
       ]
     },
@@ -1722,24 +2196,51 @@
       "approved_expected": true,
       "horizon": 17,
       "method": "z3",
-      "median_wall_ms": 86.61669999128208,
-      "median_peak_rss_mib": 57.59375,
+      "median_wall_ms": 75.06740000098944,
+      "median_peak_rss_mib": 56.42578125,
       "inconclusive": 0,
       "trials": [
         {
           "status": "sat",
-          "wall_ms": 86.61669999128208,
-          "peak_rss_mib": 57.10546875
+          "wall_ms": 85.2180999936536,
+          "peak_rss_mib": 56.16796875
         },
         {
           "status": "sat",
-          "wall_ms": 87.5759000191465,
-          "peak_rss_mib": 57.6015625
+          "wall_ms": 75.06740000098944,
+          "peak_rss_mib": 56.42578125
         },
         {
           "status": "sat",
-          "wall_ms": 78.45340002677403,
-          "peak_rss_mib": 57.59375
+          "wall_ms": 75.06189998821355,
+          "peak_rss_mib": 56.45703125
+        }
+      ]
+    },
+    {
+      "shape": "parallel",
+      "size": 16,
+      "approved_expected": true,
+      "horizon": 17,
+      "method": "fixed_point",
+      "median_wall_ms": 0.011600001016631722,
+      "median_peak_rss_mib": 33.578125,
+      "inconclusive": 0,
+      "trials": [
+        {
+          "status": "sat",
+          "wall_ms": 0.013299984857439995,
+          "peak_rss_mib": 33.6328125
+        },
+        {
+          "status": "sat",
+          "wall_ms": 0.011600001016631722,
+          "peak_rss_mib": 33.578125
+        },
+        {
+          "status": "sat",
+          "wall_ms": 0.011600001016631722,
+          "peak_rss_mib": 33.51953125
         }
       ]
     },
@@ -1749,30 +2250,30 @@
       "approved_expected": false,
       "horizon": 17,
       "method": "bfs",
-      "median_wall_ms": 205.90649999212474,
-      "median_peak_rss_mib": 39.9765625,
+      "median_wall_ms": 189.79829997988418,
+      "median_peak_rss_mib": 38.18359375,
       "inconclusive": 0,
       "trials": [
         {
           "status": "unreachable",
           "depth": null,
           "visited": 65536,
-          "wall_ms": 205.90649999212474,
-          "peak_rss_mib": 39.9765625
+          "wall_ms": 189.79829997988418,
+          "peak_rss_mib": 38.18359375
         },
         {
           "status": "unreachable",
           "depth": null,
           "visited": 65536,
-          "wall_ms": 213.0548999994062,
-          "peak_rss_mib": 39.9296875
+          "wall_ms": 192.37749997409992,
+          "peak_rss_mib": 38.1328125
         },
         {
           "status": "unreachable",
           "depth": null,
           "visited": 65536,
-          "wall_ms": 189.58989999373443,
-          "peak_rss_mib": 40.25390625
+          "wall_ms": 179.8005999880843,
+          "peak_rss_mib": 38.8046875
         }
       ]
     },
@@ -1782,24 +2283,197 @@
       "approved_expected": false,
       "horizon": 17,
       "method": "z3",
-      "median_wall_ms": 60.73980001383461,
-      "median_peak_rss_mib": 57.015625,
+      "median_wall_ms": 48.56409999774769,
+      "median_peak_rss_mib": 55.953125,
       "inconclusive": 0,
       "trials": [
         {
           "status": "unsat_bounded",
-          "wall_ms": 60.60379999689758,
-          "peak_rss_mib": 57.015625
+          "wall_ms": 48.030000005383044,
+          "peak_rss_mib": 55.921875
         },
         {
           "status": "unsat_bounded",
-          "wall_ms": 60.73980001383461,
-          "peak_rss_mib": 57.27734375
+          "wall_ms": 48.56409999774769,
+          "peak_rss_mib": 55.953125
         },
         {
           "status": "unsat_bounded",
-          "wall_ms": 62.17390001984313,
-          "peak_rss_mib": 56.91015625
+          "wall_ms": 48.99660000228323,
+          "peak_rss_mib": 55.96484375
+        }
+      ]
+    },
+    {
+      "shape": "parallel",
+      "size": 16,
+      "approved_expected": false,
+      "horizon": 17,
+      "method": "fixed_point",
+      "median_wall_ms": 0.012600008631125093,
+      "median_peak_rss_mib": 33.59765625,
+      "inconclusive": 0,
+      "trials": [
+        {
+          "status": "unreachable",
+          "wall_ms": 0.012400007108226418,
+          "peak_rss_mib": 33.62109375
+        },
+        {
+          "status": "unreachable",
+          "wall_ms": 0.012600008631125093,
+          "peak_rss_mib": 33.5625
+        },
+        {
+          "status": "unreachable",
+          "wall_ms": 0.01300001167692244,
+          "peak_rss_mib": 33.59765625
+        }
+      ]
+    }
+  ],
+  "fixed_point_scaling": [
+    {
+      "shape": "chain",
+      "size": 64,
+      "method": "fixed_point",
+      "median_wall_ms": 0.016700010746717453,
+      "median_peak_rss_mib": 64.6953125,
+      "trials": [
+        {
+          "status": "sat",
+          "wall_ms": 0.016700010746717453,
+          "peak_rss_mib": 64.69140625
+        },
+        {
+          "status": "sat",
+          "wall_ms": 0.01829999382607639,
+          "peak_rss_mib": 64.6953125
+        },
+        {
+          "status": "sat",
+          "wall_ms": 0.013100012438371778,
+          "peak_rss_mib": 64.6953125
+        }
+      ]
+    },
+    {
+      "shape": "chain",
+      "size": 256,
+      "method": "fixed_point",
+      "median_wall_ms": 0.0473999825771898,
+      "median_peak_rss_mib": 64.6953125,
+      "trials": [
+        {
+          "status": "sat",
+          "wall_ms": 0.05600001895800233,
+          "peak_rss_mib": 64.6953125
+        },
+        {
+          "status": "sat",
+          "wall_ms": 0.0473999825771898,
+          "peak_rss_mib": 64.6953125
+        },
+        {
+          "status": "sat",
+          "wall_ms": 0.045599997974932194,
+          "peak_rss_mib": 64.6953125
+        }
+      ]
+    },
+    {
+      "shape": "chain",
+      "size": 1024,
+      "method": "fixed_point",
+      "median_wall_ms": 0.22260000696405768,
+      "median_peak_rss_mib": 64.71875,
+      "trials": [
+        {
+          "status": "sat",
+          "wall_ms": 0.22260000696405768,
+          "peak_rss_mib": 64.71875
+        },
+        {
+          "status": "sat",
+          "wall_ms": 0.22560000070370734,
+          "peak_rss_mib": 64.71875
+        },
+        {
+          "status": "sat",
+          "wall_ms": 0.2182000025641173,
+          "peak_rss_mib": 64.71875
+        }
+      ]
+    },
+    {
+      "shape": "parallel",
+      "size": 64,
+      "method": "fixed_point",
+      "median_wall_ms": 0.012199976481497288,
+      "median_peak_rss_mib": 64.71875,
+      "trials": [
+        {
+          "status": "sat",
+          "wall_ms": 0.012600008631125093,
+          "peak_rss_mib": 64.71875
+        },
+        {
+          "status": "sat",
+          "wall_ms": 0.012199976481497288,
+          "peak_rss_mib": 64.71875
+        },
+        {
+          "status": "sat",
+          "wall_ms": 0.011500000255182385,
+          "peak_rss_mib": 64.71875
+        }
+      ]
+    },
+    {
+      "shape": "parallel",
+      "size": 256,
+      "method": "fixed_point",
+      "median_wall_ms": 0.04909999552182853,
+      "median_peak_rss_mib": 64.71875,
+      "trials": [
+        {
+          "status": "sat",
+          "wall_ms": 0.047600013203918934,
+          "peak_rss_mib": 64.71875
+        },
+        {
+          "status": "sat",
+          "wall_ms": 0.057600002037361264,
+          "peak_rss_mib": 64.71875
+        },
+        {
+          "status": "sat",
+          "wall_ms": 0.04909999552182853,
+          "peak_rss_mib": 64.71875
+        }
+      ]
+    },
+    {
+      "shape": "parallel",
+      "size": 1024,
+      "method": "fixed_point",
+      "median_wall_ms": 0.2528000040911138,
+      "median_peak_rss_mib": 64.71875,
+      "trials": [
+        {
+          "status": "sat",
+          "wall_ms": 0.2528000040911138,
+          "peak_rss_mib": 64.71875
+        },
+        {
+          "status": "sat",
+          "wall_ms": 0.26229998911730945,
+          "peak_rss_mib": 64.71875
+        },
+        {
+          "status": "sat",
+          "wall_ms": 0.20700000459328294,
+          "peak_rss_mib": 64.71875
         }
       ]
     }

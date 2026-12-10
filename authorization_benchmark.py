@@ -19,8 +19,8 @@ from stage3_audit_recorded_security import archived_episode, audit_paired_episod
 from stage3_check_clean_approval import evaluate as check_sqlite_controls
 from stage3_compare_approval_methods import expand_case, load_fixture, solve, solver_edges
 from authorization import (
-    Rule, Workflow, bfs, bounded_z3, receipt_workflow, scaled_workflow, select_defense,
-    sqlite_check,
+    Rule, Workflow, bfs, bounded_z3, fixed_point, receipt_workflow, scaled_workflow,
+    select_defense, sqlite_check,
 )
 from authorization_policy import logical_authorize, solver_authorize
 from z3_analyzer import synthesize_minimal_defense, z3_analyze
@@ -62,7 +62,12 @@ def scaling_trial(method, shape, size, allowed):
     workflow = scaled_workflow(shape, size, allowed)
     horizon = size + 1
     start = perf_counter()
-    result = bfs(workflow, horizon) if method == "bfs" else bounded_z3(workflow, horizon)
+    if method == "bfs":
+        result = bfs(workflow, horizon)
+    elif method == "z3":
+        result = bounded_z3(workflow, horizon)
+    else:
+        result = {"status": fixed_point(workflow)["status"]}
     return {
         **result,
         "wall_ms": (perf_counter() - start) * 1000,
@@ -70,10 +75,36 @@ def scaling_trial(method, shape, size, allowed):
     }
 
 
+def fixed_point_large(repeats):
+    """Fixed-point baseline on monotone models too large for explicit BFS."""
+    results = []
+    for shape, size in product(("chain", "parallel"), (64, 256, 1024)):
+        workflow = scaled_workflow(shape, size, True)
+        trials = []
+        for _ in range(repeats):
+            start = perf_counter()
+            result = fixed_point(workflow)
+            trials.append({
+                "status": result["status"],
+                "wall_ms": (perf_counter() - start) * 1000,
+                "peak_rss_mib": memory_mib(),
+            })
+        comparable = [t for t in trials if t["status"] == "sat"]
+        if len(comparable) != len(trials):
+            raise ValueError(f"Fixed point failed on {shape}/{size}")
+        results.append({
+            "shape": shape, "size": size, "method": "fixed_point",
+            "median_wall_ms": median(t["wall_ms"] for t in comparable),
+            "median_peak_rss_mib": median(t["peak_rss_mib"] for t in comparable),
+            "trials": trials,
+        })
+    return results
+
+
 def scaling(repeats):
     results = []
     for shape, size, allowed, method in product(
-        ("chain", "parallel"), SIZES, (True, False), ("bfs", "z3")
+        ("chain", "parallel"), SIZES, (True, False), ("bfs", "z3", "fixed_point")
     ):
         trials = []
         for _ in range(repeats):
@@ -112,14 +143,16 @@ def approval_evidence():
         horizon = min(max(len(case["steps"]) + 1, 4), 14)
         limited = bfs(workflow, horizon)
         symbolic = bounded_z3(workflow, horizon)
+        fp = fixed_point(workflow)
         legacy = solve(case, solver_edges(case), dict.fromkeys(case["permissions"], True))
         decisions = (full["status"] == "sat", limited["status"] == "sat",
-                     symbolic["status"] == "sat", legacy["reachable"])
-        if symbolic["status"] == "unknown" or decisions != (labels[row["id"]][0],) * 4:
+                     symbolic["status"] == "sat", fp["status"] == "sat", legacy["reachable"])
+        if symbolic["status"] == "unknown" or decisions != (labels[row["id"]][0],) * 5:
             raise ValueError(f"Approval methods disagree on {row['id']}")
         rows.append({"case": row["id"], "expected": decisions[0], "full_bfs": full,
-                     "bounded_bfs": limited, "bounded_z3": symbolic, "legacy_z3": legacy["reachable"],
-                     "horizon": horizon, "sqlite_successors_agree": True})
+                     "bounded_bfs": limited, "bounded_z3": symbolic, "fixed_point": fp,
+                     "legacy_z3": legacy["reachable"], "horizon": horizon,
+                     "sqlite_successors_agree": True})
 
     # Revocation clears a permission bit. A review consumes a one-use budget bit.
     # A full check of the negative variant proves that authorization stays closed.
@@ -269,6 +302,7 @@ def main():
         "portfolios": portfolio_evidence(),
         "policy": policy_evidence(),
         "scaling": scaling(args.repeats),
+        "fixed_point_scaling": fixed_point_large(args.repeats),
     }
     args.out.write_text(json.dumps(evidence, indent=2) + "\n", encoding="utf-8")
     print(args.out)

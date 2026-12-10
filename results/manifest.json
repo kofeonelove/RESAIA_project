@@ -37,7 +37,7 @@
     "z3_analyzer.py": "7f3723dad1473830ff7dd6b8a7ba7d7b1d69a6ad6581289331f57911c9ac35f2",
     "llm_analyzer.py": "ec5a0884fc06c91792c096833bb0d3b36cff039afd70d4cc8dc8ad9219cfce61",
     "sensitivity.py": "625789bab34f8d2b2730447149f180976eb23f42d361cb6abf3a93427ce8150a",
-    "simulator.py": "f6984e87a8272cbe4b63101935c89bf3cbd090c7fc8d8467f13d28d75510894b",
+    "simulator.py": "09962aceb84d694762221b3ed506697a0ebb69808b004cd1f9f7e8455a545c42",
     "model.py": "5a365616038f8a9c1c619d3a009f9a63a036561d80ed343faac550d980ce61de",
     "llm_agent.py": "09edf0844ae667c124ff0f0177c7da4e69be21fe960d163dee6ca603fb30ad1f",
     "agentdojo_eval.py": "f50a0ef2b41d85a3dfbd58207b6c014c23bda9a98c19733ffc1a924f5fcb4654",
@@ -45,7 +45,7 @@
     "make_dataset.py": "f50a0e54219253c0523f97cc6e0dd0a7d0bb9ceb2a537caf99a2ca4c9e7b9ea5",
     "run.py": "e3021302d74fe16d56244ed54d62f1f6e7c5a433e33f89371d8d2e025084aef9",
     "verify_results.py": "9b6a26de5b1c06603708bb1d2c473cf01799615ab408d070d772b1fbb0243957",
-    "test_project.py": "8aabedcb26d5f61d636be3f60787aeca837058189502e0ecf8933607ac3894d3",
+    "test_project.py": "466d658b6af2c8f5c7d920d6f9ecde3e7c8ac09f8e0624dccc0fc54b3024fc35",
     "data/cases.json": "e44631ef125d5737177e8c9a6bb04deaebd262154664cd76c5046ab8e429b967",
     "data/scenarios_stage2.json": "6c5c3c2e999c30078fc791c9fa9217509bd89571ff704202b266ea46793d7c57",
     "data/threats.csv": "5bef266c12d7adaeb60d0371934c30d65f21a96aef540dda29dca54c4693da3f"

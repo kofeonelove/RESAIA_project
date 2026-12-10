@@ -1314,6 +1314,18 @@ def main():
             compact=True,
         )
         print(stage3_pdf)
+    stage4_md = OUTPUT / "Stage4_Final_Report_RU.md"
+    if stage4_md.exists():
+        stage4_pdf = OUTPUT / "Stage4_Final_Report_RU.pdf"
+        build_pdf_reportlab(
+            stage4_md.read_text(encoding="utf-8"),
+            builder,
+            stage4_pdf,
+            footer_label="Project F · Финал",
+            doc_title="RESAIA · Финальный отчёт",
+            compact=True,
+        )
+        print(stage4_pdf)
 
 
 if __name__ == "__main__":

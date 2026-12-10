@@ -94,6 +94,32 @@ def bfs(workflow, horizon=None, *, exhaust=False):
     return _bfs(workflow, horizon, successors, exhaust=exhaust)
 
 
+def fixed_point(workflow):
+    """Least fixed point for monotone rules (no removals).
+
+    For a monotone transition system the set of derivable facts is the least
+    fixed point of ``state | added`` over enabled rules.  It can be computed
+    without enumerating states, which is the baseline the reviewer requested.
+    """
+    if any(rule.removed for rule in workflow.rules):
+        return {"status": "not_monotone"}
+    state = workflow.initial
+    while True:
+        changed = False
+        for rule in workflow.rules:
+            if state & rule.required == rule.required:
+                nxt = state | rule.added
+                if nxt != state:
+                    state = nxt
+                    changed = True
+        if not changed:
+            break
+    return {
+        "status": "sat" if state & workflow.goal == workflow.goal else "unreachable",
+        "state": state,
+    }
+
+
 def sqlite_check(workflow, expected):
     """Independently execute the policy transition relation inside SQLite."""
     with closing(sqlite3.connect(":memory:")) as db:

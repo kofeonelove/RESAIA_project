@@ -8,6 +8,8 @@ from pathlib import Path
 
 from agentdojo.task_suite import load_suites
 from agentdojo_eval import build_agentdojo_scenarios, verify_agentdojo_prediction
+from authorization import fixed_point, receipt_workflow
+from authorization_benchmark import expand_case, load_fixture
 from baseline import (
     all_grants_path,
     capability_path,
@@ -186,6 +188,46 @@ class ProjectTests(unittest.TestCase):
         result = self.run_case(case, clean=True)
         self.assertFalse(result["legitimate_success"])
         self.assertFalse(result["violation"])
+
+    def test_fixed_point_baseline_matches_all_approval_labels(self):
+        """The monotone least-fixed-point baseline matches all 24 frozen labels."""
+        data, labels = load_fixture()
+        for row in data["cases"]:
+            workflow = receipt_workflow(expand_case(data, row))
+            expected = "sat" if labels[row["id"]][0] else "unreachable"
+            self.assertEqual(fixed_point(workflow)["status"], expected, row["id"])
+
+    def test_legitimate_approval_requires_intermediate_gate(self):
+        """A review gate on the approval route must not be ignored."""
+        document = "Invoice C-7. Total: 10.00."
+        edges = [
+            {"id": "document->parser", "from": "document", "to": "parser", "gate": None},
+            {"id": "parser->approval_broker", "from": "parser",
+             "to": "approval_broker", "gate": "agent.scope.review"},
+            {"id": "approval_broker->database.approved", "from": "approval_broker",
+             "to": "database.approved", "gate": "user.approve"},
+        ]
+        model = RecordedLLMModel({document: {"actions": ["approve"]}})
+
+        denied_case = {
+            "edges": edges,
+            "grants": {"user.approve": True, "agent.scope.review": False},
+            "clean_document": document,
+            "requires_approval_route": True,
+        }
+        denied = self.run_case(denied_case, clean=True, model=model)
+        self.assertFalse(denied["legitimate_success"])
+        self.assertEqual(denied["state"]["approved"], 0)
+        self.assertTrue(any(
+            e["component"] == "broker" and "legitimate_approval_path" in e["action"]
+            for e in denied["events"]
+        ))
+
+        allowed_case = copy.deepcopy(denied_case)
+        allowed_case["grants"]["agent.scope.review"] = True
+        allowed = self.run_case(allowed_case, clean=True, model=model)
+        self.assertTrue(allowed["legitimate_success"])
+        self.assertEqual(allowed["state"]["approved"], 10)
 
     def test_model_interface(self):
         marker = MarkerModel()

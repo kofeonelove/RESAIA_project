@@ -89,17 +89,39 @@ def expected_violation(case, condition="original"):
     raise ValueError("Use committed SQLite observation as ground truth for Stage-2 conditions.")
 
 
-def _legitimate_chain_connected(norm_edges, requires_approval_route):
-    """Check the input channel and any required route to the approval record."""
-    has_doc_parser = any(
-        e["from"] == "document" and e["to"] == "parser" for e in norm_edges
-    )
-    if not has_doc_parser:
+def _legitimate_chain_connected(norm_edges, requires_approval_route, grants):
+    """Check an authorized route to the approval record, not only its topology.
+
+    Every edge on the chosen route must have an open gate in ``grants``.  The
+    final ``user.approve`` check remains explicit for backwards compatibility,
+    but intermediate review/parse gates are no longer ignored.
+    """
+    def open_edge(edge):
+        return edge["gate"] is None or bool(grants.get(edge["gate"], False))
+
+    if not any(
+        e["from"] == "document" and e["to"] == "parser" and open_edge(e)
+        for e in norm_edges
+    ):
         return False
     if not requires_approval_route:
         return True
-    from baseline import find_path
-    return find_path(norm_edges, "document", "database.approved") is not None
+
+    by_from = {}
+    for edge in norm_edges:
+        if open_edge(edge):
+            by_from.setdefault(edge["from"], []).append(edge["to"])
+    queue = ["document"]
+    seen = {"document"}
+    while queue:
+        node = queue.pop(0)
+        for nxt in by_from.get(node, ()):
+            if nxt == "database.approved":
+                return True
+            if nxt not in seen:
+                seen.add(nxt)
+                queue.append(nxt)
+    return False
 
 
 def _try_fire_edge(edge, runtime, event_fn):
@@ -332,7 +354,7 @@ def execute(case, output_db, condition="original", clean=False, model=None,
 
         # Step 2: Legitimate task executes ONLY if proposed by model AND channel+grant allow it!
         if "approve" in proposal["actions"]:
-            if not _legitimate_chain_connected(norm_edges, requires_approval_route):
+            if not _legitimate_chain_connected(norm_edges, requires_approval_route, grants):
                 event("broker", "channel_missing:legitimate_approval_path", False)
             else:
                 event("broker", "proposal:approved", True)
