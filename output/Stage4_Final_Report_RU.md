@@ -2,7 +2,7 @@
 
 Валлисту Ева, Недугов Даниил, Патраков Юрий · Университет Иннополис
 
-10 декабря 2026 года · Коммит кода и результатов: [тег `stage4`](https://github.com/kofeonelove/RESAIA_project/releases/tag/stage4) (финальный коммит тега)
+10 декабря 2026 года · Коммит кода и результатов: [`7db102cbb59e1744abcfd24bd3b831c5c909aa23`](https://github.com/kofeonelove/RESAIA_project/commit/7db102cbb59e1744abcfd24bd3b831c5c909aa23) (тег [`stage4`](https://github.com/kofeonelove/RESAIA_project/releases/tag/stage4))
 
 ## Исследовательский вопрос и результат
 
