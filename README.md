@@ -112,7 +112,7 @@ python3 -m venv .venv
 ## Внешний исследовательский вклад
 
 - **Подтверждённый open-source вклад в `AgentDojo`:** публичный баг-репорт [ethz-spylab/agentdojo#270](https://github.com/ethz-spylab/agentdojo/issues/270) (двусторонний дефект `Slack UserTask1.utility()`) и открытый [Pull Request #275](https://github.com/ethz-spylab/agentdojo/pull/275) с исправлением проверки и четырьмя регрессионными unit-тестами (`external/agentdojo_audit/`).
-- **Подача на Apart Research:** англоязычный PDF-отчёт отправлен через официальную форму подачи [Threat Intelligence & Threat Modelling Hackathon](https://apartresearch.com/sprints/threat-intelligence-threat-modelling-2026) (4–6 декабря 2026; форма не выдаёт публичной ссылки до публикации итогов).
+- **Подача на Apart Research (подтверждена):** работа *«Formal Authorization Checks for Document-Processing Agents»* принята на [Threat Intelligence & Threat Modelling Hackathon](https://apartresearch.com/sprints/threat-intelligence-threat-modelling-2026) (4–6 декабря 2026, >360 проектов, на judging и infohazard review). Подтверждение организаторов: [apart_research_submission_confirmation.jpg](external/apart_research_submission_confirmation.jpg).
 
 ## Вклад участников
 
