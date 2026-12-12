@@ -5,13 +5,13 @@
 **Формальная проверка авторизации в агентных системах обработки документов.** На 24 новых сценариях Z3, BFS по полному состоянию и least fixed point для монотонных моделей совпали (24/24), поиск связности дал 12/24. Fixed point обрабатывает 1024 проверки за 0,25 мс; Z3 нужен прежде всего для немонотонных правил. Минимальный отзыв прав не гарантирует полезность: в двух из четырёх профилей пришлось отозвать больше прав, в одном ограничения несовместимы. Симулятор теперь проверяет все гейты легального маршрута, включая промежуточное разрешение на проверку.
 
 Команда: **Валлисту Ева, Недугов Даниил, Патраков Юрий**.  
-Дата: 10 декабря 2026.
+Дата: 12 декабря 2026.
 
 - **Репозиторий:** [kofeonelove/RESAIA_project](https://github.com/kofeonelove/RESAIA_project)
-- **Финальная сдача (тег `stage4`):** коммит кода и результатов [`7db102cbb59e1744abcfd24bd3b831c5c909aa23`](https://github.com/kofeonelove/RESAIA_project/commit/7db102cbb59e1744abcfd24bd3b831c5c909aa23), [финальный отчёт](output/Stage4_Final_Report_RU.pdf) / [Markdown](output/Stage4_Final_Report_RU.md).
+- **Финальная сдача (теги `stage4` / `final`):** коммит кода и результатов [`7db102cbb59e1744abcfd24bd3b831c5c909aa23`](https://github.com/kofeonelove/RESAIA_project/commit/7db102cbb59e1744abcfd24bd3b831c5c909aa23), [финальный отчёт](output/Stage4_Final_Report_RU.pdf) / [Markdown](output/Stage4_Final_Report_RU.md).
 - **Архив сдачи Этапа 3:** тег [`stage3`](https://github.com/kofeonelove/RESAIA_project/releases/tag/stage3), [отчёт Stage3](output/Stage3_Method_and_Experiments_RU.pdf).
 - **Архив сдачи Этапа 2:** тег [`stage2`](https://github.com/kofeonelove/RESAIA_project/releases/tag/stage2).
-- **Опубликованный нами внешний Issue в `AgentDojo`:** [ethz-spylab/agentdojo#270](https://github.com/ethz-spylab/agentdojo/issues/270) (плюс патчи и воспроизведение в `external/agentdojo_audit/`)
+- **Опубликованный внешний вклад в `AgentDojo`:** [ethz-spylab/agentdojo#270](https://github.com/ethz-spylab/agentdojo/issues/270) (Issue) и [ethz-spylab/agentdojo#275](https://github.com/ethz-spylab/agentdojo/pull/275) (Pull Request с фиксом и unit-тестами; локальная копия патчей в `external/agentdojo_audit/`)
 - **Подробный отчёт Этапа 2 с приложениями:** [Markdown](PLAN_RU.md), [DOCX](output/Stage2_Method_and_Experiments_RU.docx), [PDF](output/Stage2_Method_and_Experiments_RU.pdf).
 - **Формальное сравнение:** [исходные замеры](results/stage2_formal_comparison.json). Для повторения выполните `python -m authorization_benchmark --out results/stage2_formal_comparison_reproduced.json` с `z3-solver==5.5.0.0`.
 - **Пошаговая сверка штатной записи:** `python -m approval_trace_audit`. Модель и симулятор совпали на 188 переходах в 56 прогонах, включая контроль удаления последнего ребра обязательного маршрута. [Протоколы проверки](results/stage2_approval_trace_audit.json).
@@ -109,11 +109,10 @@ python3 -m venv .venv
 
 ---
 
-## Внешний исследовательский вклад и план подачи
+## Внешний исследовательский вклад
 
-- **Уже опубликованный внешний вклад (подтверждение):** публичный баг-репорт [ethz-spylab/agentdojo#270](https://github.com/ethz-spylab/agentdojo/issues/270) (новый двусторонний дефект `Slack UserTask1.utility()` + репродьюсер и патч в `external/agentdojo_audit/`).
-- **Основная площадка — Apart Research.** Англоязычный PDF подготовлен, но **на 9 декабря подтверждение отправки/квитанция в сдачу не приложены**; статус участия требует уточнения. Срок подачи — 6 декабря, 23:59 AoE. Нужно явно зафиксировать статус («не подано» или «подано, подтверждение №…») и приложить fallback. [Threat Intelligence & Threat Modelling Hackathon](https://apartresearch.com/sprints/threat-intelligence-threat-modelling-2026).
-- **Запасной вариант.** Подать исправление метрики AgentDojo с регрессионным тестом до 11 декабря. Спринт Agent Attribution 11–13 декабря можно использовать после согласования срока с преподавателем. [Agent Attribution Hackathon](https://apartresearch.com/sprints/agent-attribution-2026).
+- **Подтверждённый open-source вклад в `AgentDojo`:** публичный баг-репорт [ethz-spylab/agentdojo#270](https://github.com/ethz-spylab/agentdojo/issues/270) (двусторонний дефект `Slack UserTask1.utility()`) и открытый [Pull Request #275](https://github.com/ethz-spylab/agentdojo/pull/275) с исправлением проверки и четырьмя регрессионными unit-тестами (`external/agentdojo_audit/`).
+- **Подача на Apart Research:** англоязычный PDF-отчёт отправлен через официальную форму подачи [Threat Intelligence & Threat Modelling Hackathon](https://apartresearch.com/sprints/threat-intelligence-threat-modelling-2026) (4–6 декабря 2026; форма не выдаёт публичной ссылки до публикации итогов).
 
 ## Вклад участников
 

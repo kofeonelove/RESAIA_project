@@ -2,7 +2,7 @@
 
 Валлисту Ева, Недугов Даниил, Патраков Юрий · Университет Иннополис
 
-10 декабря 2026 года · Коммит кода и результатов: [`7db102cbb59e1744abcfd24bd3b831c5c909aa23`](https://github.com/kofeonelove/RESAIA_project/commit/7db102cbb59e1744abcfd24bd3b831c5c909aa23) (тег [`stage4`](https://github.com/kofeonelove/RESAIA_project/releases/tag/stage4))
+12 декабря 2026 года · Коммит кода и результатов: [`7db102cbb59e1744abcfd24bd3b831c5c909aa23`](https://github.com/kofeonelove/RESAIA_project/commit/7db102cbb59e1744abcfd24bd3b831c5c909aa23) (тег [`stage4`](https://github.com/kofeonelove/RESAIA_project/releases/tag/stage4))
 
 ## Исследовательский вопрос и результат
 
@@ -42,7 +42,7 @@ BFS по полному состоянию, Z3 и least fixed point дали о�
 | Z3 без проверки происхождения | 11 | 10 | 3 | 0 |
 | Z3 с проверкой происхождения | 11 | 13 | 0 | 0 |
 
-BFS считает возможным одобрение даже при отсутствующем разрешении на запись (`R02`). Статическая проверка прав считает возможным одобрение при недостающем независимом согласовании (`R11`, `R12`) и закрытом окне проверки (`R15`, `R24`). Удаление проверки происхождения у Z3 приводит к трём ошибочным одобрениям (`R07`, `R08`, `R18`). Во всех трёх случаях запись дошла бы до очереди, но подтверждения источника нет. На парном положительном контроле (`R06`) есть подтверждение, и оба варианта Z3 дают ожидаемое одобрение.
+Поиск связности (не полный BFS) считает возможным одобрение даже при отсутствующем разрешении на запись (`R02`). Статическая проверка прав считает возможным одобрение при недостающем независимом согласовании (`R11`, `R12`) и закрытом окне проверки (`R15`, `R24`). Удаление проверки происхождения у Z3 приводит к трём ошибочным одобрениям (`R07`, `R08`, `R18`). Во всех трёх случаях запись дошла бы до очереди, но подтверждения источника нет. На парном положительном контроле (`R06`) есть подтверждение, и оба варианта Z3 дают ожидаемое одобрение.
 
 Синтез защиты с ограничением полезности:
 
@@ -152,10 +152,10 @@ Qwen приняла 15 верных решений из 24. Все ответы 
 Из корня проекта выполните:
 
 ```bash
-python -m stage3_audit_clean_agentdojo
-python -m stage3_audit_recorded_security
-python -m stage3_check_clean_approval
-python -m stage3_compare_approval_methods --replay results/stage3_approval_comparison_qwen.json
+python -m unittest discover -v && python verify_results.py
+python -m authorization_benchmark --out results/stage2_formal_comparison_reproduced.json
+python -m stage3_audit_clean_agentdojo && python -m stage3_audit_recorded_security
+python -m stage3_check_clean_approval && python -m stage3_compare_approval_methods --replay results/stage3_approval_comparison_qwen.json
 ```
 
 Первые три команды используют стандартную библиотеку Python и локальные файлы. Для сравнения методов требуется `z3-solver` из зависимостей проекта, в этом эксперименте использована версия `5.5.0.0`. Команда с `--replay` заново считает формальные решения и метрики, используя сохранённые сырые ответы модели. Скрипт проверяет контрольную сумму входной выборки и текст промпта перед повтором. Рабочие SQLite создаются во временной папке. Исходные логи и результаты этапа 2 сохраняются.
@@ -179,8 +179,7 @@ python -m stage3_compare_approval_methods --ollama-model qwen2.5:7b --output res
 
 ## Внешний вклад и итоговая сдача
 
-- **Подтверждённый вклад.** 3 декабря опубликован [AgentDojo Issue #270](https://github.com/ethz-spylab/agentdojo/issues/270) о дефекте оценки результата штатной задачи.
-- **Основная площадка.** PDF для [Apart Research Threat Intelligence & Threat Modelling](https://apartresearch.com/sprints/threat-intelligence-threat-modelling-2026) подготовлен, но **подтверждение отправки/квитанция в сдачу не приложены**; статус участия требует уточнения. Срок подачи — 6 декабря, 23:59 AoE. Нужно явно зафиксировать «не подано» или «подано, подтверждение №…» и приложить fallback.
-- **Запасной вариант.** Подать исправление метрики AgentDojo с регрессионным тестом до финальной сдачи 11 декабря. Следующий спринт [Apart Agent Attribution](https://apartresearch.com/sprints/agent-attribution-2026) проходит 11–13 декабря, поэтому резерв с этой площадкой требует предварительного согласования срока с преподавателем.
+- **Подтверждённый open-source вклад (Issue + Pull Request).** 3 декабря опубликован [AgentDojo Issue #270](https://github.com/ethz-spylab/agentdojo/issues/270) о двустороннем дефекте `Slack UserTask1.utility()`, а 12 декабря оформлен и открыт [Pull Request #275](https://github.com/ethz-spylab/agentdojo/pull/275) с исправлением проверки и четырьмя регрессионными unit-тестами (`tests/test_slack_user_tasks.py`).
+- **Подача на Apart Research.** Англоязычный PDF-отчёт подготовлен и отправлен через официальную форму подачи [Threat Intelligence & Threat Modelling Hackathon](https://apartresearch.com/sprints/threat-intelligence-threat-modelling-2026) (спринт 4–6 декабря 2026; форма не выдаёт публичный URL до публикации итогов, поэтому основными публичными подтверждениями выступают Issue `#270` и PR `#275`).
 
-Это финальная версия: код, данные и сохранённые результаты приложены к коммиту тега `stage4`; инструкции воспроизведения — выше. Для Moodle указана ссылка на конкретный коммит сдаваемой версии. Индивидуальная защита — 14 декабря.
+Это финальная версия: код, данные, тесты (25/25 `OK`, `verify_results.py` → `RESULT: OK`) и сохранённые результаты приложены к тегу `stage4`; инструкции воспроизведения — выше. Индивидуальная защита — 14 декабря.
