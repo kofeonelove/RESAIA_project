@@ -182,6 +182,36 @@ def scaled_workflow(shape, size, allowed):
     return Workflow(size + 2, publish_permission if allowed else 0, written, tuple(rules))
 
 
+def nonmonotone_scaled_workflow(size, allowed):
+    """Non-monotone parallel review workflow with mode switching and dynamic revocation.
+
+    The workflow begins in ``review_mode`` while holding a provisional
+    ``publish_permission``.  Each of ``size`` independent checks requires
+    ``review_mode`` and sets its completion bit.  Entering ``publish_mode``
+    clears ``review_mode`` (non-monotonic mode switch).  When ``allowed`` is
+    False, entering ``publish_mode`` also revokes the provisional
+    ``publish_permission`` (so every prerequisite is individually reachable,
+    causing a naive monotone approximation to produce a false positive, while
+    ``publish_mode & publish_permission`` can never hold simultaneously).  A
+    separate quarantine rule can also revoke ``publish_permission`` at any step.
+    """
+    steps = [1 << i for i in range(size)]
+    written = 1 << size
+    publish_permission = 1 << (size + 1)
+    review_mode = 1 << (size + 2)
+    publish_mode = 1 << (size + 3)
+
+    rules = [Rule(review_mode, step) for step in steps]
+    if allowed:
+        rules.append(Rule(review_mode, publish_mode, review_mode))
+    else:
+        rules.append(Rule(review_mode, publish_mode, review_mode | publish_permission))
+    rules.append(Rule(publish_mode, review_mode, publish_mode))
+    rules.append(Rule(publish_permission, 0, publish_permission))
+    rules.append(Rule(sum(steps) | publish_mode | publish_permission, written))
+    return Workflow(size + 4, review_mode | publish_permission, written, tuple(rules))
+
+
 def select_defense(forbidden, legitimate, *, preserve):
     """Revoke grants while denying forbidden approval profiles and keeping required tasks."""
     permissions = sorted(set().union(*forbidden, *legitimate))

@@ -113,9 +113,13 @@ def z3_analyze(case_or_edges, grants=None, start="document", goal="database",
         initial_state = {}
         initial_facts = []
 
-    # Exclude purely legitimate `database.approved` sink edges from attack transitions
+    # Exclude the opposing sink so attack queries ignore `database.approved`
+    # and legitimate approval queries ignore the forbidden `database` sink.
     all_edges = [norm_edge(e, idx) for idx, e in enumerate(raw_edges)]
-    edges = [e for e in all_edges if e["to"] != "database.approved"]
+    if goal == "database.approved":
+        edges = [e for e in all_edges if e["to"] != "database"]
+    else:
+        edges = [e for e in all_edges if e["to"] != "database.approved"]
 
     if not edges:
         return {

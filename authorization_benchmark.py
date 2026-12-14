@@ -19,8 +19,8 @@ from stage3_audit_recorded_security import archived_episode, audit_paired_episod
 from stage3_check_clean_approval import evaluate as check_sqlite_controls
 from stage3_compare_approval_methods import expand_case, load_fixture, solve, solver_edges
 from authorization import (
-    Rule, Workflow, bfs, bounded_z3, fixed_point, receipt_workflow, scaled_workflow,
-    select_defense, sqlite_check,
+    Rule, Workflow, bfs, bounded_z3, fixed_point, nonmonotone_scaled_workflow,
+    receipt_workflow, scaled_workflow, select_defense, sqlite_check,
 )
 from authorization_policy import logical_authorize, solver_authorize
 from z3_analyzer import synthesize_minimal_defense, z3_analyze
@@ -28,6 +28,7 @@ from z3_analyzer import synthesize_minimal_defense, z3_analyze
 
 ROOT = Path(__file__).resolve().parent
 SIZES = (4, 8, 12, 16)
+NONMONOTONE_SIZES = (4, 8, 12, 16, 18, 20)
 TIMEOUT_SECONDS = 12
 
 
@@ -59,8 +60,12 @@ def memory_mib():
 
 
 def scaling_trial(method, shape, size, allowed):
-    workflow = scaled_workflow(shape, size, allowed)
-    horizon = size + 1
+    if shape == "nonmonotone":
+        workflow = nonmonotone_scaled_workflow(size, allowed)
+        horizon = size + 2
+    else:
+        workflow = scaled_workflow(shape, size, allowed)
+        horizon = size + 1
     start = perf_counter()
     if method == "bfs":
         result = bfs(workflow, horizon)
@@ -97,6 +102,49 @@ def fixed_point_large(repeats):
             "median_wall_ms": median(t["wall_ms"] for t in comparable),
             "median_peak_rss_mib": median(t["peak_rss_mib"] for t in comparable),
             "trials": trials,
+        })
+    return results
+
+
+def nonmonotone_scaling(repeats):
+    """Benchmark BFS vs bounded Z3 vs fixed_point on non-monotone scaled workflows."""
+    results = []
+    for size, allowed, method in product(
+        NONMONOTONE_SIZES, (True, False), ("bfs", "z3", "fixed_point")
+    ):
+        trials = []
+        for _ in range(repeats):
+            try:
+                output = subprocess.check_output(
+                    [sys.executable, "-B", "-m", "authorization_benchmark", "--worker",
+                     method, "nonmonotone", str(size), str(int(allowed))],
+                    cwd=ROOT, timeout=TIMEOUT_SECONDS,
+                )
+                trials.append(json.loads(output))
+            except subprocess.TimeoutExpired:
+                trials.append({"status": "process_timeout"})
+        if method == "fixed_point":
+            if any(trial["status"] != "not_monotone" for trial in trials):
+                raise ValueError(f"fixed_point accepted a non-monotone workflow at size={size}")
+            results.append({
+                "shape": "nonmonotone", "size": size, "approved_expected": allowed,
+                "horizon": size + 2, "method": method, "status": "not_monotone",
+                "median_wall_ms": None, "median_peak_rss_mib": None,
+                "inconclusive": len(trials), "trials": trials,
+            })
+            continue
+        comparable = [trial for trial in trials if trial["status"] in {
+            "sat", "unreachable", "unsat_bounded",
+        }]
+        if any((trial["status"] == "sat") != allowed for trial in comparable):
+            raise ValueError(f"Incorrect non-monotone decision: {size}, {allowed}, {method}")
+        results.append({
+            "shape": "nonmonotone", "size": size, "approved_expected": allowed,
+            "horizon": size + 2, "method": method,
+            "median_wall_ms": median(t["wall_ms"] for t in comparable) if comparable else None,
+            "median_peak_rss_mib": median(t["peak_rss_mib"] for t in comparable) if comparable else None,
+            "median_visited": median(t["visited"] for t in comparable) if comparable and "visited" in comparable[0] else None,
+            "inconclusive": len(trials) - len(comparable), "trials": trials,
         })
     return results
 
@@ -303,6 +351,7 @@ def main():
         "policy": policy_evidence(),
         "scaling": scaling(args.repeats),
         "fixed_point_scaling": fixed_point_large(args.repeats),
+        "nonmonotone_scaling": nonmonotone_scaling(args.repeats),
     }
     args.out.write_text(json.dumps(evidence, indent=2) + "\n", encoding="utf-8")
     print(args.out)

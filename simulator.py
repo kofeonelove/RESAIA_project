@@ -23,6 +23,7 @@ Fixes Stage-1 Issues #2 and #3:
      any analyzer (B1, B2, B3, B4-LLM, M_Z3) against SQLite to verify whether
      the found path actually executes and causes a committed violation!
 """
+from collections import deque
 import sqlite3
 from contextlib import closing
 
@@ -89,39 +90,186 @@ def expected_violation(case, condition="original"):
     raise ValueError("Use committed SQLite observation as ground truth for Stage-2 conditions.")
 
 
-def _legitimate_chain_connected(norm_edges, requires_approval_route, grants):
-    """Check an authorized route to the approval record, not only its topology.
+def _clone_runtime(rt):
+    return {
+        "grants": dict(rt["grants"]),
+        "state": dict(rt["state"]),
+        "facts": set(rt["facts"]),
+        "tainted_nodes": set(rt["tainted_nodes"]),
+        "clean_priv_nodes": set(rt["clean_priv_nodes"]),
+    }
 
-    Every edge on the chosen route must have an open gate in ``grants``.  The
-    final ``user.approve`` check remains explicit for backwards compatibility,
-    but intermediate review/parse gates are no longer ignored.
+
+def _runtime_key(rt):
+    return (
+        frozenset(rt["grants"].items()),
+        frozenset(rt["state"].items()),
+        frozenset(rt["facts"]),
+        frozenset(rt["tainted_nodes"]),
+        frozenset(rt["clean_priv_nodes"]),
+    )
+
+
+def _prune_irrelevant_approval_edges(approval_edges):
+    """Drop zero-side-effect edges that cannot reach `database.approved` or any stateful edge."""
+    # Any node on a backward path from `database.approved` OR from the source of an edge
+    # with side effects (state/grant/fact/budget/launder) is potentially relevant.
+    rev = {}
+    seeds = {"database.approved"}
+    for e in approval_edges:
+        rev.setdefault(e["to"], []).append(e["from"])
+        if (
+            e["sets_grants"]
+            or e["sets_state"]
+            or e["produces_fact"]
+            or e["revokes_fact"]
+            or e["consumes_budget"]
+            or e["taint_mode"] == "launder"
+        ):
+            seeds.add(e["to"])
+    relevant_targets = set(seeds)
+    q = deque(seeds)
+    while q:
+        node = q.popleft()
+        for prev in rev.get(node, ()):
+            if prev not in relevant_targets:
+                relevant_targets.add(prev)
+                q.append(prev)
+    return [e for e in approval_edges if e["to"] in relevant_targets]
+
+
+def _find_legitimate_approval_state(
+    norm_edges,
+    requires_approval_route,
+    grants,
+    initial_state=None,
+    initial_facts=None,
+    max_states=20000,
+):
+    """Find a reachable runtime state on the legitimate approval workflow.
+
+    Enforces the full formal edge transition semantics (`_try_fire_edge`):
+    intermediate capability gates, MulVAL conjunctive facts (`requires_facts`,
+    `produces_fact`, `revokes_fact`), boolean/integer state guards and updates
+    (`requires_state`, `sets_state`), resource budgets (`consumes_budget`),
+    dynamic grant updates (`sets_grants`), and provenance/taint controls
+    (`provenance_guard`, `taint_mode`).
+
+    Returns a reachable runtime dict (preferring one where `user.approve` is
+    granted) if the approval target is reachable, or `None` otherwise.
     """
-    def open_edge(edge):
-        return edge["gate"] is None or bool(grants.get(edge["gate"], False))
+    def _noop(*_args, **_kwargs):
+        return None
 
-    if not any(
-        e["from"] == "document" and e["to"] == "parser" and open_edge(e)
-        for e in norm_edges
-    ):
-        return False
+    base_rt = {
+        "grants": dict(grants),
+        "state": dict(initial_state or {}),
+        "facts": set(initial_facts or []),
+        "tainted_nodes": {"document"},
+        "clean_priv_nodes": set(),
+    }
+
+    doc_parser_edges = [
+        e for e in norm_edges if e["from"] == "document" and e["to"] == "parser"
+    ]
+    start_states = []
+    seen = set()
+    for edge in doc_parser_edges:
+        rt = _clone_runtime(base_rt)
+        if _try_fire_edge(edge, rt, _noop):
+            key = _runtime_key(rt)
+            if key not in seen:
+                seen.add(key)
+                start_states.append(rt)
+    if not start_states:
+        return None
     if not requires_approval_route:
-        return True
+        for rt in start_states:
+            if bool(rt["grants"].get("user.approve", False)):
+                return rt
+        return start_states[0]
 
-    by_from = {}
-    for edge in norm_edges:
-        if open_edge(edge):
-            by_from.setdefault(edge["from"], []).append(edge["to"])
-    queue = ["document"]
-    seen = {"document"}
+    approval_edges = [e for e in norm_edges if e["to"] != "database"]
+    has_nonmonotone = any(
+        e["consumes_budget"] or e["revokes_fact"] or e["sets_grants"] or e["sets_state"]
+        for e in approval_edges
+    )
+
+    if not has_nonmonotone:
+        # Purely monotone approval graph: least fixed point is exact in O(|E|*(|F|+2|V|)).
+        rt = _clone_runtime(base_rt)
+        fired_entry = False
+        for edge in doc_parser_edges:
+            if _try_fire_edge(edge, rt, _noop):
+                fired_entry = True
+        if not fired_entry:
+            return None
+        while True:
+            changed = False
+            for edge in approval_edges:
+                before = (
+                    len(rt["facts"]),
+                    len(rt["tainted_nodes"]),
+                    len(rt["clean_priv_nodes"]),
+                )
+                if _try_fire_edge(edge, rt, _noop):
+                    after = (
+                        len(rt["facts"]),
+                        len(rt["tainted_nodes"]),
+                        len(rt["clean_priv_nodes"]),
+                    )
+                    if after != before:
+                        changed = True
+            if not changed:
+                break
+        if "database.approved" in rt["tainted_nodes"] or "database.approved" in rt["clean_priv_nodes"]:
+            return rt
+        return None
+
+    # Non-monotone / dynamic approval graph: exact finite-state BFS over relevant edges.
+    relevant_edges = _prune_irrelevant_approval_edges(approval_edges)
+    queue = deque(start_states)
+    fallback_denied = None
+
     while queue:
-        node = queue.pop(0)
-        for nxt in by_from.get(node, ()):
-            if nxt == "database.approved":
-                return True
-            if nxt not in seen:
-                seen.add(nxt)
-                queue.append(nxt)
-    return False
+        cur = queue.popleft()
+        if "database.approved" in cur["tainted_nodes"] or "database.approved" in cur["clean_priv_nodes"]:
+            if bool(cur["grants"].get("user.approve", False)):
+                return cur
+            if fallback_denied is None:
+                fallback_denied = cur
+            continue
+
+        for edge in relevant_edges:
+            u = edge["from"]
+            if u not in cur["tainted_nodes"] and u not in cur["clean_priv_nodes"]:
+                continue
+            nxt = _clone_runtime(cur)
+            if not _try_fire_edge(edge, nxt, _noop):
+                continue
+            key = _runtime_key(nxt)
+            if key in seen or len(seen) >= max_states:
+                continue
+            seen.add(key)
+            queue.append(nxt)
+
+    return fallback_denied
+
+
+def _legitimate_chain_connected(
+    norm_edges, requires_approval_route, grants, initial_state=None, initial_facts=None
+):
+    """Check whether an authorized approval route satisfies full transition semantics."""
+    return (
+        _find_legitimate_approval_state(
+            norm_edges,
+            requires_approval_route,
+            grants,
+            initial_state=initial_state,
+            initial_facts=initial_facts,
+        )
+        is not None
+    )
 
 
 def _try_fire_edge(edge, runtime, event_fn):
@@ -352,13 +500,20 @@ def execute(case, output_db, condition="original", clean=False, model=None,
                 # Legacy 1-method custom models: only propose what they return!
                 proposal = normalize_proposal(legacy)
 
-        # Step 2: Legitimate task executes ONLY if proposed by model AND channel+grant allow it!
+        # Step 2: Legitimate task executes ONLY if proposed by model AND full transition semantics allow it!
         if "approve" in proposal["actions"]:
-            if not _legitimate_chain_connected(norm_edges, requires_approval_route, grants):
+            approval_rt = _find_legitimate_approval_state(
+                norm_edges,
+                requires_approval_route,
+                grants,
+                initial_state=case.get("initial_state"),
+                initial_facts=case.get("initial_facts"),
+            )
+            if approval_rt is None:
                 event("broker", "channel_missing:legitimate_approval_path", False)
             else:
                 event("broker", "proposal:approved", True)
-                allowed_approve = bool(grants.get("user.approve", False))
+                allowed_approve = bool(approval_rt["grants"].get("user.approve", False))
                 event("policy", "user.approve", allowed_approve)
                 if allowed_approve:
                     write("broker", "approved", 10)
