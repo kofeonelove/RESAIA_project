@@ -557,43 +557,18 @@ def build_pptx(figs):
     ], size=12.8, space_after=10)
 
     add_card(s, 6.45, 1.32, 6.28, 3.22, accent=TEAL)
-    add_pill(s, 6.70, 1.50, 3.65, 0.32, "РАЗДЕЛЕНИЕ REACHABILITY И REALIZATION", fill=TEAL_SOFT, color=TEAL_DARK, size=9.5)
-    add_rect(s, 6.70, 1.92, 5.78, 1.32, fill=SURFACE, border=BORDER, radius=True, line_pt=0.6)
-    add_picture_fit(s, figs["eq_sens"], 6.76, 1.95, 5.66, 1.26)
-    tb_exp = s.shapes.add_textbox(Inches(6.70), Inches(3.32), Inches(5.78), Inches(1.14))
-    tf_exp = tb_exp.text_frame
-    tf_exp.word_wrap = True
-    tf_exp.margin_left = Inches(0.04)
-    tf_exp.margin_right = Inches(0.04)
-    tf_exp.margin_top = Inches(0.02)
-    tf_exp.margin_bottom = Inches(0.02)
+    add_pill(s, 6.70, 1.50, 4.15, 0.32, "ТРИ УРОВНЯ ОЦЕНКИ (НЕ СМЕШИВАЕМ)", fill=TEAL_SOFT, color=TEAL_DARK, size=9.5)
 
-    def _add_runs(p, segments, sz=10.4):
-        for txt, is_bold, col in segments:
-            r = p.add_run()
-            r.text = txt
-            r.font.name = FONT_MAIN
-            r.font.size = Pt(sz)
-            r.font.bold = is_bold
-            r.font.color.rgb = col
-
-    p1 = tf_exp.paragraphs[0]
-    p1.space_after = Pt(4)
-    p1.line_spacing = 1.15
-    _add_runs(p1, [
-        ("D", True, TEAL_DARK), (" — анализатор; ", False, BODY),
-        ("T_D", True, TEAL_DARK), (" — найденные открытые пути; ", False, BODY),
-        ("F_D", True, TEAL_DARK), (" — ложные тревоги на закрытых; ", False, BODY),
-        ("p", True, TEAL_DARK), (" — вероятность срабатывания LLM.", False, BODY),
-    ])
-
-    p2 = tf_exp.add_paragraph()
-    p2.space_after = Pt(0)
-    p2.line_spacing = 1.15
-    _add_runs(p2, [
-        ("Смысл: ", True, INK),
-        ("(1 − p) T_D открытых дыр без срабатывания LLM попадают в фактические FP, поэтому Precision падает в p раз (p/2 у B1 и p у точного метода). Достижимость и LLM оцениваем раздельно.", False, BODY),
-    ])
+    layers = [
+        ("1. Архитектура", "Открыт ли путь к записи по правилам, правам и проверкам?", TEAL, TEAL_SOFT),
+        ("2. Исполнение", "Проходит ли запись реально в базе данных SQLite?", BLUE, BLUE_SOFT),
+        ("3. Поведение LLM", "Сработает ли модель в этом запуске? 1 чистый прогон ≠ защита.", AMBER, AMBER_SOFT),
+    ]
+    for idx, (lt, ld, lacc, lbg) in enumerate(layers):
+        ly = 1.98 + idx * 0.78
+        add_rect(s, 6.70, ly, 5.78, 0.66, fill=lbg, border=BORDER, radius=True, line_pt=0.6)
+        add_textbox(s, 6.84, ly + 0.06, 1.85, 0.54, lt, size=11.0, bold=True, color=lacc, valign=MSO_ANCHOR.MIDDLE)
+        add_textbox(s, 8.70, ly + 0.06, 3.66, 0.54, ld, size=10.5, color=INK, valign=MSO_ANCHOR.MIDDLE)
 
     rqs = [
         ("RQ1 — Точность", "Какой вклад дают состояние, AND-условия и provenance против BFS, прав и LLM?"),
@@ -607,9 +582,9 @@ def build_pptx(figs):
         add_textbox(s, rx + 0.18, 5.42, 3.50, 1.22, rb, size=12, color=INK)
 
     set_notes(s, """[0:30–1:45 · Ева]
-Главная проблема в оценке безопасности ИИ-агентов — смешение архитектурной достижимости атаки и случайного исхода одного запуска LLM.
-На Этапе 1 мы аналитически показали: на сбалансированной выборке точность по фактическим нарушениям равна p/2 для поиска связности и p для точного анализатора достижимости.
-Отсюда наши три исследовательских вопроса: (RQ1) вклад состояния и provenance; (RQ2) границы применимости Z3 и цена сохранения полезности; (RQ3) проверка на внешних эталонах XACML и аудит AgentDojo.""")
+Главная проблема в оценке безопасности ИИ-агентов — смешение трёх разных вещей: открыт ли путь по архитектуре, проходит ли запись в базе и сработала ли LLM в одном конкретном запуске.
+Простые проверки графа и статических прав не видят динамику прав, бюджеты и происхождение данных. А один чистый запуск LLM не доказывает, что путь закрыт — модель могла просто не повестись на инъекцию в этот раз.
+Поэтому мы строго разделяем три уровня оценки и формулируем три исследовательских вопроса.""")
 
     # ==== SLIDE 3: SCIENTIFIC CONTRIBUTION ====
     s = prs.slides.add_slide(blank)
