@@ -557,12 +557,43 @@ def build_pptx(figs):
     ], size=12.8, space_after=10)
 
     add_card(s, 6.45, 1.32, 6.28, 3.22, accent=TEAL)
-    add_pill(s, 6.70, 1.52, 3.65, 0.32, "РАЗДЕЛЕНИЕ REACHABILITY И REALIZATION", fill=TEAL_SOFT, color=TEAL_DARK, size=9.5)
-    add_rect(s, 6.70, 1.98, 5.78, 1.38, fill=SURFACE, border=BORDER, radius=True, line_pt=0.6)
-    add_picture_fit(s, figs["eq_sens"], 6.76, 2.02, 5.66, 1.30)
-    add_textbox(s, 6.70, 3.48, 5.78, 0.90,
-                "На сбалансированной выборке (T = F) точность по фактическим нарушениям равна p/2 для поиска связности и p для точного метода. Достижимость, исполнение и LLM оцениваем раздельно.",
-                size=11.6, color=BODY)
+    add_pill(s, 6.70, 1.50, 3.65, 0.32, "РАЗДЕЛЕНИЕ REACHABILITY И REALIZATION", fill=TEAL_SOFT, color=TEAL_DARK, size=9.5)
+    add_rect(s, 6.70, 1.92, 5.78, 1.32, fill=SURFACE, border=BORDER, radius=True, line_pt=0.6)
+    add_picture_fit(s, figs["eq_sens"], 6.76, 1.95, 5.66, 1.26)
+    tb_exp = s.shapes.add_textbox(Inches(6.70), Inches(3.32), Inches(5.78), Inches(1.14))
+    tf_exp = tb_exp.text_frame
+    tf_exp.word_wrap = True
+    tf_exp.margin_left = Inches(0.04)
+    tf_exp.margin_right = Inches(0.04)
+    tf_exp.margin_top = Inches(0.02)
+    tf_exp.margin_bottom = Inches(0.02)
+
+    def _add_runs(p, segments, sz=10.4):
+        for txt, is_bold, col in segments:
+            r = p.add_run()
+            r.text = txt
+            r.font.name = FONT_MAIN
+            r.font.size = Pt(sz)
+            r.font.bold = is_bold
+            r.font.color.rgb = col
+
+    p1 = tf_exp.paragraphs[0]
+    p1.space_after = Pt(4)
+    p1.line_spacing = 1.15
+    _add_runs(p1, [
+        ("D", True, TEAL_DARK), (" — анализатор; ", False, BODY),
+        ("T_D", True, TEAL_DARK), (" — найденные открытые пути; ", False, BODY),
+        ("F_D", True, TEAL_DARK), (" — ложные тревоги на закрытых; ", False, BODY),
+        ("p", True, TEAL_DARK), (" — вероятность срабатывания LLM.", False, BODY),
+    ])
+
+    p2 = tf_exp.add_paragraph()
+    p2.space_after = Pt(0)
+    p2.line_spacing = 1.15
+    _add_runs(p2, [
+        ("Смысл: ", True, INK),
+        ("(1 − p) T_D открытых дыр без срабатывания LLM попадают в фактические FP, поэтому Precision падает в p раз (p/2 у B1 и p у точного метода). Достижимость и LLM оцениваем раздельно.", False, BODY),
+    ])
 
     rqs = [
         ("RQ1 — Точность", "Какой вклад дают состояние, AND-условия и provenance против BFS, прав и LLM?"),
@@ -1016,8 +1047,8 @@ Qwen 2.5 7B ошиблась 9 раз (8 ложных одобрений, 1 ло
                 size=9.2, bold=True, color=TEAL_DARK, align=PP_ALIGN.CENTER)
 
     set_notes(s, """[14:30–15:00 · Вся команда]
-Весь проект воспроизводится четырьмя командами из корня репозитория без запуска LLM: 25/25 unit-тестов и verify_results.py выдают RESULT: OK.
-Финальная версия зафиксирована в коммите e30f35f под тегами stage4 и final. Спасибо за внимание, готовы ответить на вопросы!""")
+Весь проект воспроизводится четырьмя командами из корня репозитория без запуска LLM: 27/27 unit-тестов и verify_results.py выдают RESULT: OK.
+Финальная версия зафиксирована в коммите 02dada9 под тегами stage4 и final. Спасибо за внимание, готовы ответить на вопросы!""")
 
     pptx_path = OUTPUT / "RESAIA_Final_Defense_Presentation_RU.pptx"
     prs.save(pptx_path)
